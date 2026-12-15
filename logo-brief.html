@@ -1,0 +1,762 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="dark" />
+<link rel="icon" href="data:," />
+<title>طلب تصميم لوجو — BLACK EAGLE</title>
+<meta name="description" content="املى بيانات البراند واتجاه التصميم، وطلب اللوجو هيوصلنا على طول." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --bg:#0a0a0b;
+    --bg-2:#101012;
+    --card:#141416;
+    --card-2:#19191c;
+    --line:#26262b;
+    --line-gold:rgba(212,175,55,.38);
+    --gold:#d4af37;
+    --gold-2:#f2d67c;
+    --gold-deep:#a9821f;
+    --text:#f4f1e8;
+    --muted:#a7a29a;
+    --faint:#6f6c66;
+    --danger:#ff7a6b;
+    --ok:#57d38c;
+    --radius:18px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;
+    background:
+      radial-gradient(900px 480px at 85% -120px, rgba(212,175,55,.14), transparent 60%),
+      radial-gradient(700px 420px at 0% 320px, rgba(212,175,55,.06), transparent 55%),
+      var(--bg);
+    color:var(--text);
+    font-family:"Cairo", system-ui, -apple-system, "Segoe UI", sans-serif;
+    line-height:1.65;
+    padding-bottom:max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px));
+    -webkit-font-smoothing:antialiased;
+  }
+  ::selection{background:var(--gold);color:#141005}
+
+  .wrap{max-width:880px;margin:0 auto;padding:0 18px 64px}
+
+  /* ---------- Hero ---------- */
+  header.hero{padding:44px 0 8px;text-align:center}
+  .brand-line{
+    display:inline-flex;align-items:center;gap:12px;
+    color:var(--gold);font-weight:800;letter-spacing:.34em;font-size:.8rem;
+    direction:ltr;
+  }
+  .brand-line::before,.brand-line::after{
+    content:"";height:1px;width:44px;
+    background:linear-gradient(90deg,transparent,var(--gold));
+  }
+  .brand-line::after{background:linear-gradient(90deg,var(--gold),transparent)}
+  h1{
+    margin:14px 0 6px;font-size:clamp(2.1rem,6.5vw,3.4rem);font-weight:900;line-height:1.25;
+  }
+  h1 .gold{
+    background:linear-gradient(100deg,var(--gold-deep),var(--gold-2) 45%,var(--gold) 70%,var(--gold-deep));
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+  }
+  .hero p{margin:0 auto;max-width:560px;color:var(--muted);font-size:1.02rem}
+  .hero p strong{color:var(--text)}
+
+  /* ---------- Progress / steps ---------- */
+  .progress-zone{
+    position:sticky;top:0;z-index:20;
+    margin:26px -18px 0;padding:12px 18px 10px;
+    background:rgba(10,10,11,.86);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+    border-bottom:1px solid rgba(212,175,55,.16);
+  }
+  .steps{display:flex;justify-content:space-between;gap:6px;max-width:880px;margin:0 auto}
+  .step{
+    flex:1;display:flex;align-items:center;gap:8px;justify-content:center;
+    background:none;border:0;color:var(--faint);font:inherit;font-size:.86rem;font-weight:700;
+    cursor:pointer;padding:6px 2px;min-height:40px;border-radius:10px;
+    transition:color .2s;
+  }
+  .step .dot{
+    width:26px;height:26px;flex:0 0 26px;border-radius:50%;
+    display:grid;place-items:center;font-size:.8rem;font-weight:800;
+    border:1.5px solid var(--line);color:var(--faint);background:var(--card);
+    transition:all .25s;
+  }
+  .step:hover{color:var(--text)}
+  .step.done{color:var(--gold-2)}
+  .step.done .dot{border-color:var(--gold);background:rgba(212,175,55,.14);color:var(--gold-2)}
+  .bar{height:4px;border-radius:99px;background:#222227;margin-top:8px;overflow:hidden}
+  .bar i{
+    display:block;height:100%;width:0;border-radius:99px;
+    background:linear-gradient(90deg,var(--gold-deep),var(--gold-2));
+    transition:width .45s cubic-bezier(.22,1,.36,1);
+  }
+  @media (max-width:560px){
+    .step span.lbl{display:none}
+    .step{flex:0 0 auto;padding:6px 10px}
+    .steps{justify-content:center;gap:2px}
+  }
+
+  /* ---------- Cards ---------- */
+  section.card{
+    margin-top:26px;background:linear-gradient(180deg,var(--card-2),var(--card));
+    border:1px solid var(--line);border-radius:var(--radius);
+    padding:26px 26px 28px;scroll-margin-top:96px;
+    box-shadow:0 18px 40px rgba(0,0,0,.35);
+  }
+  .card-head{display:flex;align-items:flex-start;gap:16px;margin-bottom:20px}
+  .num{
+    font-size:2rem;font-weight:900;line-height:1;color:transparent;
+    -webkit-text-stroke:1.5px var(--gold);opacity:.9;direction:ltr;padding-top:2px;
+  }
+  .card-head h2{margin:0;font-size:1.32rem;font-weight:800;line-height:1.4}
+  .card-head p{margin:2px 0 0;color:var(--muted);font-size:.93rem}
+
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:16px 18px}
+  .field{display:flex;flex-direction:column;gap:6px}
+  .field.full{grid-column:1/-1}
+  @media (max-width:620px){.grid{grid-template-columns:1fr} section.card{padding:22px 18px 24px}}
+
+  label.flabel{font-weight:700;font-size:.96rem;display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+  .req{color:var(--gold);font-weight:900}
+  .opt{color:var(--faint);font-size:.78rem;font-weight:600;border:1px solid var(--line);border-radius:99px;padding:0 9px;line-height:1.7}
+  .hint{color:var(--faint);font-size:.83rem;margin-top:-2px}
+
+  input[type="text"],input[type="tel"],input[type="email"],input[type="date"],textarea{
+    width:100%;background:#0e0e10;border:1.5px solid var(--line);border-radius:12px;
+    color:var(--text);font:inherit;font-size:1rem;padding:12px 14px;min-height:50px;
+    transition:border-color .2s, box-shadow .2s;outline:none;
+    color-scheme:dark;
+  }
+  textarea{min-height:104px;resize:vertical;line-height:1.7}
+  input::placeholder,textarea::placeholder{color:#55524c}
+  input:focus,textarea:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(212,175,55,.16)}
+  input.invalid,textarea.invalid{border-color:var(--danger);box-shadow:0 0 0 3px rgba(255,122,107,.14)}
+  .ltr{direction:ltr;text-align:right}
+  .ltr::placeholder{text-align:right}
+  .err{display:none;color:var(--danger);font-size:.85rem;font-weight:600}
+  .err.show{display:block}
+
+  /* ---------- Chips ---------- */
+  .chips{display:flex;flex-wrap:wrap;gap:10px}
+  .chip{position:relative}
+  .chip input{position:absolute;opacity:0;inset:0;cursor:pointer;margin:0}
+  .chip span{
+    display:inline-flex;align-items:center;gap:7px;min-height:46px;
+    padding:9px 18px;border-radius:99px;border:1.5px solid var(--line);
+    background:#0e0e10;color:var(--muted);font-weight:700;font-size:.95rem;
+    transition:all .18s;cursor:pointer;user-select:none;-webkit-user-select:none;
+  }
+  .chip span::before{
+    content:"";width:8px;height:8px;border-radius:50%;
+    border:1.5px solid #4a4a52;transition:all .18s;flex:0 0 8px;
+  }
+  .chip:hover span{border-color:var(--line-gold);color:var(--text)}
+  .chip input:checked + span{
+    background:linear-gradient(120deg,var(--gold-deep),var(--gold) 55%,var(--gold-2));
+    border-color:var(--gold);color:#1a1405;
+    box-shadow:0 6px 18px rgba(212,175,55,.25);
+  }
+  .chip input:checked + span::before{background:#1a1405;border-color:#1a1405}
+  .chip input:focus-visible + span{outline:2px solid var(--gold-2);outline-offset:2px}
+
+  /* ---------- Color swatches ---------- */
+  .swatches{display:flex;flex-wrap:wrap;gap:14px 12px}
+  .swatch{position:relative;width:64px;text-align:center}
+  .swatch input[type="checkbox"]{position:absolute;opacity:0;inset:0;height:64px;cursor:pointer;margin:0;z-index:2}
+  .swatch .circle{
+    width:52px;height:52px;margin:0 auto;border-radius:50%;
+    border:2px solid rgba(255,255,255,.16);
+    display:grid;place-items:center;transition:all .18s;position:relative;
+  }
+  .swatch .circle svg{width:22px;height:22px;opacity:0;transform:scale(.5);transition:all .18s}
+  .swatch .name{display:block;margin-top:6px;font-size:.82rem;font-weight:700;color:var(--muted);transition:color .18s}
+  .swatch:hover .circle{transform:translateY(-2px)}
+  .swatch input:checked ~ .circle{
+    border-color:var(--gold);box-shadow:0 0 0 3px rgba(212,175,55,.35),0 8px 18px rgba(0,0,0,.45);
+    transform:translateY(-2px);
+  }
+  .swatch input:checked ~ .circle svg{opacity:1;transform:scale(1)}
+  .swatch input:checked ~ .name{color:var(--gold-2)}
+  .swatch input:focus-visible ~ .circle{outline:2px solid var(--gold-2);outline-offset:3px}
+
+  .custom-color .circle{
+    background:conic-gradient(#f66,#fc3,#6d6,#39c,#96c,#f6c,#f66);
+    cursor:pointer;
+  }
+  .custom-color input[type="color"]{
+    position:absolute;top:0;right:6px;width:52px;height:52px;opacity:0;cursor:pointer;z-index:2;padding:0;border:0;
+  }
+  .custom-color.picked .circle{border-color:var(--gold);box-shadow:0 0 0 3px rgba(212,175,55,.35)}
+  .custom-color.picked .circle svg{opacity:1;transform:scale(1)}
+  .custom-color.picked .name{color:var(--gold-2)}
+  .clear-custom{
+    display:none;margin:4px auto 0;background:none;border:0;color:var(--danger);
+    font:inherit;font-size:.78rem;font-weight:700;cursor:pointer;padding:4px 8px;min-height:32px;
+  }
+  .custom-color.picked .clear-custom{display:block}
+
+  /* ---------- Submit ---------- */
+  .submit-zone{margin-top:30px;text-align:center}
+  .error-banner{
+    display:none;margin-bottom:16px;padding:14px 18px;border-radius:14px;text-align:right;
+    background:rgba(255,122,107,.1);border:1.5px solid rgba(255,122,107,.45);color:#ffb3a8;font-weight:600;
+  }
+  .error-banner.show{display:block}
+  .error-banner a{color:var(--gold-2);font-weight:800}
+  button.submit{
+    width:100%;max-width:560px;min-height:64px;border:0;border-radius:16px;cursor:pointer;
+    font:inherit;font-size:1.28rem;font-weight:900;color:#1a1405;
+    background:linear-gradient(115deg,var(--gold-deep),var(--gold) 45%,var(--gold-2) 75%,var(--gold));
+    box-shadow:0 14px 34px rgba(212,175,55,.28), inset 0 1px 0 rgba(255,255,255,.45);
+    transition:transform .15s, box-shadow .15s, opacity .15s;
+    display:inline-flex;align-items:center;justify-content:center;gap:12px;
+  }
+  button.submit:hover{transform:translateY(-2px);box-shadow:0 18px 40px rgba(212,175,55,.36), inset 0 1px 0 rgba(255,255,255,.45)}
+  button.submit:active{transform:translateY(0)}
+  button.submit:disabled{opacity:.65;cursor:wait;transform:none}
+  .spinner{
+    width:22px;height:22px;border-radius:50%;flex:0 0 22px;
+    border:3px solid rgba(26,20,5,.25);border-top-color:#1a1405;
+    animation:spin .7s linear infinite;display:none;
+  }
+  button.submit.sending .spinner{display:block}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  .submit-note{margin:14px auto 0;max-width:520px;color:var(--muted);font-size:.94rem}
+  .submit-note strong{color:var(--gold-2)}
+
+  footer{margin-top:44px;text-align:center;color:var(--faint);font-size:.88rem}
+  footer .brand-line{font-size:.72rem}
+  footer a{color:var(--muted);font-weight:700;text-decoration:none;padding:8px 4px;display:inline-block}
+  footer a:hover{color:var(--gold-2)}
+
+  /* ---------- Success ---------- */
+  .success{
+    display:none;margin-top:34px;text-align:center;
+    background:linear-gradient(180deg,var(--card-2),var(--card));
+    border:1.5px solid var(--line-gold);border-radius:var(--radius);
+    padding:46px 26px 40px;box-shadow:0 18px 44px rgba(0,0,0,.4);
+  }
+  .success.show{display:block;animation:rise .5s cubic-bezier(.22,1,.36,1)}
+  @keyframes rise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+  .success .seal{
+    width:88px;height:88px;margin:0 auto 18px;border-radius:50%;
+    display:grid;place-items:center;
+    background:radial-gradient(circle at 35% 30%,rgba(242,214,124,.28),rgba(212,175,55,.1) 65%);
+    border:2px solid var(--gold);
+    box-shadow:0 0 0 8px rgba(212,175,55,.08),0 14px 30px rgba(0,0,0,.4);
+  }
+  .success h2{margin:0 0 8px;font-size:1.7rem;font-weight:900}
+  .success p{margin:0 auto;max-width:480px;color:var(--muted)}
+  .success p strong{color:var(--gold-2)}
+  .success .summary{
+    margin:22px auto 0;max-width:440px;text-align:right;
+    background:#0e0e10;border:1px solid var(--line);border-radius:14px;padding:16px 18px;
+    font-size:.95rem;display:none;
+  }
+  .success .summary.show{display:block}
+  .success .summary div{display:flex;justify-content:space-between;gap:14px;padding:5px 0}
+  .success .summary div + div{border-top:1px dashed #232329}
+  .success .summary dt{color:var(--faint);font-weight:700;flex:0 0 auto}
+  .success .summary dd{margin:0;font-weight:700;text-align:left;word-break:break-word}
+  .again{
+    margin-top:26px;background:none;border:1.5px solid var(--line-gold);color:var(--gold-2);
+    font:inherit;font-weight:800;font-size:1rem;border-radius:12px;padding:12px 26px;min-height:52px;cursor:pointer;
+    transition:background .18s;
+  }
+  .again:hover{background:rgba(212,175,55,.1)}
+
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    *,*::before,*::after{animation-duration:.01ms !important;transition-duration:.01ms !important}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="hero">
+    <div class="brand-line">BLACK&nbsp;EAGLE</div>
+    <h1>طلب تصميم <span class="gold">لوجو</span></h1>
+    <p>املى البيانات دي على قد ما تقدر — كل تفصيلة بتكتبها بتقرّبنا من اللوجو اللي في دماغك. الحقول اللي جنبها <strong>★</strong> هي الأساسية، والباقي اختياري.</p>
+  </header>
+
+  <div class="progress-zone" id="progressZone">
+    <nav class="steps" aria-label="أقسام النموذج">
+      <button type="button" class="step" data-target="sec1"><span class="dot">1</span><span class="lbl">بياناتك</span></button>
+      <button type="button" class="step" data-target="sec2"><span class="dot">2</span><span class="lbl">البراند</span></button>
+      <button type="button" class="step" data-target="sec3"><span class="dot">3</span><span class="lbl">اتجاه التصميم</span></button>
+      <button type="button" class="step" data-target="sec4"><span class="dot">4</span><span class="lbl">الاستخدام والتسليم</span></button>
+    </nav>
+    <div class="bar" aria-hidden="true"><i id="progressBar"></i></div>
+  </div>
+
+  <form id="logoForm" action="https://formsubmit.co/ahmedabdelkhalk33@gmail.com" method="POST" novalidate>
+    <input type="hidden" name="_subject" value="طلب تصميم لوجو جديد — من نموذج الموقع" />
+    <input type="hidden" name="_template" value="table" />
+    <input type="hidden" name="_captcha" value="false" />
+    <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off" aria-hidden="true" />
+
+    <!-- 1) بياناتك -->
+    <section class="card" id="sec1">
+      <div class="card-head">
+        <div class="num">01</div>
+        <div>
+          <h2>بياناتك</h2>
+          <p>عشان نعرف نوصلك ونبعتلك التصاميم.</p>
+        </div>
+      </div>
+      <div class="grid">
+        <div class="field">
+          <label class="flabel" for="clientName">اسمك <span class="req">★</span></label>
+          <input type="text" id="clientName" name="اسم العميل" placeholder="اسمك الكريم" autocomplete="name" required />
+          <span class="err" data-err-for="clientName">اكتب اسمك عشان نعرف بنكلم مين.</span>
+        </div>
+        <div class="field">
+          <label class="flabel" for="whatsapp">رقم الواتساب <span class="req">★</span></label>
+          <input type="tel" id="whatsapp" name="رقم الواتساب" class="ltr" placeholder="01xxxxxxxxx" autocomplete="tel" inputmode="tel" required />
+          <span class="hint">الرقم اللي عليه واتساب، ولو من بره مصر اكتب كود الدولة.</span>
+          <span class="err" data-err-for="whatsapp">اكتب رقم واتساب صحيح نقدر نوصلك عليه.</span>
+        </div>
+        <div class="field full">
+          <label class="flabel" for="clientEmail">الإيميل <span class="opt">اختياري</span></label>
+          <input type="email" id="clientEmail" name="إيميل العميل" class="ltr" placeholder="name@example.com" autocomplete="email" inputmode="email" />
+          <span class="err" data-err-for="clientEmail">الإيميل ده شكله مش مظبوط، راجعه أو سيبه فاضي.</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2) بيانات البراند -->
+    <section class="card" id="sec2">
+      <div class="card-head">
+        <div class="num">02</div>
+        <div>
+          <h2>بيانات البراند</h2>
+          <p>قلنا البراند بتاعك اسمه إيه وبيعمل إيه.</p>
+        </div>
+      </div>
+      <div class="grid">
+        <div class="field">
+          <label class="flabel" for="brandName">اسم البراند <span class="req">★</span></label>
+          <input type="text" id="brandName" name="اسم البراند" placeholder="الاسم زي ما هيظهر في اللوجو بالظبط" required />
+          <span class="err" data-err-for="brandName">اكتب اسم البراند — ده أهم حاجة في اللوجو.</span>
+        </div>
+        <div class="field">
+          <label class="flabel" for="brandNameEn">اسم البراند بالإنجليزي <span class="opt">اختياري</span></label>
+          <input type="text" id="brandNameEn" name="اسم البراند بالإنجليزية" class="ltr" placeholder="Brand name in English" />
+        </div>
+        <div class="field">
+          <label class="flabel" for="brandActivity">نشاط البراند <span class="req">★</span></label>
+          <input type="text" id="brandActivity" name="نشاط البراند" placeholder="مثال: مطعم بيتزا، صالون حلاقة، شركة عقارات…" required />
+          <span class="err" data-err-for="brandActivity">قلنا البراند بيشتغل في إيه.</span>
+        </div>
+        <div class="field">
+          <label class="flabel" for="slogan">الشعار النصي (Slogan) <span class="opt">اختياري</span></label>
+          <input type="text" id="slogan" name="الشعار النصي" placeholder="الجملة اللي تحت الاسم، لو موجودة" />
+        </div>
+        <div class="field full">
+          <label class="flabel" for="audience">الجمهور المستهدف <span class="opt">اختياري</span></label>
+          <input type="text" id="audience" name="الجمهور المستهدف" placeholder="مثال: شباب من 18 لـ 35، أمهات، أصحاب شركات…" />
+        </div>
+        <div class="field full">
+          <label class="flabel" for="brandEdge">إيه اللي بيميّز البراند بتاعك؟ <span class="opt">اختياري</span></label>
+          <textarea id="brandEdge" name="ما يميّز البراند" placeholder="إيه اللي بيخليك مختلف عن المنافسين؟ جودة، سرعة، سعر، خبرة سنين… اكتب براحتك."></textarea>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3) اتجاه التصميم -->
+    <section class="card" id="sec3">
+      <div class="card-head">
+        <div class="num">03</div>
+        <div>
+          <h2>اتجاه التصميم</h2>
+          <p>ذوقك بيوجّهنا — اختار اللي قريب من اللي في دماغك.</p>
+        </div>
+      </div>
+      <div class="grid">
+        <div class="field full">
+          <span class="flabel" id="styleLabel">أسلوب اللوجو <span class="opt">اختار واحد أو أكتر</span></span>
+          <div class="chips" role="group" aria-labelledby="styleLabel">
+            <label class="chip"><input type="checkbox" name="أسلوب اللوجو" value="مودرن عصري" /><span>مودرن عصري</span></label>
+            <label class="chip"><input type="checkbox" name="أسلوب اللوجو" value="كلاسيك" /><span>كلاسيك</span></label>
+            <label class="chip"><input type="checkbox" name="أسلوب اللوجو" value="مينيمال بسيط" /><span>مينيمال بسيط</span></label>
+            <label class="chip"><input type="checkbox" name="أسلوب اللوجو" value="فخم / بريميوم" /><span>فخم / بريميوم</span></label>
+            <label class="chip"><input type="checkbox" name="أسلوب اللوجو" value="مرح وشبابي" /><span>مرح وشبابي</span></label>
+            <label class="chip"><input type="checkbox" name="أسلوب اللوجو" value="خط عربي" /><span>خط عربي</span></label>
+            <label class="chip"><input type="checkbox" name="أسلوب اللوجو" value="رسمي / شركات" /><span>رسمي / شركات</span></label>
+          </div>
+        </div>
+
+        <div class="field full">
+          <span class="flabel" id="typeLabel">نوع اللوجو <span class="opt">اختار واحد</span></span>
+          <div class="chips" role="radiogroup" aria-labelledby="typeLabel">
+            <label class="chip"><input type="radio" name="نوع اللوجو" value="أيقونة + اسم" /><span>أيقونة + اسم</span></label>
+            <label class="chip"><input type="radio" name="نوع اللوجو" value="اسم فقط" /><span>اسم فقط</span></label>
+            <label class="chip"><input type="radio" name="نوع اللوجو" value="حرف واحد مميز" /><span>حرف واحد مميز</span></label>
+            <label class="chip"><input type="radio" name="نوع اللوجو" value="شعار / درع" /><span>شعار / درع</span></label>
+            <label class="chip"><input type="radio" name="نوع اللوجو" value="مش عارف — اقترح عليّا" /><span>مش عارف، اقترح عليّا</span></label>
+          </div>
+        </div>
+
+        <div class="field full">
+          <span class="flabel" id="colorsLabel">الألوان المفضلة <span class="opt">اختار اللي يعجبك</span></span>
+          <div class="swatches" role="group" aria-labelledby="colorsLabel" id="swatches"></div>
+        </div>
+
+        <div class="field">
+          <label class="flabel" for="rejectedColors">ألوان مش عاوزها خالص <span class="opt">اختياري</span></label>
+          <input type="text" id="rejectedColors" name="ألوان مرفوضة" placeholder="مثال: بلاش أحمر ولا وردي" />
+        </div>
+        <div class="field">
+          <label class="flabel" for="examples">أمثلة تعجبك <span class="opt">اختياري</span></label>
+          <input type="text" id="examples" name="أمثلة تعجب العميل" placeholder="أسماء براندات أو روابط لوجوهات عجباك" />
+          <span class="hint">لو عندك صور، ابعتها على الواتساب بعد ما تبعت الطلب.</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4) الاستخدام والتسليم -->
+    <section class="card" id="sec4">
+      <div class="card-head">
+        <div class="num">04</div>
+        <div>
+          <h2>الاستخدام والتسليم</h2>
+          <p>اللوجو هيعيش فين، ومحتاجه إمتى؟</p>
+        </div>
+      </div>
+      <div class="grid">
+        <div class="field full">
+          <span class="flabel" id="usageLabel">أماكن الاستخدام <span class="opt">اختار كل اللي ينطبق</span></span>
+          <div class="chips" role="group" aria-labelledby="usageLabel">
+            <label class="chip"><input type="checkbox" name="أماكن الاستخدام" value="سوشيال ميديا" /><span>سوشيال ميديا</span></label>
+            <label class="chip"><input type="checkbox" name="أماكن الاستخدام" value="لافتة محل" /><span>لافتة محل</span></label>
+            <label class="chip"><input type="checkbox" name="أماكن الاستخدام" value="مطبوعات" /><span>مطبوعات</span></label>
+            <label class="chip"><input type="checkbox" name="أماكن الاستخدام" value="تغليف منتجات" /><span>تغليف منتجات</span></label>
+            <label class="chip"><input type="checkbox" name="أماكن الاستخدام" value="يونيفورم" /><span>يونيفورم</span></label>
+            <label class="chip"><input type="checkbox" name="أماكن الاستخدام" value="موقع إلكتروني" /><span>موقع إلكتروني</span></label>
+            <label class="chip"><input type="checkbox" name="أماكن الاستخدام" value="سيارات" /><span>سيارات</span></label>
+          </div>
+        </div>
+
+        <div class="field">
+          <label class="flabel" for="deadline">الموعد المطلوب للتسليم <span class="opt">اختياري</span></label>
+          <input type="date" id="deadline" name="الموعد المطلوب للتسليم" />
+        </div>
+        <div class="field">
+          <span class="flabel" id="oldLogoLabel">عندك لوجو قديم؟</span>
+          <div class="chips" role="radiogroup" aria-labelledby="oldLogoLabel">
+            <label class="chip"><input type="radio" name="لوجو قديم أم جديد" value="تطوير لوجو موجود" /><span>أيوه، عاوز أطوّره</span></label>
+            <label class="chip"><input type="radio" name="لوجو قديم أم جديد" value="تصميم من الصفر" /><span>لأ، من الصفر</span></label>
+          </div>
+        </div>
+
+        <div class="field full">
+          <label class="flabel" for="notes">ملاحظات إضافية <span class="opt">اختياري</span></label>
+          <textarea id="notes" name="ملاحظات إضافية" placeholder="أي حاجة تانية في دماغك: رمز معين عاوزه، إحساس عاوز اللوجو يوصله، حاجات تتجنبها…"></textarea>
+        </div>
+      </div>
+    </section>
+
+    <div class="submit-zone">
+      <div class="error-banner" id="errorBanner" role="alert">
+        حصلت مشكلة والطلب ما اتبعتش. جرّب تاني، أو ابعتلنا على
+        <a href="https://wa.me/message/3UHBFRQGJ25XJ1?src=qr" target="_blank" rel="noopener">الواتساب مباشرة</a>
+        وهنكمل من هناك.
+      </div>
+      <button type="submit" class="submit" id="submitBtn">
+        <span class="spinner" aria-hidden="true"></span>
+        <span id="submitLabel">ابعت طلب اللوجو 🦅</span>
+      </button>
+      <p class="submit-note">طلبك هيوصلنا على الإيميل فورًا، وهنراجع التفاصيل ونتواصل معاك على <strong>الواتساب</strong> في أقرب وقت.</p>
+    </div>
+  </form>
+
+  <!-- Success -->
+  <div class="success" id="successBox" role="status">
+    <div class="seal" aria-hidden="true">
+      <svg width="42" height="42" viewBox="0 0 24 24" fill="none" stroke="#f2d67c" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+    </div>
+    <h2>وصلنا طلبك، شكرًا ليك 🦅</h2>
+    <p>طلب تصميم اللوجو اتبعت بنجاح. هنراجع التفاصيل ونتواصل معاك على <strong>الواتساب</strong> قريب عشان نبدأ الشغل.</p>
+    <dl class="summary" id="successSummary"></dl>
+    <button type="button" class="again" id="againBtn">ابعت طلب لوجو تاني</button>
+  </div>
+
+  <footer>
+    <div class="brand-line">BLACK&nbsp;EAGLE</div>
+    <div>
+      <a href="https://wa.me/message/3UHBFRQGJ25XJ1?src=qr" target="_blank" rel="noopener">واتساب</a>
+      ·
+      <a href="https://www.behance.net/codenn" target="_blank" rel="noopener">أعمالنا على بيهانس</a>
+    </div>
+  </footer>
+
+</div>
+
+<script>
+(function(){
+  "use strict";
+  var form = document.getElementById('logoForm');
+  var submitBtn = document.getElementById('submitBtn');
+  var submitLabel = document.getElementById('submitLabel');
+  var errorBanner = document.getElementById('errorBanner');
+  var successBox = document.getElementById('successBox');
+  var progressBar = document.getElementById('progressBar');
+
+  /* ---------- Color swatches ---------- */
+  var COLORS = [
+    {name:'أسود',    hex:'#17171a', check:'#f2d67c'},
+    {name:'دهبي',    hex:'linear-gradient(135deg,#a9821f,#f2d67c 55%,#d4af37)', check:'#1a1405'},
+    {name:'أزرق',    hex:'#2563eb', check:'#ffffff'},
+    {name:'أحمر',    hex:'#dc2626', check:'#ffffff'},
+    {name:'أخضر',    hex:'#16a34a', check:'#ffffff'},
+    {name:'برتقالي', hex:'#f97316', check:'#ffffff'},
+    {name:'بنفسجي',  hex:'#7c3aed', check:'#ffffff'},
+    {name:'وردي',    hex:'#ec4899', check:'#ffffff'},
+    {name:'فضي',     hex:'linear-gradient(135deg,#8a8f98,#e8eaee 55%,#b9bec7)', check:'#22242a'},
+    {name:'بني',     hex:'#7c4a21', check:'#ffffff'}
+  ];
+  var checkSvg = function(color){
+    return '<svg viewBox="0 0 24 24" fill="none" stroke="'+color+'" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>';
+  };
+  var swatchesBox = document.getElementById('swatches');
+  COLORS.forEach(function(c){
+    var label = document.createElement('label');
+    label.className = 'swatch';
+    label.innerHTML =
+      '<input type="checkbox" name="الألوان المفضلة" value="'+c.name+'" aria-label="لون '+c.name+'" />' +
+      '<span class="circle" style="background:'+c.hex+'">'+checkSvg(c.check)+'</span>' +
+      '<span class="name">'+c.name+'</span>';
+    swatchesBox.appendChild(label);
+  });
+
+  /* Custom color */
+  var customWrap = document.createElement('label');
+  customWrap.className = 'swatch custom-color';
+  customWrap.id = 'customColorWrap';
+  customWrap.innerHTML =
+    '<input type="color" id="customColorInput" value="#d4af37" aria-label="اختار لون مخصص" />' +
+    '<span class="circle" id="customCircle">'+checkSvg('#ffffff')+'</span>' +
+    '<span class="name" id="customName">لون آخر</span>' +
+    '<button type="button" class="clear-custom" id="clearCustom">إلغاء</button>';
+  swatchesBox.appendChild(customWrap);
+
+  var customInput = document.getElementById('customColorInput');
+  var customCircle = document.getElementById('customCircle');
+  var customName = document.getElementById('customName');
+  var customValue = '';
+  customInput.addEventListener('input', function(){
+    customValue = customInput.value;
+    customWrap.classList.add('picked');
+    customCircle.style.background = customValue;
+    customName.textContent = customValue.toUpperCase();
+    updateProgress();
+  });
+  document.getElementById('clearCustom').addEventListener('click', function(e){
+    e.preventDefault();
+    e.stopPropagation();
+    customValue = '';
+    customWrap.classList.remove('picked');
+    customCircle.style.background = '';
+    customName.textContent = 'لون آخر';
+    updateProgress();
+  });
+
+  /* ---------- Date min = today ---------- */
+  var deadline = document.getElementById('deadline');
+  var today = new Date();
+  var pad = function(n){ return (n<10?'0':'')+n; };
+  deadline.min = today.getFullYear()+'-'+pad(today.getMonth()+1)+'-'+pad(today.getDate());
+
+  /* ---------- Step navigation ---------- */
+  document.querySelectorAll('.step').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var el = document.getElementById(btn.getAttribute('data-target'));
+      if(el) el.scrollIntoView({behavior:'smooth', block:'start'});
+    });
+  });
+
+  /* ---------- Progress ---------- */
+  var requiredIds = ['clientName','whatsapp','brandName','brandActivity'];
+  function sectionDone(id){
+    var sec = document.getElementById(id);
+    if(!sec) return false;
+    if(id==='sec1') return val('clientName') && validPhone(val('whatsapp'));
+    if(id==='sec2') return val('brandName') && val('brandActivity');
+    if(id==='sec3') return !!sec.querySelector('input:checked') || !!customValue;
+    if(id==='sec4') return !!sec.querySelector('input:checked') || !!deadline.value || !!val('notes');
+    return false;
+  }
+  function val(id){ var el=document.getElementById(id); return el ? el.value.trim() : ''; }
+  function validPhone(p){
+    var digits = p.replace(/[^\d]/g,'');
+    return digits.length >= 8 && digits.length <= 15;
+  }
+  function updateProgress(){
+    var done = 0, total = 4;
+    ['sec1','sec2','sec3','sec4'].forEach(function(id, i){
+      var isDone = sectionDone(id);
+      if(isDone) done++;
+      var stepBtn = document.querySelectorAll('.step')[i];
+      if(stepBtn) stepBtn.classList.toggle('done', !!isDone);
+    });
+    progressBar.style.width = Math.round(done/total*100) + '%';
+  }
+  form.addEventListener('input', updateProgress);
+  form.addEventListener('change', updateProgress);
+  updateProgress();
+
+  /* ---------- Validation ---------- */
+  function setError(id, show){
+    var input = document.getElementById(id);
+    var err = form.querySelector('[data-err-for="'+id+'"]');
+    if(input) input.classList.toggle('invalid', show);
+    if(err) err.classList.toggle('show', show);
+    return !show;
+  }
+  function validate(){
+    var firstBad = null;
+    var checks = [
+      ['clientName',    !!val('clientName')],
+      ['whatsapp',      validPhone(val('whatsapp'))],
+      ['clientEmail',   !val('clientEmail') || /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(val('clientEmail'))],
+      ['brandName',     !!val('brandName')],
+      ['brandActivity', !!val('brandActivity')]
+    ];
+    checks.forEach(function(pair){
+      var ok = setError(pair[0], !pair[1]);
+      if(!ok && !firstBad) firstBad = document.getElementById(pair[0]);
+    });
+    if(firstBad){
+      firstBad.scrollIntoView({behavior:'smooth', block:'center'});
+      setTimeout(function(){ firstBad.focus({preventScroll:true}); }, 450);
+      return false;
+    }
+    return true;
+  }
+  requiredIds.concat(['clientEmail']).forEach(function(id){
+    var el = document.getElementById(id);
+    el.addEventListener('input', function(){ setError(id, false); });
+  });
+
+  /* ---------- Collect data (Arabic field names, joined groups) ---------- */
+  function collect(){
+    var data = {};
+    var fd = new FormData(form);
+    fd.forEach(function(value, key){
+      if(key === '_honey') return;
+      value = String(value).trim();
+      if(data.hasOwnProperty(key)){
+        if(value) data[key] = data[key] ? data[key] + '، ' + value : value;
+      } else {
+        data[key] = value;
+      }
+    });
+    if(customValue) data['لون مخصص'] = customValue.toUpperCase();
+    /* Drop empty optional fields so the email stays clean */
+    Object.keys(data).forEach(function(k){
+      if(k.charAt(0) !== '_' && !data[k]) delete data[k];
+    });
+    data['_subject'] = 'طلب تصميم لوجو جديد — من نموذج الموقع';
+    data['_template'] = 'table';
+    data['_captcha'] = 'false';
+    data['_honey'] = '';
+    return data;
+  }
+
+  function showSuccess(data){
+    form.style.display = 'none';
+    document.getElementById('progressZone').style.display = 'none';
+    var summary = document.getElementById('successSummary');
+    var rows = [
+      ['اسمك', data['اسم العميل']],
+      ['البراند', data['اسم البراند']],
+      ['النشاط', data['نشاط البراند']],
+      ['الواتساب', data['رقم الواتساب']]
+    ].filter(function(r){ return r[1]; });
+    summary.innerHTML = rows.map(function(r){
+      return '<div><dt>'+r[0]+'</dt><dd>'+escapeHtml(r[1])+'</dd></div>';
+    }).join('');
+    summary.classList.toggle('show', rows.length > 0);
+    successBox.classList.add('show');
+    successBox.scrollIntoView({behavior:'smooth', block:'center'});
+  }
+  function escapeHtml(s){
+    return s.replace(/[&<>"']/g, function(c){
+      return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];
+    });
+  }
+
+  document.getElementById('againBtn').addEventListener('click', function(){
+    form.reset();
+    customValue = '';
+    customWrap.classList.remove('picked');
+    customCircle.style.background = '';
+    customName.textContent = 'لون آخر';
+    successBox.classList.remove('show');
+    form.style.display = '';
+    document.getElementById('progressZone').style.display = '';
+    errorBanner.classList.remove('show');
+    updateProgress();
+    window.scrollTo({top:0, behavior:'smooth'});
+  });
+
+  /* ---------- Submit via FormSubmit AJAX (stays on the page) ---------- */
+  var sending = false;
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+    if(sending) return;
+    errorBanner.classList.remove('show');
+    if(!validate()) return;
+
+    var data = collect();
+    sending = true;
+    submitBtn.disabled = true;
+    submitBtn.classList.add('sending');
+    submitLabel.textContent = 'جاري إرسال طلبك…';
+
+    var controller = ('AbortController' in window) ? new AbortController() : null;
+    var timer = controller ? setTimeout(function(){ controller.abort(); }, 25000) : null;
+
+    fetch('https://formsubmit.co/ajax/ahmedabdelkhalk33@gmail.com', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+      body: JSON.stringify(data),
+      signal: controller ? controller.signal : undefined
+    }).then(function(res){
+      return res.json().catch(function(){ return {}; }).then(function(json){
+        if(timer) clearTimeout(timer);
+        var ok = res.ok && (json.success === true || json.success === 'true');
+        if(ok){
+          showSuccess(data);
+        } else {
+          throw new Error('submit failed');
+        }
+      });
+    }).catch(function(){
+      if(timer) clearTimeout(timer);
+      errorBanner.classList.add('show');
+      errorBanner.scrollIntoView({behavior:'smooth', block:'center'});
+    }).then(function(){
+      sending = false;
+      submitBtn.disabled = false;
+      submitBtn.classList.remove('sending');
+      submitLabel.textContent = 'ابعت طلب اللوجو 🦅';
+    });
+  });
+
+  /* Returned from a classic POST with ?sent=1 */
+  if(/[?&]sent=1\b/.test(window.location.search)){
+    showSuccess({});
+  }
+})();
+</script>
+</body>
+</html>
