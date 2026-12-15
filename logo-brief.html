@@ -301,6 +301,7 @@
     <input type="hidden" name="_subject" value="طلب تصميم لوجو جديد — من نموذج الموقع" />
     <input type="hidden" name="_template" value="table" />
     <input type="hidden" name="_captcha" value="false" />
+    <input type="hidden" name="_next" value="https://blackeagle99nn.github.io/portfolio-/logo-brief.html?sent=1" />
     <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off" aria-hidden="true" />
 
     <!-- 1) بياناتك -->
@@ -723,7 +724,7 @@
     submitLabel.textContent = 'جاري إرسال طلبك…';
 
     var controller = ('AbortController' in window) ? new AbortController() : null;
-    var timer = controller ? setTimeout(function(){ controller.abort(); }, 25000) : null;
+    var timer = controller ? setTimeout(function(){ controller.abort(); }, 12000) : null;
 
     fetch('https://formsubmit.co/ajax/ahmedabdelkhalk33@gmail.com', {
       method: 'POST',
@@ -742,8 +743,14 @@
       });
     }).catch(function(){
       if(timer) clearTimeout(timer);
-      errorBanner.classList.add('show');
-      errorBanner.scrollIntoView({behavior:'smooth', block:'center'});
+      /* AJAX failed: fall back to classic POST, which returns here with ?sent=1 */
+      submitLabel.textContent = 'جاري إرسال طلبك…';
+      if(customValue){
+        var ci = document.createElement('input');
+        ci.type = 'hidden'; ci.name = 'لون مخصص'; ci.value = customValue.toUpperCase();
+        form.appendChild(ci);
+      }
+      form.submit();
     }).then(function(){
       sending = false;
       submitBtn.disabled = false;
