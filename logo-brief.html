@@ -4,6 +4,19 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="dark" />
+<script>
+  /* Apply saved language (shared key "be-lang" with the homepage) before first paint */
+  (function(){
+    try{
+      if(localStorage.getItem('be-lang') === 'en'){
+        document.documentElement.lang = 'en';
+        document.documentElement.dir = 'ltr';
+        document.documentElement.classList.add('i18n-pending');
+        setTimeout(function(){ document.documentElement.classList.remove('i18n-pending'); }, 1500);
+      }
+    }catch(e){}
+  })();
+</script>
 <link rel="icon" href="data:," />
 <title>طلب تصميم لوجو — BLACK EAGLE</title>
 <meta name="description" content="املى بيانات البراند واتجاه التصميم، وطلب اللوجو هيوصلنا على طول." />
@@ -205,7 +218,7 @@
   /* ---------- Submit ---------- */
   .submit-zone{margin-top:30px;text-align:center}
   .error-banner{
-    display:none;margin-bottom:16px;padding:14px 18px;border-radius:14px;text-align:right;
+    display:none;margin-bottom:16px;padding:14px 18px;border-radius:14px;text-align:start;
     background:rgba(255,122,107,.1);border:1.5px solid rgba(255,122,107,.45);color:#ffb3a8;font-weight:600;
   }
   .error-banner.show{display:block}
@@ -256,7 +269,7 @@
   .success p{margin:0 auto;max-width:480px;color:var(--muted)}
   .success p strong{color:var(--gold-2)}
   .success .summary{
-    margin:22px auto 0;max-width:440px;text-align:right;
+    margin:22px auto 0;max-width:440px;text-align:start;
     background:#0e0e10;border:1px solid var(--line);border-radius:14px;padding:16px 18px;
     font-size:.95rem;display:none;
   }
@@ -264,7 +277,7 @@
   .success .summary div{display:flex;justify-content:space-between;gap:14px;padding:5px 0}
   .success .summary div + div{border-top:1px dashed #232329}
   .success .summary dt{color:var(--faint);font-weight:700;flex:0 0 auto}
-  .success .summary dd{margin:0;font-weight:700;text-align:left;word-break:break-word}
+  .success .summary dd{margin:0;font-weight:700;text-align:end;word-break:break-word}
   .again{
     margin-top:26px;background:none;border:1.5px solid var(--line-gold);color:var(--gold-2);
     font:inherit;font-weight:800;font-size:1rem;border-radius:12px;padding:12px 26px;min-height:52px;cursor:pointer;
@@ -280,6 +293,18 @@
     padding:10px 22px;min-height:48px;text-decoration:none;transition:background .18s;
   }
   .back-home:hover{background:rgba(212,175,55,.1)}
+  .top-row{display:flex;justify-content:space-between;align-items:center;gap:12px}
+  .lang-toggle{
+    display:inline-flex;align-items:center;gap:8px;margin-top:22px;
+    background:none;border:1.5px solid var(--line-gold);color:var(--gold-2);
+    font:inherit;font-weight:800;font-size:.95rem;border-radius:999px;
+    padding:10px 22px;min-height:48px;cursor:pointer;transition:background .18s;
+  }
+  .lang-toggle:hover{background:rgba(212,175,55,.1)}
+  html.i18n-pending body{visibility:hidden}
+  /* LTR fixes */
+  [dir="ltr"] .ltr{text-align:left}
+  [dir="ltr"] .ltr::placeholder{text-align:left}
 
   @media (prefers-reduced-motion:reduce){
     html{scroll-behavior:auto}
@@ -290,20 +315,23 @@
 <body>
 <div class="wrap">
 
-  <a class="back-home" href="index.html">→ العودة للصفحة الرئيسية</a>
+  <div class="top-row">
+    <a class="back-home" href="index.html" data-i18n="backHome">→ العودة للصفحة الرئيسية</a>
+    <button type="button" class="lang-toggle" id="langToggle" data-i18n-aria="langToggleAria" aria-label="التبديل إلى اللغة الإنجليزية">EN</button>
+  </div>
 
   <header class="hero">
     <div class="brand-line">BLACK&nbsp;EAGLE</div>
-    <h1>طلب تصميم <span class="gold">لوجو</span></h1>
-    <p>املى البيانات دي على قد ما تقدر — كل تفصيلة بتكتبها بتقرّبنا من اللوجو اللي في دماغك. الحقول اللي جنبها <strong>★</strong> هي الأساسية، والباقي اختياري.</p>
+    <h1><span data-i18n="heroTitle1">طلب تصميم </span><span class="gold" data-i18n="heroTitleGold">لوجو</span></h1>
+    <p><span data-i18n="heroIntro1">املى البيانات دي على قد ما تقدر — كل تفصيلة بتكتبها بتقرّبنا من اللوجو اللي في دماغك. الحقول اللي جنبها </span><strong>★</strong><span data-i18n="heroIntro2"> هي الأساسية، والباقي اختياري.</span></p>
   </header>
 
   <div class="progress-zone" id="progressZone">
-    <nav class="steps" aria-label="أقسام النموذج">
-      <button type="button" class="step" data-target="sec1"><span class="dot">1</span><span class="lbl">بياناتك</span></button>
-      <button type="button" class="step" data-target="sec2"><span class="dot">2</span><span class="lbl">البراند</span></button>
-      <button type="button" class="step" data-target="sec3"><span class="dot">3</span><span class="lbl">اتجاه التصميم</span></button>
-      <button type="button" class="step" data-target="sec4"><span class="dot">4</span><span class="lbl">الاستخدام والتسليم</span></button>
+    <nav class="steps" data-i18n-aria="navAria" aria-label="أقسام النموذج">
+      <button type="button" class="step" data-target="sec1"><span class="dot">1</span><span class="lbl" data-i18n="step1">بياناتك</span></button>
+      <button type="button" class="step" data-target="sec2"><span class="dot">2</span><span class="lbl" data-i18n="step2">البراند</span></button>
+      <button type="button" class="step" data-target="sec3"><span class="dot">3</span><span class="lbl" data-i18n="step3">اتجاه التصميم</span></button>
+      <button type="button" class="step" data-target="sec4"><span class="dot">4</span><span class="lbl" data-i18n="step4">الاستخدام والتسليم</span></button>
     </nav>
     <div class="bar" aria-hidden="true"><i id="progressBar"></i></div>
   </div>
@@ -320,26 +348,26 @@
       <div class="card-head">
         <div class="num">01</div>
         <div>
-          <h2>بياناتك</h2>
-          <p>عشان نعرف نوصلك ونبعتلك التصاميم.</p>
+          <h2 data-i18n="sec1Title">بياناتك</h2>
+          <p data-i18n="sec1Desc">عشان نعرف نوصلك ونبعتلك التصاميم.</p>
         </div>
       </div>
       <div class="grid">
         <div class="field">
-          <label class="flabel" for="clientName">اسمك <span class="req">★</span></label>
-          <input type="text" id="clientName" name="اسم العميل" placeholder="اسمك الكريم" autocomplete="name" required />
-          <span class="err" data-err-for="clientName">اكتب اسمك عشان نعرف بنكلم مين.</span>
+          <label class="flabel" for="clientName"><span data-i18n="lblName">اسمك</span> <span class="req">★</span></label>
+          <input type="text" id="clientName" data-i18n-ph="phName" name="اسم العميل" placeholder="اسمك الكريم" autocomplete="name" required />
+          <span class="err" data-err-for="clientName" data-i18n="errName">اكتب اسمك عشان نعرف بنكلم مين.</span>
         </div>
         <div class="field">
-          <label class="flabel" for="whatsapp">رقم الواتساب <span class="req">★</span></label>
+          <label class="flabel" for="whatsapp"><span data-i18n="lblWhatsapp">رقم الواتساب</span> <span class="req">★</span></label>
           <input type="tel" id="whatsapp" name="رقم الواتساب" class="ltr" placeholder="01xxxxxxxxx" autocomplete="tel" inputmode="tel" required />
-          <span class="hint">الرقم اللي عليه واتساب، ولو من بره مصر اكتب كود الدولة.</span>
-          <span class="err" data-err-for="whatsapp">اكتب رقم واتساب صحيح نقدر نوصلك عليه.</span>
+          <span class="hint" data-i18n="hintWhatsapp">الرقم اللي عليه واتساب، ولو من بره مصر اكتب كود الدولة.</span>
+          <span class="err" data-err-for="whatsapp" data-i18n="errWhatsapp">اكتب رقم واتساب صحيح نقدر نوصلك عليه.</span>
         </div>
         <div class="field full">
-          <label class="flabel" for="clientEmail">الإيميل <span class="opt">اختياري</span></label>
+          <label class="flabel" for="clientEmail"><span data-i18n="lblEmail">الإيميل</span> <span class="opt" data-i18n="opt">اختياري</span></label>
           <input type="email" id="clientEmail" name="إيميل العميل" class="ltr" placeholder="name@example.com" autocomplete="email" inputmode="email" />
-          <span class="err" data-err-for="clientEmail">الإيميل ده شكله مش مظبوط، راجعه أو سيبه فاضي.</span>
+          <span class="err" data-err-for="clientEmail" data-i18n="errEmail">الإيميل ده شكله مش مظبوط، راجعه أو سيبه فاضي.</span>
         </div>
       </div>
     </section>
@@ -349,36 +377,36 @@
       <div class="card-head">
         <div class="num">02</div>
         <div>
-          <h2>بيانات البراند</h2>
-          <p>قلنا البراند بتاعك اسمه إيه وبيعمل إيه.</p>
+          <h2 data-i18n="sec2Title">بيانات البراند</h2>
+          <p data-i18n="sec2Desc">قلنا البراند بتاعك اسمه إيه وبيعمل إيه.</p>
         </div>
       </div>
       <div class="grid">
         <div class="field">
-          <label class="flabel" for="brandName">اسم البراند <span class="req">★</span></label>
-          <input type="text" id="brandName" name="اسم البراند" placeholder="الاسم زي ما هيظهر في اللوجو بالظبط" required />
-          <span class="err" data-err-for="brandName">اكتب اسم البراند — ده أهم حاجة في اللوجو.</span>
+          <label class="flabel" for="brandName"><span data-i18n="lblBrandName">اسم البراند</span> <span class="req">★</span></label>
+          <input type="text" id="brandName" data-i18n-ph="phBrandName" name="اسم البراند" placeholder="الاسم زي ما هيظهر في اللوجو بالظبط" required />
+          <span class="err" data-err-for="brandName" data-i18n="errBrandName">اكتب اسم البراند — ده أهم حاجة في اللوجو.</span>
         </div>
         <div class="field">
-          <label class="flabel" for="brandNameEn">اسم البراند بالإنجليزي <span class="opt">اختياري</span></label>
-          <input type="text" id="brandNameEn" name="اسم البراند بالإنجليزية" class="ltr" placeholder="Brand name in English" />
+          <label class="flabel" for="brandNameEn"><span data-i18n="lblBrandNameEn">اسم البراند بالإنجليزي</span> <span class="opt" data-i18n="opt">اختياري</span></label>
+          <input type="text" id="brandNameEn" data-i18n-ph="phBrandNameEn" name="اسم البراند بالإنجليزية" class="ltr" placeholder="Brand name in English" />
         </div>
         <div class="field">
-          <label class="flabel" for="brandActivity">نشاط البراند <span class="req">★</span></label>
-          <input type="text" id="brandActivity" name="نشاط البراند" placeholder="مثال: مطعم بيتزا، صالون حلاقة، شركة عقارات…" required />
-          <span class="err" data-err-for="brandActivity">قلنا البراند بيشتغل في إيه.</span>
+          <label class="flabel" for="brandActivity"><span data-i18n="lblActivity">نشاط البراند</span> <span class="req">★</span></label>
+          <input type="text" id="brandActivity" data-i18n-ph="phActivity" name="نشاط البراند" placeholder="مثال: مطعم بيتزا، صالون حلاقة، شركة عقارات…" required />
+          <span class="err" data-err-for="brandActivity" data-i18n="errActivity">قلنا البراند بيشتغل في إيه.</span>
         </div>
         <div class="field">
-          <label class="flabel" for="slogan">الشعار النصي (Slogan) <span class="opt">اختياري</span></label>
-          <input type="text" id="slogan" name="الشعار النصي" placeholder="الجملة اللي تحت الاسم، لو موجودة" />
+          <label class="flabel" for="slogan"><span data-i18n="lblSlogan">الشعار النصي (Slogan)</span> <span class="opt" data-i18n="opt">اختياري</span></label>
+          <input type="text" id="slogan" data-i18n-ph="phSlogan" name="الشعار النصي" placeholder="الجملة اللي تحت الاسم، لو موجودة" />
         </div>
         <div class="field full">
-          <label class="flabel" for="audience">الجمهور المستهدف <span class="opt">اختياري</span></label>
-          <input type="text" id="audience" name="الجمهور المستهدف" placeholder="مثال: شباب من 18 لـ 35، أمهات، أصحاب شركات…" />
+          <label class="flabel" for="audience"><span data-i18n="lblAudience">الجمهور المستهدف</span> <span class="opt" data-i18n="opt">اختياري</span></label>
+          <input type="text" id="audience" data-i18n-ph="phAudience" name="الجمهور المستهدف" placeholder="مثال: شباب من 18 لـ 35، أمهات، أصحاب شركات…" />
         </div>
         <div class="field full">
-          <label class="flabel" for="brandEdge">إيه اللي بيميّز البراند بتاعك؟ <span class="opt">اختياري</span></label>
-          <textarea id="brandEdge" name="ما يميّز البراند" placeholder="إيه اللي بيخليك مختلف عن المنافسين؟ جودة، سرعة، سعر، خبرة سنين… اكتب براحتك."></textarea>
+          <label class="flabel" for="brandEdge"><span data-i18n="lblEdge">إيه اللي بيميّز البراند بتاعك؟</span> <span class="opt" data-i18n="opt">اختياري</span></label>
+          <textarea id="brandEdge" data-i18n-ph="phEdge" name="ما يميّز البراند" placeholder="إيه اللي بيخليك مختلف عن المنافسين؟ جودة، سرعة، سعر، خبرة سنين… اكتب براحتك."></textarea>
         </div>
       </div>
     </section>
@@ -388,48 +416,48 @@
       <div class="card-head">
         <div class="num">03</div>
         <div>
-          <h2>اتجاه التصميم</h2>
-          <p>ذوقك بيوجّهنا — اختار اللي قريب من اللي في دماغك.</p>
+          <h2 data-i18n="sec3Title">اتجاه التصميم</h2>
+          <p data-i18n="sec3Desc">ذوقك بيوجّهنا — اختار اللي قريب من اللي في دماغك.</p>
         </div>
       </div>
       <div class="grid">
         <div class="field full">
-          <span class="flabel" id="styleLabel">أسلوب اللوجو <span class="opt">اختار واحد أو أكتر</span></span>
+          <span class="flabel" id="styleLabel"><span data-i18n="lblStyle">أسلوب اللوجو</span> <span class="opt" data-i18n="optPickMany">اختار واحد أو أكتر</span></span>
           <div class="chips" role="group" aria-labelledby="styleLabel">
-            <label class="chip"><input type="checkbox" name="أسلوب اللوجو" value="مودرن عصري" /><span>مودرن عصري</span></label>
-            <label class="chip"><input type="checkbox" name="أسلوب اللوجو" value="كلاسيك" /><span>كلاسيك</span></label>
-            <label class="chip"><input type="checkbox" name="أسلوب اللوجو" value="مينيمال بسيط" /><span>مينيمال بسيط</span></label>
-            <label class="chip"><input type="checkbox" name="أسلوب اللوجو" value="فخم / بريميوم" /><span>فخم / بريميوم</span></label>
-            <label class="chip"><input type="checkbox" name="أسلوب اللوجو" value="مرح وشبابي" /><span>مرح وشبابي</span></label>
-            <label class="chip"><input type="checkbox" name="أسلوب اللوجو" value="خط عربي" /><span>خط عربي</span></label>
-            <label class="chip"><input type="checkbox" name="أسلوب اللوجو" value="رسمي / شركات" /><span>رسمي / شركات</span></label>
+            <label class="chip"><input type="checkbox" name="أسلوب اللوجو" value="مودرن عصري" /><span data-i18n="styleModern">مودرن عصري</span></label>
+            <label class="chip"><input type="checkbox" name="أسلوب اللوجو" value="كلاسيك" /><span data-i18n="styleClassic">كلاسيك</span></label>
+            <label class="chip"><input type="checkbox" name="أسلوب اللوجو" value="مينيمال بسيط" /><span data-i18n="styleMinimal">مينيمال بسيط</span></label>
+            <label class="chip"><input type="checkbox" name="أسلوب اللوجو" value="فخم / بريميوم" /><span data-i18n="styleLuxury">فخم / بريميوم</span></label>
+            <label class="chip"><input type="checkbox" name="أسلوب اللوجو" value="مرح وشبابي" /><span data-i18n="stylePlayful">مرح وشبابي</span></label>
+            <label class="chip"><input type="checkbox" name="أسلوب اللوجو" value="خط عربي" /><span data-i18n="styleArabic">خط عربي</span></label>
+            <label class="chip"><input type="checkbox" name="أسلوب اللوجو" value="رسمي / شركات" /><span data-i18n="styleCorporate">رسمي / شركات</span></label>
           </div>
         </div>
 
         <div class="field full">
-          <span class="flabel" id="typeLabel">نوع اللوجو <span class="opt">اختار واحد</span></span>
+          <span class="flabel" id="typeLabel"><span data-i18n="lblType">نوع اللوجو</span> <span class="opt" data-i18n="optPickOne">اختار واحد</span></span>
           <div class="chips" role="radiogroup" aria-labelledby="typeLabel">
-            <label class="chip"><input type="radio" name="نوع اللوجو" value="أيقونة + اسم" /><span>أيقونة + اسم</span></label>
-            <label class="chip"><input type="radio" name="نوع اللوجو" value="اسم فقط" /><span>اسم فقط</span></label>
-            <label class="chip"><input type="radio" name="نوع اللوجو" value="حرف واحد مميز" /><span>حرف واحد مميز</span></label>
-            <label class="chip"><input type="radio" name="نوع اللوجو" value="شعار / درع" /><span>شعار / درع</span></label>
-            <label class="chip"><input type="radio" name="نوع اللوجو" value="مش عارف — اقترح عليّا" /><span>مش عارف، اقترح عليّا</span></label>
+            <label class="chip"><input type="radio" name="نوع اللوجو" value="أيقونة + اسم" /><span data-i18n="typeIconName">أيقونة + اسم</span></label>
+            <label class="chip"><input type="radio" name="نوع اللوجو" value="اسم فقط" /><span data-i18n="typeNameOnly">اسم فقط</span></label>
+            <label class="chip"><input type="radio" name="نوع اللوجو" value="حرف واحد مميز" /><span data-i18n="typeLetter">حرف واحد مميز</span></label>
+            <label class="chip"><input type="radio" name="نوع اللوجو" value="شعار / درع" /><span data-i18n="typeEmblem">شعار / درع</span></label>
+            <label class="chip"><input type="radio" name="نوع اللوجو" value="مش عارف — اقترح عليّا" /><span data-i18n="typeUnsure">مش عارف، اقترح عليّا</span></label>
           </div>
         </div>
 
         <div class="field full">
-          <span class="flabel" id="colorsLabel">الألوان المفضلة <span class="opt">اختار اللي يعجبك</span></span>
+          <span class="flabel" id="colorsLabel"><span data-i18n="lblColors">الألوان المفضلة</span> <span class="opt" data-i18n="optPickColors">اختار اللي يعجبك</span></span>
           <div class="swatches" role="group" aria-labelledby="colorsLabel" id="swatches"></div>
         </div>
 
         <div class="field">
-          <label class="flabel" for="rejectedColors">ألوان مش عاوزها خالص <span class="opt">اختياري</span></label>
-          <input type="text" id="rejectedColors" name="ألوان مرفوضة" placeholder="مثال: بلاش أحمر ولا وردي" />
+          <label class="flabel" for="rejectedColors"><span data-i18n="lblRejected">ألوان مش عاوزها خالص</span> <span class="opt" data-i18n="opt">اختياري</span></label>
+          <input type="text" id="rejectedColors" data-i18n-ph="phRejected" name="ألوان مرفوضة" placeholder="مثال: بلاش أحمر ولا وردي" />
         </div>
         <div class="field">
-          <label class="flabel" for="examples">أمثلة تعجبك <span class="opt">اختياري</span></label>
-          <input type="text" id="examples" name="أمثلة تعجب العميل" placeholder="أسماء براندات أو روابط لوجوهات عجباك" />
-          <span class="hint">لو عندك صور، ابعتها على الواتساب بعد ما تبعت الطلب.</span>
+          <label class="flabel" for="examples"><span data-i18n="lblExamples">أمثلة تعجبك</span> <span class="opt" data-i18n="opt">اختياري</span></label>
+          <input type="text" id="examples" data-i18n-ph="phExamples" name="أمثلة تعجب العميل" placeholder="أسماء براندات أو روابط لوجوهات عجباك" />
+          <span class="hint" data-i18n="hintExamples">لو عندك صور، ابعتها على الواتساب بعد ما تبعت الطلب.</span>
         </div>
       </div>
     </section>
@@ -439,54 +467,52 @@
       <div class="card-head">
         <div class="num">04</div>
         <div>
-          <h2>الاستخدام والتسليم</h2>
-          <p>اللوجو هيعيش فين، ومحتاجه إمتى؟</p>
+          <h2 data-i18n="sec4Title">الاستخدام والتسليم</h2>
+          <p data-i18n="sec4Desc">اللوجو هيعيش فين، ومحتاجه إمتى؟</p>
         </div>
       </div>
       <div class="grid">
         <div class="field full">
-          <span class="flabel" id="usageLabel">أماكن الاستخدام <span class="opt">اختار كل اللي ينطبق</span></span>
+          <span class="flabel" id="usageLabel"><span data-i18n="lblUsage">أماكن الاستخدام</span> <span class="opt" data-i18n="optPickAll">اختار كل اللي ينطبق</span></span>
           <div class="chips" role="group" aria-labelledby="usageLabel">
-            <label class="chip"><input type="checkbox" name="أماكن الاستخدام" value="سوشيال ميديا" /><span>سوشيال ميديا</span></label>
-            <label class="chip"><input type="checkbox" name="أماكن الاستخدام" value="لافتة محل" /><span>لافتة محل</span></label>
-            <label class="chip"><input type="checkbox" name="أماكن الاستخدام" value="مطبوعات" /><span>مطبوعات</span></label>
-            <label class="chip"><input type="checkbox" name="أماكن الاستخدام" value="تغليف منتجات" /><span>تغليف منتجات</span></label>
-            <label class="chip"><input type="checkbox" name="أماكن الاستخدام" value="يونيفورم" /><span>يونيفورم</span></label>
-            <label class="chip"><input type="checkbox" name="أماكن الاستخدام" value="موقع إلكتروني" /><span>موقع إلكتروني</span></label>
-            <label class="chip"><input type="checkbox" name="أماكن الاستخدام" value="سيارات" /><span>سيارات</span></label>
+            <label class="chip"><input type="checkbox" name="أماكن الاستخدام" value="سوشيال ميديا" /><span data-i18n="useSocial">سوشيال ميديا</span></label>
+            <label class="chip"><input type="checkbox" name="أماكن الاستخدام" value="لافتة محل" /><span data-i18n="useSignage">لافتة محل</span></label>
+            <label class="chip"><input type="checkbox" name="أماكن الاستخدام" value="مطبوعات" /><span data-i18n="usePrint">مطبوعات</span></label>
+            <label class="chip"><input type="checkbox" name="أماكن الاستخدام" value="تغليف منتجات" /><span data-i18n="usePackaging">تغليف منتجات</span></label>
+            <label class="chip"><input type="checkbox" name="أماكن الاستخدام" value="يونيفورم" /><span data-i18n="useUniform">يونيفورم</span></label>
+            <label class="chip"><input type="checkbox" name="أماكن الاستخدام" value="موقع إلكتروني" /><span data-i18n="useWebsite">موقع إلكتروني</span></label>
+            <label class="chip"><input type="checkbox" name="أماكن الاستخدام" value="سيارات" /><span data-i18n="useVehicles">سيارات</span></label>
           </div>
         </div>
 
         <div class="field">
-          <label class="flabel" for="deadline">الموعد المطلوب للتسليم <span class="opt">اختياري</span></label>
+          <label class="flabel" for="deadline"><span data-i18n="lblDeadline">الموعد المطلوب للتسليم</span> <span class="opt" data-i18n="opt">اختياري</span></label>
           <input type="date" id="deadline" name="الموعد المطلوب للتسليم" />
         </div>
         <div class="field">
-          <span class="flabel" id="oldLogoLabel">عندك لوجو قديم؟</span>
+          <span class="flabel" id="oldLogoLabel" data-i18n="lblOldLogo">عندك لوجو قديم؟</span>
           <div class="chips" role="radiogroup" aria-labelledby="oldLogoLabel">
-            <label class="chip"><input type="radio" name="لوجو قديم أم جديد" value="تطوير لوجو موجود" /><span>أيوه، عاوز أطوّره</span></label>
-            <label class="chip"><input type="radio" name="لوجو قديم أم جديد" value="تصميم من الصفر" /><span>لأ، من الصفر</span></label>
+            <label class="chip"><input type="radio" name="لوجو قديم أم جديد" value="تطوير لوجو موجود" /><span data-i18n="oldLogoRedo">أيوه، عاوز أطوّره</span></label>
+            <label class="chip"><input type="radio" name="لوجو قديم أم جديد" value="تصميم من الصفر" /><span data-i18n="oldLogoNew">لأ، من الصفر</span></label>
           </div>
         </div>
 
         <div class="field full">
-          <label class="flabel" for="notes">ملاحظات إضافية <span class="opt">اختياري</span></label>
-          <textarea id="notes" name="ملاحظات إضافية" placeholder="أي حاجة تانية في دماغك: رمز معين عاوزه، إحساس عاوز اللوجو يوصله، حاجات تتجنبها…"></textarea>
+          <label class="flabel" for="notes"><span data-i18n="lblNotes">ملاحظات إضافية</span> <span class="opt" data-i18n="opt">اختياري</span></label>
+          <textarea id="notes" data-i18n-ph="phNotes" name="ملاحظات إضافية" placeholder="أي حاجة تانية في دماغك: رمز معين عاوزه، إحساس عاوز اللوجو يوصله، حاجات تتجنبها…"></textarea>
         </div>
       </div>
     </section>
 
     <div class="submit-zone">
       <div class="error-banner" id="errorBanner" role="alert">
-        حصلت مشكلة والطلب ما اتبعتش. جرّب تاني، أو ابعتلنا على
-        <a href="https://wa.me/message/3UHBFRQGJ25XJ1?src=qr" target="_blank" rel="noopener">الواتساب مباشرة</a>
-        وهنكمل من هناك.
+        <span data-i18n="errBanner1">حصلت مشكلة والطلب ما اتبعتش. جرّب تاني، أو ابعتلنا على </span><a href="https://wa.me/message/3UHBFRQGJ25XJ1?src=qr" target="_blank" rel="noopener" data-i18n="errBannerLink">الواتساب مباشرة</a><span data-i18n="errBanner2"> وهنكمل من هناك.</span>
       </div>
       <button type="submit" class="submit" id="submitBtn">
         <span class="spinner" aria-hidden="true"></span>
         <span id="submitLabel">ابعت طلب اللوجو 🦅</span>
       </button>
-      <p class="submit-note">طلبك هيوصلنا على الإيميل فورًا، وهنراجع التفاصيل ونتواصل معاك على <strong>الواتساب</strong> في أقرب وقت.</p>
+      <p class="submit-note"><span data-i18n="submitNote1">طلبك هيوصلنا على الإيميل فورًا، وهنراجع التفاصيل ونتواصل معاك على </span><strong data-i18n="whatsappWord">الواتساب</strong><span data-i18n="submitNote2"> في أقرب وقت.</span></p>
     </div>
   </form>
 
@@ -495,21 +521,21 @@
     <div class="seal" aria-hidden="true">
       <svg width="42" height="42" viewBox="0 0 24 24" fill="none" stroke="#f2d67c" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
     </div>
-    <h2>وصلنا طلبك، شكرًا ليك 🦅</h2>
-    <p>طلب تصميم اللوجو اتبعت بنجاح. هنراجع التفاصيل ونتواصل معاك على <strong>الواتساب</strong> قريب عشان نبدأ الشغل.</p>
+    <h2 data-i18n="successTitle">وصلنا طلبك، شكرًا ليك 🦅</h2>
+    <p><span data-i18n="successText1">طلب تصميم اللوجو اتبعت بنجاح. هنراجع التفاصيل ونتواصل معاك على </span><strong data-i18n="whatsappWord">الواتساب</strong><span data-i18n="successText2"> قريب عشان نبدأ الشغل.</span></p>
     <dl class="summary" id="successSummary"></dl>
     <div class="success-actions">
-      <button type="button" class="again" id="againBtn">ابعت طلب لوجو تاني</button>
-      <a class="again" href="index.html">العودة للصفحة الرئيسية</a>
+      <button type="button" class="again" id="againBtn" data-i18n="againBtn">ابعت طلب لوجو تاني</button>
+      <a class="again" href="index.html" data-i18n="successHome">العودة للصفحة الرئيسية</a>
     </div>
   </div>
 
   <footer>
     <div class="brand-line">BLACK&nbsp;EAGLE</div>
     <div>
-      <a href="https://wa.me/message/3UHBFRQGJ25XJ1?src=qr" target="_blank" rel="noopener">واتساب</a>
+      <a href="https://wa.me/message/3UHBFRQGJ25XJ1?src=qr" target="_blank" rel="noopener" data-i18n="footerWhatsapp">واتساب</a>
       ·
-      <a href="https://www.behance.net/codenn" target="_blank" rel="noopener">أعمالنا على بيهانس</a>
+      <a href="https://www.behance.net/codenn" target="_blank" rel="noopener" data-i18n="footerBehance">أعمالنا على بيهانس</a>
     </div>
   </footer>
 
@@ -525,18 +551,183 @@
   var successBox = document.getElementById('successBox');
   var progressBar = document.getElementById('progressBar');
 
+  /* ---------- i18n (Arabic default / English toggle, shared key "be-lang") ---------- */
+  var I18N = {
+    "pageTitle": {ar:"طلب تصميم لوجو — BLACK EAGLE", en:"Logo Design Request — BLACK EAGLE"},
+    "metaDesc": {ar:"املى بيانات البراند واتجاه التصميم، وطلب اللوجو هيوصلنا على طول.", en:"Tell us about your brand and the design direction you have in mind, and your logo request will reach us right away."},
+    "backHome": {ar:"→ العودة للصفحة الرئيسية", en:"← Back to homepage"},
+    "langToggleAria": {ar:"التبديل إلى اللغة الإنجليزية", en:"Switch to Arabic"},
+    "heroTitle1": {ar:"طلب تصميم ", en:"Request a "},
+    "heroTitleGold": {ar:"لوجو", en:"Logo"},
+    "heroIntro1": {ar:"املى البيانات دي على قد ما تقدر — كل تفصيلة بتكتبها بتقرّبنا من اللوجو اللي في دماغك. الحقول اللي جنبها ", en:"Fill in as much as you can — every detail you share brings us closer to the logo you have in mind. Fields marked "},
+    "heroIntro2": {ar:" هي الأساسية، والباقي اختياري.", en:" are the essentials; everything else is optional."},
+    "navAria": {ar:"أقسام النموذج", en:"Form sections"},
+    "step1": {ar:"بياناتك", en:"Your details"},
+    "step2": {ar:"البراند", en:"The brand"},
+    "step3": {ar:"اتجاه التصميم", en:"Design direction"},
+    "step4": {ar:"الاستخدام والتسليم", en:"Usage & delivery"},
+    "opt": {ar:"اختياري", en:"Optional"},
+    "sec1Title": {ar:"بياناتك", en:"Your details"},
+    "sec1Desc": {ar:"عشان نعرف نوصلك ونبعتلك التصاميم.", en:"So we can reach you and send you the designs."},
+    "lblName": {ar:"اسمك", en:"Your name"},
+    "phName": {ar:"اسمك الكريم", en:"Your full name"},
+    "errName": {ar:"اكتب اسمك عشان نعرف بنكلم مين.", en:"Please enter your name so we know who we are talking to."},
+    "lblWhatsapp": {ar:"رقم الواتساب", en:"WhatsApp number"},
+    "hintWhatsapp": {ar:"الرقم اللي عليه واتساب، ولو من بره مصر اكتب كود الدولة.", en:"The number with WhatsApp on it. If you are outside Egypt, include your country code."},
+    "errWhatsapp": {ar:"اكتب رقم واتساب صحيح نقدر نوصلك عليه.", en:"Please enter a valid WhatsApp number we can reach you on."},
+    "lblEmail": {ar:"الإيميل", en:"Email"},
+    "errEmail": {ar:"الإيميل ده شكله مش مظبوط، راجعه أو سيبه فاضي.", en:"That email does not look right — please check it or leave it blank."},
+    "sec2Title": {ar:"بيانات البراند", en:"Brand details"},
+    "sec2Desc": {ar:"قلنا البراند بتاعك اسمه إيه وبيعمل إيه.", en:"Tell us what your brand is called and what it does."},
+    "lblBrandName": {ar:"اسم البراند", en:"Brand name"},
+    "phBrandName": {ar:"الاسم زي ما هيظهر في اللوجو بالظبط", en:"The name exactly as it should appear in the logo"},
+    "errBrandName": {ar:"اكتب اسم البراند — ده أهم حاجة في اللوجو.", en:"Please enter the brand name — it is the heart of the logo."},
+    "lblBrandNameEn": {ar:"اسم البراند بالإنجليزي", en:"Brand name in English"},
+    "phBrandNameEn": {ar:"Brand name in English", en:"Brand name in English"},
+    "lblActivity": {ar:"نشاط البراند", en:"What the brand does"},
+    "phActivity": {ar:"مثال: مطعم بيتزا، صالون حلاقة، شركة عقارات…", en:"e.g. pizza restaurant, barber shop, real estate company…"},
+    "errActivity": {ar:"قلنا البراند بيشتغل في إيه.", en:"Tell us what your brand does."},
+    "lblSlogan": {ar:"الشعار النصي (Slogan)", en:"Slogan"},
+    "phSlogan": {ar:"الجملة اللي تحت الاسم، لو موجودة", en:"The tagline under the name, if you have one"},
+    "lblAudience": {ar:"الجمهور المستهدف", en:"Target audience"},
+    "phAudience": {ar:"مثال: شباب من 18 لـ 35، أمهات، أصحاب شركات…", en:"e.g. young people aged 18–35, mothers, business owners…"},
+    "lblEdge": {ar:"إيه اللي بيميّز البراند بتاعك؟", en:"What makes your brand different?"},
+    "phEdge": {ar:"إيه اللي بيخليك مختلف عن المنافسين؟ جودة، سرعة، سعر، خبرة سنين… اكتب براحتك.", en:"What sets you apart from the competition? Quality, speed, price, years of experience… write freely."},
+    "sec3Title": {ar:"اتجاه التصميم", en:"Design direction"},
+    "sec3Desc": {ar:"ذوقك بيوجّهنا — اختار اللي قريب من اللي في دماغك.", en:"Your taste guides us — pick whatever feels closest to what you have in mind."},
+    "lblStyle": {ar:"أسلوب اللوجو", en:"Logo style"},
+    "optPickMany": {ar:"اختار واحد أو أكتر", en:"Pick one or more"},
+    "styleModern": {ar:"مودرن عصري", en:"Modern"},
+    "styleClassic": {ar:"كلاسيك", en:"Classic"},
+    "styleMinimal": {ar:"مينيمال بسيط", en:"Minimal"},
+    "styleLuxury": {ar:"فخم / بريميوم", en:"Luxury / Premium"},
+    "stylePlayful": {ar:"مرح وشبابي", en:"Playful & youthful"},
+    "styleArabic": {ar:"خط عربي", en:"Arabic calligraphy"},
+    "styleCorporate": {ar:"رسمي / شركات", en:"Corporate"},
+    "lblType": {ar:"نوع اللوجو", en:"Logo type"},
+    "optPickOne": {ar:"اختار واحد", en:"Pick one"},
+    "typeIconName": {ar:"أيقونة + اسم", en:"Icon + name"},
+    "typeNameOnly": {ar:"اسم فقط", en:"Name only"},
+    "typeLetter": {ar:"حرف واحد مميز", en:"Single distinctive letter"},
+    "typeEmblem": {ar:"شعار / درع", en:"Emblem / shield"},
+    "typeUnsure": {ar:"مش عارف، اقترح عليّا", en:"Not sure — suggest something"},
+    "lblColors": {ar:"الألوان المفضلة", en:"Preferred colors"},
+    "optPickColors": {ar:"اختار اللي يعجبك", en:"Pick the ones you like"},
+    "colorBlack": {ar:"أسود", en:"Black"},
+    "colorBlackAria": {ar:"لون أسود", en:"Black color"},
+    "colorGold": {ar:"دهبي", en:"Gold"},
+    "colorGoldAria": {ar:"لون دهبي", en:"Gold color"},
+    "colorBlue": {ar:"أزرق", en:"Blue"},
+    "colorBlueAria": {ar:"لون أزرق", en:"Blue color"},
+    "colorRed": {ar:"أحمر", en:"Red"},
+    "colorRedAria": {ar:"لون أحمر", en:"Red color"},
+    "colorGreen": {ar:"أخضر", en:"Green"},
+    "colorGreenAria": {ar:"لون أخضر", en:"Green color"},
+    "colorOrange": {ar:"برتقالي", en:"Orange"},
+    "colorOrangeAria": {ar:"لون برتقالي", en:"Orange color"},
+    "colorPurple": {ar:"بنفسجي", en:"Purple"},
+    "colorPurpleAria": {ar:"لون بنفسجي", en:"Purple color"},
+    "colorPink": {ar:"وردي", en:"Pink"},
+    "colorPinkAria": {ar:"لون وردي", en:"Pink color"},
+    "colorSilver": {ar:"فضي", en:"Silver"},
+    "colorSilverAria": {ar:"لون فضي", en:"Silver color"},
+    "colorBrown": {ar:"بني", en:"Brown"},
+    "colorBrownAria": {ar:"لون بني", en:"Brown color"},
+    "customColor": {ar:"لون آخر", en:"Custom color"},
+    "customColorAria": {ar:"اختار لون مخصص", en:"Choose a custom color"},
+    "clearCustom": {ar:"إلغاء", en:"Remove"},
+    "lblRejected": {ar:"ألوان مش عاوزها خالص", en:"Colors to avoid completely"},
+    "phRejected": {ar:"مثال: بلاش أحمر ولا وردي", en:"e.g. no red, no pink"},
+    "lblExamples": {ar:"أمثلة تعجبك", en:"Examples you like"},
+    "phExamples": {ar:"أسماء براندات أو روابط لوجوهات عجباك", en:"Brand names or links to logos you like"},
+    "hintExamples": {ar:"لو عندك صور، ابعتها على الواتساب بعد ما تبعت الطلب.", en:"If you have images, send them on WhatsApp after submitting your request."},
+    "sec4Title": {ar:"الاستخدام والتسليم", en:"Usage & delivery"},
+    "sec4Desc": {ar:"اللوجو هيعيش فين، ومحتاجه إمتى؟", en:"Where will the logo live, and when do you need it?"},
+    "lblUsage": {ar:"أماكن الاستخدام", en:"Where it will be used"},
+    "optPickAll": {ar:"اختار كل اللي ينطبق", en:"Select all that apply"},
+    "useSocial": {ar:"سوشيال ميديا", en:"Social media"},
+    "useSignage": {ar:"لافتة محل", en:"Shop signage"},
+    "usePrint": {ar:"مطبوعات", en:"Printed materials"},
+    "usePackaging": {ar:"تغليف منتجات", en:"Product packaging"},
+    "useUniform": {ar:"يونيفورم", en:"Uniforms"},
+    "useWebsite": {ar:"موقع إلكتروني", en:"Website"},
+    "useVehicles": {ar:"سيارات", en:"Vehicles"},
+    "lblDeadline": {ar:"الموعد المطلوب للتسليم", en:"Requested delivery date"},
+    "lblOldLogo": {ar:"عندك لوجو قديم؟", en:"Do you have an existing logo?"},
+    "oldLogoRedo": {ar:"أيوه، عاوز أطوّره", en:"Yes, I want it redesigned"},
+    "oldLogoNew": {ar:"لأ، من الصفر", en:"No, start from scratch"},
+    "lblNotes": {ar:"ملاحظات إضافية", en:"Additional notes"},
+    "phNotes": {ar:"أي حاجة تانية في دماغك: رمز معين عاوزه، إحساس عاوز اللوجو يوصله، حاجات تتجنبها…", en:"Anything else on your mind: a symbol you want, a feeling the logo should convey, things to avoid…"},
+    "errBanner1": {ar:"حصلت مشكلة والطلب ما اتبعتش. جرّب تاني، أو ابعتلنا على ", en:"Something went wrong and your request was not sent. Please try again, or message us on "},
+    "errBannerLink": {ar:"الواتساب مباشرة", en:"WhatsApp directly"},
+    "errBanner2": {ar:" وهنكمل من هناك.", en:" and we will take it from there."},
+    "submit": {ar:"ابعت طلب اللوجو 🦅", en:"Send logo request 🦅"},
+    "sending": {ar:"جاري إرسال طلبك…", en:"Sending your request…"},
+    "submitNote1": {ar:"طلبك هيوصلنا على الإيميل فورًا، وهنراجع التفاصيل ونتواصل معاك على ", en:"Your request will reach us by email right away. We will review the details and get back to you on "},
+    "whatsappWord": {ar:"الواتساب", en:"WhatsApp"},
+    "submitNote2": {ar:" في أقرب وقت.", en:" as soon as possible."},
+    "successTitle": {ar:"وصلنا طلبك، شكرًا ليك 🦅", en:"We got your request — thank you 🦅"},
+    "successText1": {ar:"طلب تصميم اللوجو اتبعت بنجاح. هنراجع التفاصيل ونتواصل معاك على ", en:"Your logo design request was sent successfully. We will review the details and contact you on "},
+    "successText2": {ar:" قريب عشان نبدأ الشغل.", en:" soon to get started."},
+    "sumName": {ar:"اسمك", en:"Your name"},
+    "sumBrand": {ar:"البراند", en:"Brand"},
+    "sumActivity": {ar:"النشاط", en:"Business"},
+    "sumWhatsapp": {ar:"الواتساب", en:"WhatsApp"},
+    "againBtn": {ar:"ابعت طلب لوجو تاني", en:"Send another logo request"},
+    "successHome": {ar:"العودة للصفحة الرئيسية", en:"Back to homepage"},
+    "footerWhatsapp": {ar:"واتساب", en:"WhatsApp"},
+    "footerBehance": {ar:"أعمالنا على بيهانس", en:"Our work on Behance"}
+  };
+  var currentLang = 'ar';
+  try{ if(localStorage.getItem('be-lang') === 'en') currentLang = 'en'; }catch(e){}
+  function t(key){
+    var entry = I18N[key];
+    return entry ? (entry[currentLang] || entry.ar) : key;
+  }
+  var lastSuccessData = null;
+  function applyLang(lang){
+    currentLang = (lang === 'en') ? 'en' : 'ar';
+    document.documentElement.lang = currentLang;
+    document.documentElement.dir = (currentLang === 'en') ? 'ltr' : 'rtl';
+    document.title = t('pageTitle');
+    var meta = document.querySelector('meta[name="description"]');
+    if(meta) meta.setAttribute('content', t('metaDesc'));
+    document.querySelectorAll('[data-i18n]').forEach(function(el){
+      el.textContent = t(el.getAttribute('data-i18n'));
+    });
+    document.querySelectorAll('[data-i18n-ph]').forEach(function(el){
+      el.setAttribute('placeholder', t(el.getAttribute('data-i18n-ph')));
+    });
+    document.querySelectorAll('[data-i18n-aria]').forEach(function(el){
+      el.setAttribute('aria-label', t(el.getAttribute('data-i18n-aria')));
+    });
+    var toggle = document.getElementById('langToggle');
+    if(toggle) toggle.textContent = (currentLang === 'en') ? 'عربي' : 'EN';
+    /* JS-managed labels follow the active language too */
+    submitLabel.textContent = sending ? t('sending') : t('submit');
+    if(!customValue) customName.textContent = t('customColor');
+    if(lastSuccessData) renderSummary(lastSuccessData);
+    document.documentElement.classList.remove('i18n-pending');
+  }
+  document.getElementById('langToggle').addEventListener('click', function(){
+    var next = (currentLang === 'en') ? 'ar' : 'en';
+    try{ localStorage.setItem('be-lang', next); }catch(e){}
+    applyLang(next);
+  });
+
+
   /* ---------- Color swatches ---------- */
   var COLORS = [
-    {name:'أسود',    hex:'#17171a', check:'#f2d67c'},
-    {name:'دهبي',    hex:'linear-gradient(135deg,#a9821f,#f2d67c 55%,#d4af37)', check:'#1a1405'},
-    {name:'أزرق',    hex:'#2563eb', check:'#ffffff'},
-    {name:'أحمر',    hex:'#dc2626', check:'#ffffff'},
-    {name:'أخضر',    hex:'#16a34a', check:'#ffffff'},
-    {name:'برتقالي', hex:'#f97316', check:'#ffffff'},
-    {name:'بنفسجي',  hex:'#7c3aed', check:'#ffffff'},
-    {name:'وردي',    hex:'#ec4899', check:'#ffffff'},
-    {name:'فضي',     hex:'linear-gradient(135deg,#8a8f98,#e8eaee 55%,#b9bec7)', check:'#22242a'},
-    {name:'بني',     hex:'#7c4a21', check:'#ffffff'}
+    {name:'أسود', key:'colorBlack',    hex:'#17171a', check:'#f2d67c'},
+    {name:'دهبي', key:'colorGold',    hex:'linear-gradient(135deg,#a9821f,#f2d67c 55%,#d4af37)', check:'#1a1405'},
+    {name:'أزرق', key:'colorBlue',    hex:'#2563eb', check:'#ffffff'},
+    {name:'أحمر', key:'colorRed',    hex:'#dc2626', check:'#ffffff'},
+    {name:'أخضر', key:'colorGreen',    hex:'#16a34a', check:'#ffffff'},
+    {name:'برتقالي', key:'colorOrange', hex:'#f97316', check:'#ffffff'},
+    {name:'بنفسجي', key:'colorPurple',  hex:'#7c3aed', check:'#ffffff'},
+    {name:'وردي', key:'colorPink',    hex:'#ec4899', check:'#ffffff'},
+    {name:'فضي', key:'colorSilver',     hex:'linear-gradient(135deg,#8a8f98,#e8eaee 55%,#b9bec7)', check:'#22242a'},
+    {name:'بني', key:'colorBrown',     hex:'#7c4a21', check:'#ffffff'}
   ];
   var checkSvg = function(color){
     return '<svg viewBox="0 0 24 24" fill="none" stroke="'+color+'" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>';
@@ -546,9 +737,9 @@
     var label = document.createElement('label');
     label.className = 'swatch';
     label.innerHTML =
-      '<input type="checkbox" name="الألوان المفضلة" value="'+c.name+'" aria-label="لون '+c.name+'" />' +
+      '<input type="checkbox" name="الألوان المفضلة" value="'+c.name+'" data-i18n-aria="'+c.key+'Aria" aria-label="لون '+c.name+'" />' +
       '<span class="circle" style="background:'+c.hex+'">'+checkSvg(c.check)+'</span>' +
-      '<span class="name">'+c.name+'</span>';
+      '<span class="name" data-i18n="'+c.key+'">'+c.name+'</span>';
     swatchesBox.appendChild(label);
   });
 
@@ -557,10 +748,10 @@
   customWrap.className = 'swatch custom-color';
   customWrap.id = 'customColorWrap';
   customWrap.innerHTML =
-    '<input type="color" id="customColorInput" value="#d4af37" aria-label="اختار لون مخصص" />' +
+    '<input type="color" id="customColorInput" value="#d4af37" data-i18n-aria="customColorAria" aria-label="اختار لون مخصص" />' +
     '<span class="circle" id="customCircle">'+checkSvg('#ffffff')+'</span>' +
     '<span class="name" id="customName">لون آخر</span>' +
-    '<button type="button" class="clear-custom" id="clearCustom">إلغاء</button>';
+    '<button type="button" class="clear-custom" id="clearCustom" data-i18n="clearCustom">إلغاء</button>';
   swatchesBox.appendChild(customWrap);
 
   var customInput = document.getElementById('customColorInput');
@@ -580,9 +771,11 @@
     customValue = '';
     customWrap.classList.remove('picked');
     customCircle.style.background = '';
-    customName.textContent = 'لون آخر';
+    customName.textContent = t('customColor');
     updateProgress();
   });
+
+  applyLang(currentLang);
 
   /* ---------- Date min = today ---------- */
   var deadline = document.getElementById('deadline');
@@ -686,20 +879,24 @@
     return data;
   }
 
-  function showSuccess(data){
-    form.style.display = 'none';
-    document.getElementById('progressZone').style.display = 'none';
+  function renderSummary(data){
     var summary = document.getElementById('successSummary');
     var rows = [
-      ['اسمك', data['اسم العميل']],
-      ['البراند', data['اسم البراند']],
-      ['النشاط', data['نشاط البراند']],
-      ['الواتساب', data['رقم الواتساب']]
+      [t('sumName'), data['اسم العميل']],
+      [t('sumBrand'), data['اسم البراند']],
+      [t('sumActivity'), data['نشاط البراند']],
+      [t('sumWhatsapp'), data['رقم الواتساب']]
     ].filter(function(r){ return r[1]; });
     summary.innerHTML = rows.map(function(r){
       return '<div><dt>'+r[0]+'</dt><dd>'+escapeHtml(r[1])+'</dd></div>';
     }).join('');
     summary.classList.toggle('show', rows.length > 0);
+  }
+  function showSuccess(data){
+    lastSuccessData = data;
+    form.style.display = 'none';
+    document.getElementById('progressZone').style.display = 'none';
+    renderSummary(data);
     successBox.classList.add('show');
     successBox.scrollIntoView({behavior:'smooth', block:'center'});
   }
@@ -714,7 +911,7 @@
     customValue = '';
     customWrap.classList.remove('picked');
     customCircle.style.background = '';
-    customName.textContent = 'لون آخر';
+    customName.textContent = t('customColor');
     successBox.classList.remove('show');
     form.style.display = '';
     document.getElementById('progressZone').style.display = '';
@@ -735,7 +932,7 @@
     sending = true;
     submitBtn.disabled = true;
     submitBtn.classList.add('sending');
-    submitLabel.textContent = 'جاري إرسال طلبك…';
+    submitLabel.textContent = t('sending');
 
     var controller = ('AbortController' in window) ? new AbortController() : null;
     var timer = controller ? setTimeout(function(){ controller.abort(); }, 12000) : null;
@@ -758,7 +955,7 @@
     }).catch(function(){
       if(timer) clearTimeout(timer);
       /* AJAX failed: fall back to classic POST, which returns here with ?sent=1 */
-      submitLabel.textContent = 'جاري إرسال طلبك…';
+      submitLabel.textContent = t('sending');
       if(customValue){
         var ci = document.createElement('input');
         ci.type = 'hidden'; ci.name = 'لون مخصص'; ci.value = customValue.toUpperCase();
@@ -769,7 +966,7 @@
       sending = false;
       submitBtn.disabled = false;
       submitBtn.classList.remove('sending');
-      submitLabel.textContent = 'ابعت طلب اللوجو 🦅';
+      submitLabel.textContent = t('submit');
     });
   });
 

@@ -3,6 +3,9 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<script>/* apply saved language before first paint (no flash of the wrong language) */
+(function(){try{var l=localStorage.getItem("be-lang");if(l==="en"){var d=document.documentElement;d.lang="en";d.dir="ltr";d.classList.add("be-pending");setTimeout(function(){d.classList.remove("be-pending");},2000);}}catch(e){}})();</script>
+<style>html.be-pending body{visibility:hidden}</style>
 <meta name="color-scheme" content="dark" />
 <link rel="icon" type="image/x-icon" href="data:image/x-icon;base64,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" />
 <link rel="icon" type="image/png" sizes="48x48" href="data:image/png;base64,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" />
@@ -499,6 +502,25 @@
     .rv{opacity:1;transform:none}
     .marquee-track{animation:none}
   }
+  /* ---------- language toggle + LTR fixes ---------- */
+  .lang-toggle{
+    flex:none;display:inline-flex;align-items:center;justify-content:center;
+    background:var(--bg-2);color:var(--gold);border:1px solid var(--gold);
+    border-radius:999px;padding:9px 18px;min-height:42px;
+    font-weight:800;font-size:.9rem;line-height:1;letter-spacing:.02em;
+    transition:background .2s,color .2s,transform .15s;
+  }
+  .lang-toggle:hover{background:var(--gold);color:var(--accent-ink)}
+  .lang-toggle:active{transform:scale(.96)}
+  [dir="ltr"] .brand .bname{text-align:left}
+  [dir="ltr"] .stat b{text-align:left}
+  [dir="ltr"] .work{text-align:left}
+  [dir="ltr"] #fEmail{text-align:left!important}
+  [dir="ltr"] .toast{transform:translate(-50%,80px)}
+  [dir="ltr"] .toast.show{transform:translate(-50%,0)}
+  [dir="ltr"] .hero h1{line-height:1.14}
+  [dir="ltr"] .contact-big{line-height:1.18}
+  @media (max-width:680px){ .lang-toggle{padding:8px 14px;min-height:40px} }
 </style>
 <style id="beLogoCss">
 .uuid-2c44c0db-12c3-44f2-b3e8-ea1445071cb2 {
@@ -621,20 +643,21 @@
 <header id="header">
   <div class="wrap nav">
     <a class="brand" href="#top" aria-label="BLACK EAGLE">
-      <svg class="brand-logo" data-logo viewBox="0 0 254.9 309.15" role="img" aria-label="شعار BLACK EAGLE — النسر الأسود"><use href="#be-logo"></use></svg>
-      <span><span class="bname">BLACK EAGLE</span><small>أحمد · مصمم جرافيك</small></span>
+      <svg class="brand-logo" data-logo viewBox="0 0 254.9 309.15" role="img" aria-label="شعار BLACK EAGLE — النسر الأسود" data-i18n-aria="logoAria"><use href="#be-logo"></use></svg>
+      <span><span class="bname">BLACK EAGLE</span><small data-i18n="brandSmall">أحمد · مصمم جرافيك</small></span>
     </a>
     <nav>
       <ul class="nav-links" id="navLinks">
-        <li><a href="#works">أعمالي</a></li>
-        <li><a href="#services">خدماتي</a></li>
-        <li><a href="#process">طريقة الشغل</a></li>
-        <li><a href="#about">عني</a></li>
-        <li><a href="#contact">تواصل</a></li>
+        <li><a href="#works" data-i18n="navWorks">أعمالي</a></li>
+        <li><a href="#services" data-i18n="navServices">خدماتي</a></li>
+        <li><a href="#process" data-i18n="navProcess">طريقة الشغل</a></li>
+        <li><a href="#about" data-i18n="navAbout">عني</a></li>
+        <li><a href="#contact" data-i18n="navContact">تواصل</a></li>
       </ul>
     </nav>
-    <a class="btn btn-accent btn-sm" href="#contact">ابدأ مشروعك</a>
-    <button class="burger" id="burger" aria-label="فتح القائمة" aria-expanded="false">☰</button>
+    <a class="btn btn-accent btn-sm" href="#contact" data-i18n="startProject">ابدأ مشروعك</a>
+    <button class="lang-toggle" id="langToggle" type="button" aria-label="التبديل إلى الإنجليزية">EN</button>
+    <button class="burger" id="burger" aria-label="فتح القائمة" data-i18n-aria="burgerAria" aria-expanded="false">☰</button>
   </div>
 </header>
 
@@ -644,31 +667,31 @@
   <div class="hero">
     <div class="wrap hero-grid">
       <div>
-        <span class="avail"><i></i> متاح للعمل الحر والدوام الكامل</span>
-        <h1>أصمّم هويات <span class="hl">تتلاحظ</span><br />وشغل <span>بيتبع</span> لحد الطباعة</h1>
-        <p class="hero-lead">أنا <strong>أحمد</strong>، مصمم جرافيك — صاحب هوية <strong>BLACK EAGLE «النسر الأسود»</strong> — بشتغل بين عالمين: <strong>وكالة الدعاية</strong> و<strong>المطبعة</strong>. يعني التصميم اللي يوصلك مش بس شكله حلو على الشاشة — ده جاهز يتنفّذ ويتطبع صح من أول مرة: هوية بصرية، سوشيال ميديا، مطبوعات وتغليف.</p>
+        <span class="avail"><i></i> <span data-i18n="avail">متاح للعمل الحر والدوام الكامل</span></span>
+        <h1 data-i18n="heroTitle">أصمّم هويات <span class="hl">تتلاحظ</span><br />وشغل <span>بيتبع</span> لحد الطباعة</h1>
+        <p class="hero-lead" data-i18n="heroLead">أنا <strong>أحمد</strong>، مصمم جرافيك — صاحب هوية <strong>BLACK EAGLE «النسر الأسود»</strong> — بشتغل بين عالمين: <strong>وكالة الدعاية</strong> و<strong>المطبعة</strong>. يعني التصميم اللي يوصلك مش بس شكله حلو على الشاشة — ده جاهز يتنفّذ ويتطبع صح من أول مرة: هوية بصرية، سوشيال ميديا، مطبوعات وتغليف.</p>
         <div class="hero-cta">
-          <a class="btn btn-accent" href="#works">شوف أعمالي ↓</a>
-          <a class="btn btn-accent" href="logo-brief.html" target="_blank" rel="noopener">اطلب تصميم لوجو 🦅</a>
-          <a class="btn btn-wa btn-ic soc" href="https://wa.me/message/3UHBFRQGJ25XJ1?src=qr" target="_blank" rel="noopener" aria-label="واتساب">
+          <a class="btn btn-accent" href="#works" data-i18n="heroWorksBtn">شوف أعمالي ↓</a>
+          <a class="btn btn-accent" href="logo-brief.html" target="_blank" rel="noopener" data-i18n="orderLogo">اطلب تصميم لوجو 🦅</a>
+          <a class="btn btn-wa btn-ic soc" href="https://wa.me/message/3UHBFRQGJ25XJ1?src=qr" target="_blank" rel="noopener" aria-label="واتساب" data-i18n-aria="waAria">
             <svg width="21" height="21" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22c5.46 0 9.9-4.45 9.9-9.91C21.94 6.45 17.5 2 12.04 2zm0 18.13a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.24-8.24 4.54 0 8.24 3.7 8.24 8.24 0 4.54-3.7 8.23-8.24 8.23zm4.52-6.16c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.13-.16.24-.64.8-.78.97-.14.16-.29.18-.54.06-.25-.13-1.05-.38-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.01-.38.11-.51.11-.11.25-.29.37-.43.12-.15.16-.25.25-.41.08-.17.04-.31-.02-.43-.06-.13-.56-1.35-.77-1.84-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.22.25-.86.85-.86 2.07 0 1.22.89 2.4 1.01 2.56.12.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.6.19 1.13.16 1.56.1.48-.07 1.47-.6 1.81-1.19.35-.58.35-1.07.25-1.19-.1-.1-.23-.16-.48-.28z"/></svg>
           </a>
-          <a class="btn btn-be btn-ic soc" href="https://www.behance.net/codenn" target="_blank" rel="noopener" aria-label="بيهانس">
+          <a class="btn btn-be btn-ic soc" href="https://www.behance.net/codenn" target="_blank" rel="noopener" aria-label="بيهانس" data-i18n-aria="beAria">
             <span class="be-ic">Bē</span>
           </a>
         </div>
         <div class="hero-stats">
-          <div class="stat"><b><span data-count="1000">1000</span><em>+</em></b><span>مشروع منجز</span></div>
-          <div class="stat"><b><span data-count="6">6</span></b><span>برامج تصميم ومونتاج أتقنها</span></div>
-          <div class="stat"><b><span data-count="4">4</span></b><span>تخصصات أساسية</span></div>
-          <div class="stat"><b style="font-size:1.55rem;padding-top:6px">CMYK</b><span>ملفات جاهزة للطباعة</span></div>
+          <div class="stat"><b><span data-count="1000">1000</span><em>+</em></b><span data-i18n="statProjects">مشروع منجز</span></div>
+          <div class="stat"><b><span data-count="6">6</span></b><span data-i18n="statPrograms">برامج تصميم ومونتاج أتقنها</span></div>
+          <div class="stat"><b><span data-count="4">4</span></b><span data-i18n="statSpecs">تخصصات أساسية</span></div>
+          <div class="stat"><b style="font-size:1.55rem;padding-top:6px">CMYK</b><span data-i18n="statPrint">ملفات جاهزة للطباعة</span></div>
         </div>
       </div>
       <div class="hero-media">
-        <span class="hero-tag">هويتي · BLACK EAGLE ✦</span>
-        <div class="stage3d" id="stage3d" aria-label="شعار BLACK EAGLE ثلاثي الأبعاد — اسحبه لتدويره">
+        <span class="hero-tag" data-i18n="heroTag">هويتي · BLACK EAGLE ✦</span>
+        <div class="stage3d" id="stage3d" aria-label="شعار BLACK EAGLE ثلاثي الأبعاد — اسحبه لتدويره" data-i18n-aria="stageAria">
           <div class="stage-fallback" id="stageFallback">
-            <svg data-logo viewBox="0 0 254.9 309.15" role="img" aria-label="شعار BLACK EAGLE — نسر أسود بجناحين فضيين ومنقار ذهبي داخل درع"><use href="#be-logo"></use></svg>
+            <svg data-logo viewBox="0 0 254.9 309.15" role="img" aria-label="شعار BLACK EAGLE — نسر أسود بجناحين فضيين ومنقار ذهبي داخل درع" data-i18n-aria="stageLogoAria"><use href="#be-logo"></use></svg>
           </div>
         </div>
       </div>
@@ -687,567 +710,567 @@
     <div class="wrap">
       <div class="sec-head">
         <div>
-          <h2 class="sec-title">أعمال مختارة<span class="dot">.</span></h2>
-          <p class="sec-sub">أعمالي المنشورة على بيهانس بأغلفتها الأصلية — اضغط على أي مشروع وهيفتح صفحته مباشرة على بيهانس.</p>
-          <span class="count-pill">عدد المشاريع: <b>+1000</b> مشروع منجز</span>
+          <h2 class="sec-title" data-i18n="worksTitle">أعمال مختارة<span class="dot">.</span></h2>
+          <p class="sec-sub" data-i18n="worksSub">أعمالي المنشورة على بيهانس بأغلفتها الأصلية — اضغط على أي مشروع وهيفتح صفحته مباشرة على بيهانس.</p>
+          <span class="count-pill" data-i18n="countPill">عدد المشاريع: <b>+1000</b> مشروع منجز</span>
         </div>
-        <a class="btn btn-ghost btn-sm" href="https://www.behance.net/codenn" target="_blank" rel="noopener">كل أعمالي ↗</a>
+        <a class="btn btn-ghost btn-sm" href="https://www.behance.net/codenn" target="_blank" rel="noopener" data-i18n="allWorks">كل أعمالي ↗</a>
         <span class="sec-index">01 / WORK</span>
       </div>
 
-      <div class="filters" role="group" aria-label="فلترة الأعمال">
-        <button class="chip active" data-filter="all">الكل<span class="chip-n">42</span></button>
-        <button class="chip" data-filter="branding">هوية بصرية<span class="chip-n">19</span></button>
-        <button class="chip" data-filter="print">مطبوعات<span class="chip-n">17</span></button>
-        <button class="chip" data-filter="packaging">تغليف<span class="chip-n">2</span></button>
-        <button class="chip" data-filter="logo">شعارات<span class="chip-n">4</span></button>
+      <div class="filters" role="group" aria-label="فلترة الأعمال" data-i18n-aria="filtersAria">
+        <button class="chip active" data-filter="all"><span data-i18n="filterAll">الكل</span><span class="chip-n">42</span></button>
+        <button class="chip" data-filter="branding"><span data-i18n="catBranding">هوية بصرية</span><span class="chip-n">19</span></button>
+        <button class="chip" data-filter="print"><span data-i18n="catPrint">مطبوعات</span><span class="chip-n">17</span></button>
+        <button class="chip" data-filter="packaging"><span data-i18n="catPackaging">تغليف</span><span class="chip-n">2</span></button>
+        <button class="chip" data-filter="logo"><span data-i18n="catLogo">شعارات</span><span class="chip-n">4</span></button>
       </div>
 
       <div class="works-grid" id="worksGrid" style="margin-top:30px">
 
         <a class="work rv" data-cat="print" href="https://www.behance.net/gallery/227263673/MENU-ALLO-PIZZA" target="_blank" rel="noopener">
           <span class="work-media">
-            <img src="assets/work-01.png" alt="غلاف مشروع منيو مطعم «ALLO PIZZA» على بيهانس" loading="lazy" />
-            <span class="work-cat">مطبوعات</span>
+            <img src="assets/work-01.png" alt="غلاف مشروع منيو مطعم «ALLO PIZZA» على بيهانس" data-i18n-alt="w01a" loading="lazy" />
+            <span class="work-cat" data-i18n="catPrint">مطبوعات</span>
             <span class="work-open" aria-hidden="true">↗</span>
           </span>
           <span class="work-body">
-            <h3>منيو مطعم «ALLO PIZZA»</h3>
-            <p>تصميم منيو مطعم بيتزا كامل جاهز للطباعة — أكتر مشروع حقق تفاعل على بيهانس: 52 إعجاب و405 مشاهدة.</p>
-            <span class="work-meta"><span>افتح المشروع ↗</span></span>
+            <h3 data-i18n="w01t">منيو مطعم «ALLO PIZZA»</h3>
+            <p data-i18n="w01d">تصميم منيو مطعم بيتزا كامل جاهز للطباعة — أكتر مشروع حقق تفاعل على بيهانس: 52 إعجاب و405 مشاهدة.</p>
+            <span class="work-meta"><span data-i18n="openProject">افتح المشروع ↗</span></span>
           </span>
         </a>
 
         <a class="work rv" data-cat="branding" href="https://www.behance.net/gallery/228947237/TaxiF" target="_blank" rel="noopener">
           <span class="work-media">
-            <img src="assets/work-02.png" alt="غلاف مشروع هوية «TaxiF» لخدمة تاكسي على بيهانس" loading="lazy" />
-            <span class="work-cat">هوية بصرية</span>
+            <img src="assets/work-02.png" alt="غلاف مشروع هوية «TaxiF» لخدمة تاكسي على بيهانس" data-i18n-alt="w02a" loading="lazy" />
+            <span class="work-cat" data-i18n="catBranding">هوية بصرية</span>
             <span class="work-open" aria-hidden="true">↗</span>
           </span>
           <span class="work-body">
-            <h3>هوية «TaxiF» لخدمة تاكسي</h3>
-            <p>هوية بصرية لخدمة تاكسي بروح الأصفر والأسود المعروفة: واضحة، سريعة، وتتلاحظ من بعيد.</p>
-            <span class="work-meta"><span>افتح المشروع ↗</span></span>
+            <h3 data-i18n="w02t">هوية «TaxiF» لخدمة تاكسي</h3>
+            <p data-i18n="w02d">هوية بصرية لخدمة تاكسي بروح الأصفر والأسود المعروفة: واضحة، سريعة، وتتلاحظ من بعيد.</p>
+            <span class="work-meta"><span data-i18n="openProject">افتح المشروع ↗</span></span>
           </span>
         </a>
 
         <a class="work rv" data-cat="packaging" href="https://www.behance.net/gallery/228189043/BUNBITE-(Box)" target="_blank" rel="noopener">
           <span class="work-media">
-            <img src="assets/work-03.png" alt="غلاف مشروع تغليف «BUNBITE» — علبة Box على بيهانس" loading="lazy" />
-            <span class="work-cat">تغليف</span>
+            <img src="assets/work-03.png" alt="غلاف مشروع تغليف «BUNBITE» — علبة Box على بيهانس" data-i18n-alt="w03a" loading="lazy" />
+            <span class="work-cat" data-i18n="catPackaging">تغليف</span>
             <span class="work-open" aria-hidden="true">↗</span>
           </span>
           <span class="work-body">
-            <h3>تغليف «BUNBITE» — علبة Box</h3>
-            <p>تصميم علبة تغليف لبراند BUNBITE — شكل يبرز على الرف ودايلاين مظبوط للطباعة والقص والطي.</p>
-            <span class="work-meta"><span>افتح المشروع ↗</span></span>
+            <h3 data-i18n="w03t">تغليف «BUNBITE» — علبة Box</h3>
+            <p data-i18n="w03d">تصميم علبة تغليف لبراند BUNBITE — شكل يبرز على الرف ودايلاين مظبوط للطباعة والقص والطي.</p>
+            <span class="work-meta"><span data-i18n="openProject">افتح المشروع ↗</span></span>
           </span>
         </a>
 
         <a class="work rv" data-cat="branding" href="https://www.behance.net/gallery/228119603/Fruit-Festival-(OMAN)" target="_blank" rel="noopener">
           <span class="work-media">
-            <img src="assets/work-04.png" alt="غلاف مشروع مهرجان «Fruit Festival» على بيهانس" loading="lazy" />
-            <span class="work-cat">هوية بصرية</span>
+            <img src="assets/work-04.png" alt="غلاف مشروع مهرجان «Fruit Festival» على بيهانس" data-i18n-alt="w04a" loading="lazy" />
+            <span class="work-cat" data-i18n="catBranding">هوية بصرية</span>
             <span class="work-open" aria-hidden="true">↗</span>
           </span>
           <span class="work-body">
-            <h3>مهرجان «Fruit Festival»</h3>
-            <p>هوية وتصميمات مهرجان فواكه — ألوان حية وروح احتفالية تناسب فعالية جماهيرية.</p>
-            <span class="work-meta"><span>افتح المشروع ↗</span></span>
+            <h3 data-i18n="w04t">مهرجان «Fruit Festival»</h3>
+            <p data-i18n="w04d">هوية وتصميمات مهرجان فواكه — ألوان حية وروح احتفالية تناسب فعالية جماهيرية.</p>
+            <span class="work-meta"><span data-i18n="openProject">افتح المشروع ↗</span></span>
           </span>
         </a>
 
         <a class="work rv" data-cat="print" href="https://www.behance.net/gallery/226764055/JAMA-Company-profile-Flyer" target="_blank" rel="noopener">
           <span class="work-media">
-            <img src="assets/work-05.jpg" alt="غلاف مشروع بروفايل وفلاير شركة «JAMA» على بيهانس" loading="lazy" />
-            <span class="work-cat">مطبوعات</span>
+            <img src="assets/work-05.jpg" alt="غلاف مشروع بروفايل وفلاير شركة «JAMA» على بيهانس" data-i18n-alt="w05a" loading="lazy" />
+            <span class="work-cat" data-i18n="catPrint">مطبوعات</span>
             <span class="work-open" aria-hidden="true">↗</span>
           </span>
           <span class="work-body">
-            <h3>بروفايل وفلاير شركة «JAMA»</h3>
-            <p>بروفايل شركة وفلاير تعريفي — إخراج كامل بصفحات منظمة وملفات جاهزة للطباعة.</p>
-            <span class="work-meta"><span>افتح المشروع ↗</span></span>
+            <h3 data-i18n="w05t">بروفايل وفلاير شركة «JAMA»</h3>
+            <p data-i18n="w05d">بروفايل شركة وفلاير تعريفي — إخراج كامل بصفحات منظمة وملفات جاهزة للطباعة.</p>
+            <span class="work-meta"><span data-i18n="openProject">افتح المشروع ↗</span></span>
           </span>
         </a>
 
         <a class="work rv" data-cat="print" href="https://www.behance.net/gallery/226160065/Chamber-of-commerce-Oman" target="_blank" rel="noopener">
           <span class="work-media">
-            <img src="assets/work-06.jpg" alt="غلاف مشروع غرفة التجارة — مواد مؤسسية على بيهانس" loading="lazy" />
-            <span class="work-cat">مطبوعات</span>
+            <img src="assets/work-06.jpg" alt="غلاف مشروع غرفة التجارة — مواد مؤسسية على بيهانس" data-i18n-alt="w06a" loading="lazy" />
+            <span class="work-cat" data-i18n="catPrint">مطبوعات</span>
             <span class="work-open" aria-hidden="true">↗</span>
           </span>
           <span class="work-body">
-            <h3>غرفة التجارة — مواد مؤسسية</h3>
-            <p>مواد وبروفايلات مؤسسية لغرفة التجارة — تصميم رسمي رصين بهوية مؤسسية ثابتة وملفات جاهزة للطباعة.</p>
-            <span class="work-meta"><span>افتح المشروع ↗</span></span>
+            <h3 data-i18n="w06t">غرفة التجارة — مواد مؤسسية</h3>
+            <p data-i18n="w06d">مواد وبروفايلات مؤسسية لغرفة التجارة — تصميم رسمي رصين بهوية مؤسسية ثابتة وملفات جاهزة للطباعة.</p>
+            <span class="work-meta"><span data-i18n="openProject">افتح المشروع ↗</span></span>
           </span>
         </a>
 
         <a class="work rv" data-cat="branding" href="https://www.behance.net/gallery/225041113/EJAAD-2024" target="_blank" rel="noopener">
           <span class="work-media">
-            <img src="assets/work-07.jpg" alt="غلاف مشروع فعالية «EJAAD 2024» على بيهانس" loading="lazy" />
-            <span class="work-cat">هوية بصرية</span>
+            <img src="assets/work-07.jpg" alt="غلاف مشروع فعالية «EJAAD 2024» على بيهانس" data-i18n-alt="w07a" loading="lazy" />
+            <span class="work-cat" data-i18n="catBranding">هوية بصرية</span>
             <span class="work-open" aria-hidden="true">↗</span>
           </span>
           <span class="work-body">
-            <h3>فعالية «EJAAD 2024»</h3>
-            <p>هوية ومواد فعالية EJAAD 2024 — تصميمات حدث سنوي بروح عصرية وشبكة بصرية موحدة لكل المواد.</p>
-            <span class="work-meta"><span>افتح المشروع ↗</span></span>
+            <h3 data-i18n="w07t">فعالية «EJAAD 2024»</h3>
+            <p data-i18n="w07d">هوية ومواد فعالية EJAAD 2024 — تصميمات حدث سنوي بروح عصرية وشبكة بصرية موحدة لكل المواد.</p>
+            <span class="work-meta"><span data-i18n="openProject">افتح المشروع ↗</span></span>
           </span>
         </a>
 
         <a class="work rv" data-cat="branding" href="https://www.behance.net/gallery/225040781/SOCCA-World-Cup-2024-in-Oman" target="_blank" rel="noopener">
           <span class="work-media">
-            <img src="assets/work-08.jpg" alt="غلاف مشروع بطولة «SOCCA World Cup 2024» على بيهانس" loading="lazy" />
-            <span class="work-cat">هوية بصرية</span>
+            <img src="assets/work-08.jpg" alt="غلاف مشروع بطولة «SOCCA World Cup 2024» على بيهانس" data-i18n-alt="w08a" loading="lazy" />
+            <span class="work-cat" data-i18n="catBranding">هوية بصرية</span>
             <span class="work-open" aria-hidden="true">↗</span>
           </span>
           <span class="work-body">
-            <h3>بطولة «SOCCA World Cup 2024»</h3>
-            <p>تصميمات وهوية بطولة كأس العالم للسوكا 2024 — مواد فعالية رياضية عالمية بروح حماسية.</p>
-            <span class="work-meta"><span>افتح المشروع ↗</span></span>
+            <h3 data-i18n="w08t">بطولة «SOCCA World Cup 2024»</h3>
+            <p data-i18n="w08d">تصميمات وهوية بطولة كأس العالم للسوكا 2024 — مواد فعالية رياضية عالمية بروح حماسية.</p>
+            <span class="work-meta"><span data-i18n="openProject">افتح المشروع ↗</span></span>
           </span>
         </a>
 
         <a class="work rv" data-cat="branding" href="https://www.behance.net/gallery/220222051/OMAN-INTERNATIONAL-INVESTMENT-FORUM" target="_blank" rel="noopener">
           <span class="work-media">
-            <img src="assets/work-09.png" alt="غلاف مشروع منتدى الاستثمار الدولي على بيهانس" loading="lazy" />
-            <span class="work-cat">هوية بصرية</span>
+            <img src="assets/work-09.png" alt="غلاف مشروع منتدى الاستثمار الدولي على بيهانس" data-i18n-alt="w09a" loading="lazy" />
+            <span class="work-cat" data-i18n="catBranding">هوية بصرية</span>
             <span class="work-open" aria-hidden="true">↗</span>
           </span>
           <span class="work-body">
-            <h3>منتدى الاستثمار الدولي</h3>
-            <p>هوية ومواد منتدى استثمار دولي — تصميمات مؤتمرات بروح رسمية واقتصادية وملفات جاهزة للتنفيذ.</p>
-            <span class="work-meta"><span>افتح المشروع ↗</span></span>
+            <h3 data-i18n="w09t">منتدى الاستثمار الدولي</h3>
+            <p data-i18n="w09d">هوية ومواد منتدى استثمار دولي — تصميمات مؤتمرات بروح رسمية واقتصادية وملفات جاهزة للتنفيذ.</p>
+            <span class="work-meta"><span data-i18n="openProject">افتح المشروع ↗</span></span>
           </span>
         </a>
 
         <a class="work rv" data-cat="print" href="https://www.behance.net/gallery/209109007/Paper-A4" target="_blank" rel="noopener">
           <span class="work-media">
-            <img src="assets/work-10.png" alt="غلاف مشروع مطبوعات «Paper A4» على بيهانس" loading="lazy" />
-            <span class="work-cat">مطبوعات</span>
+            <img src="assets/work-10.png" alt="غلاف مشروع مطبوعات «Paper A4» على بيهانس" data-i18n-alt="w10a" loading="lazy" />
+            <span class="work-cat" data-i18n="catPrint">مطبوعات</span>
             <span class="work-open" aria-hidden="true">↗</span>
           </span>
           <span class="work-body">
-            <h3>مطبوعات «Paper A4»</h3>
-            <p>تصميمات مطبوعة على ورق A4 — أوراق ومطبوعات يومية بهوية متناسقة وملفات جاهزة للمطبعة.</p>
-            <span class="work-meta"><span>افتح المشروع ↗</span></span>
+            <h3 data-i18n="w10t">مطبوعات «Paper A4»</h3>
+            <p data-i18n="w10d">تصميمات مطبوعة على ورق A4 — أوراق ومطبوعات يومية بهوية متناسقة وملفات جاهزة للمطبعة.</p>
+            <span class="work-meta"><span data-i18n="openProject">افتح المشروع ↗</span></span>
           </span>
         </a>
 
         <a class="work rv" data-cat="print" href="https://www.behance.net/gallery/207964263/Business-cards" target="_blank" rel="noopener">
           <span class="work-media">
-            <img src="assets/work-11.jpg" alt="غلاف مشروع بطاقات أعمال «Business Cards» على بيهانس" loading="lazy" />
-            <span class="work-cat">مطبوعات</span>
+            <img src="assets/work-11.jpg" alt="غلاف مشروع بطاقات أعمال «Business Cards» على بيهانس" data-i18n-alt="w11a" loading="lazy" />
+            <span class="work-cat" data-i18n="catPrint">مطبوعات</span>
             <span class="work-open" aria-hidden="true">↗</span>
           </span>
           <span class="work-body">
-            <h3>بطاقات أعمال «Business Cards»</h3>
-            <p>تصميم بطاقات أعمال بوجهين — مقاسات قياسية وملفات جاهزة للطباعة بجودة عالية.</p>
-            <span class="work-meta"><span>افتح المشروع ↗</span></span>
+            <h3 data-i18n="w11t">بطاقات أعمال «Business Cards»</h3>
+            <p data-i18n="w11d">تصميم بطاقات أعمال بوجهين — مقاسات قياسية وملفات جاهزة للطباعة بجودة عالية.</p>
+            <span class="work-meta"><span data-i18n="openProject">افتح المشروع ↗</span></span>
           </span>
         </a>
 
         <a class="work rv" data-cat="print" href="https://www.behance.net/gallery/205814667/Roll-Up-X-Banner" target="_blank" rel="noopener">
           <span class="work-media">
-            <img src="assets/work-12.jpg" alt="غلاف مشروع رول أب و X-Banner على بيهانس" loading="lazy" />
-            <span class="work-cat">مطبوعات</span>
+            <img src="assets/work-12.jpg" alt="غلاف مشروع رول أب و X-Banner على بيهانس" data-i18n-alt="w12a" loading="lazy" />
+            <span class="work-cat" data-i18n="catPrint">مطبوعات</span>
             <span class="work-open" aria-hidden="true">↗</span>
           </span>
           <span class="work-body">
-            <h3>رول أب و X-Banner</h3>
-            <p>تصميمات رول أب وإكس بانر للمعارض والفعاليات — مقاسات قياسية وملفات طباعة كبيرة مظبوطة بالمليمتر.</p>
-            <span class="work-meta"><span>افتح المشروع ↗</span></span>
+            <h3 data-i18n="w12t">رول أب و X-Banner</h3>
+            <p data-i18n="w12d">تصميمات رول أب وإكس بانر للمعارض والفعاليات — مقاسات قياسية وملفات طباعة كبيرة مظبوطة بالمليمتر.</p>
+            <span class="work-meta"><span data-i18n="openProject">افتح المشروع ↗</span></span>
           </span>
         </a>
 
         <a class="work rv" data-cat="print" href="https://www.behance.net/gallery/202233293/Amal-sky-Letterhead-Card" target="_blank" rel="noopener">
           <span class="work-media">
-            <img src="assets/work-13.jpg" alt="غلاف مشروع ليتر هيد وكارت «Amal Sky» على بيهانس" loading="lazy" />
-            <span class="work-cat">مطبوعات</span>
+            <img src="assets/work-13.jpg" alt="غلاف مشروع ليتر هيد وكارت «Amal Sky» على بيهانس" data-i18n-alt="w13a" loading="lazy" />
+            <span class="work-cat" data-i18n="catPrint">مطبوعات</span>
             <span class="work-open" aria-hidden="true">↗</span>
           </span>
           <span class="work-body">
-            <h3>ليتر هيد وكارت «Amal Sky»</h3>
-            <p>ليتر هيد وكارت شخصي لشركة Amal Sky — مطبوعات مؤسسية بهوية موحدة جاهزة للطباعة.</p>
-            <span class="work-meta"><span>افتح المشروع ↗</span></span>
+            <h3 data-i18n="w13t">ليتر هيد وكارت «Amal Sky»</h3>
+            <p data-i18n="w13d">ليتر هيد وكارت شخصي لشركة Amal Sky — مطبوعات مؤسسية بهوية موحدة جاهزة للطباعة.</p>
+            <span class="work-meta"><span data-i18n="openProject">افتح المشروع ↗</span></span>
           </span>
         </a>
 
         <a class="work rv" data-cat="branding" href="https://www.behance.net/gallery/200287161/ATLS-Logistics-Services" target="_blank" rel="noopener">
           <span class="work-media">
-            <img src="assets/work-14.jpg" alt="غلاف مشروع هوية «ATLS» للخدمات اللوجستية على بيهانس" loading="lazy" />
-            <span class="work-cat">هوية بصرية</span>
+            <img src="assets/work-14.jpg" alt="غلاف مشروع هوية «ATLS» للخدمات اللوجستية على بيهانس" data-i18n-alt="w14a" loading="lazy" />
+            <span class="work-cat" data-i18n="catBranding">هوية بصرية</span>
             <span class="work-open" aria-hidden="true">↗</span>
           </span>
           <span class="work-body">
-            <h3>هوية «ATLS» للخدمات اللوجستية</h3>
-            <p>هوية بصرية وشعار لشركة ATLS للخدمات اللوجستية — براند واضح وسريع القراءة يناسب قطاع النقل والشحن.</p>
-            <span class="work-meta"><span>افتح المشروع ↗</span></span>
+            <h3 data-i18n="w14t">هوية «ATLS» للخدمات اللوجستية</h3>
+            <p data-i18n="w14d">هوية بصرية وشعار لشركة ATLS للخدمات اللوجستية — براند واضح وسريع القراءة يناسب قطاع النقل والشحن.</p>
+            <span class="work-meta"><span data-i18n="openProject">افتح المشروع ↗</span></span>
           </span>
         </a>
 
         <a class="work rv" data-cat="print" href="https://www.behance.net/gallery/197257135/Noot-book-MLSA-KFS" target="_blank" rel="noopener">
           <span class="work-media">
-            <img src="assets/work-15.jpg" alt="غلاف مشروع نوت بوك «MLSA - KFS» على بيهانس" loading="lazy" />
-            <span class="work-cat">مطبوعات</span>
+            <img src="assets/work-15.jpg" alt="غلاف مشروع نوت بوك «MLSA - KFS» على بيهانس" data-i18n-alt="w15a" loading="lazy" />
+            <span class="work-cat" data-i18n="catPrint">مطبوعات</span>
             <span class="work-open" aria-hidden="true">↗</span>
           </span>
           <span class="work-body">
-            <h3>نوت بوك «MLSA - KFS»</h3>
-            <p>تصميم نوت بوك (دفتر ملاحظات) — غلاف وصفحات داخلية جاهزة للطباعة.</p>
-            <span class="work-meta"><span>افتح المشروع ↗</span></span>
+            <h3 data-i18n="w15t">نوت بوك «MLSA - KFS»</h3>
+            <p data-i18n="w15d">تصميم نوت بوك (دفتر ملاحظات) — غلاف وصفحات داخلية جاهزة للطباعة.</p>
+            <span class="work-meta"><span data-i18n="openProject">افتح المشروع ↗</span></span>
           </span>
         </a>
 
         <a class="work rv" data-cat="branding" href="https://www.behance.net/gallery/189606409/Kayan-ERK" target="_blank" rel="noopener">
           <span class="work-media">
-            <img src="assets/work-16.jpg" alt="غلاف مشروع هوية «Kayan - ERK» على بيهانس" loading="lazy" />
-            <span class="work-cat">هوية بصرية</span>
+            <img src="assets/work-16.jpg" alt="غلاف مشروع هوية «Kayan - ERK» على بيهانس" data-i18n-alt="w16a" loading="lazy" />
+            <span class="work-cat" data-i18n="catBranding">هوية بصرية</span>
             <span class="work-open" aria-hidden="true">↗</span>
           </span>
           <span class="work-body">
-            <h3>هوية «Kayan - ERK»</h3>
-            <p>هوية بصرية لبراند Kayan — شعار وتطبيقات هوية متكاملة.</p>
-            <span class="work-meta"><span>افتح المشروع ↗</span></span>
+            <h3 data-i18n="w16t">هوية «Kayan - ERK»</h3>
+            <p data-i18n="w16d">هوية بصرية لبراند Kayan — شعار وتطبيقات هوية متكاملة.</p>
+            <span class="work-meta"><span data-i18n="openProject">افتح المشروع ↗</span></span>
           </span>
         </a>
 
         <a class="work rv" data-cat="branding" href="https://www.behance.net/gallery/189605545/DrGeomatics" target="_blank" rel="noopener">
           <span class="work-media">
-            <img src="assets/work-17.jpg" alt="غلاف مشروع هوية «Dr.Geomatics» على بيهانس" loading="lazy" />
-            <span class="work-cat">هوية بصرية</span>
+            <img src="assets/work-17.jpg" alt="غلاف مشروع هوية «Dr.Geomatics» على بيهانس" data-i18n-alt="w17a" loading="lazy" />
+            <span class="work-cat" data-i18n="catBranding">هوية بصرية</span>
             <span class="work-open" aria-hidden="true">↗</span>
           </span>
           <span class="work-body">
-            <h3>هوية «Dr.Geomatics»</h3>
-            <p>هوية بصرية لـ Dr.Geomatics — شعار وتطبيقات براند احترافية.</p>
-            <span class="work-meta"><span>افتح المشروع ↗</span></span>
+            <h3 data-i18n="w17t">هوية «Dr.Geomatics»</h3>
+            <p data-i18n="w17d">هوية بصرية لـ Dr.Geomatics — شعار وتطبيقات براند احترافية.</p>
+            <span class="work-meta"><span data-i18n="openProject">افتح المشروع ↗</span></span>
           </span>
         </a>
 
         <a class="work rv" data-cat="logo" href="https://www.behance.net/gallery/183858749/Logo" target="_blank" rel="noopener">
           <span class="work-media">
-            <img src="assets/work-18.jpg" alt="غلاف مشروع مشروع «Logo» على بيهانس" loading="lazy" />
-            <span class="work-cat">شعارات</span>
+            <img src="assets/work-18.jpg" alt="غلاف مشروع مشروع «Logo» على بيهانس" data-i18n-alt="w18a" loading="lazy" />
+            <span class="work-cat" data-i18n="catLogo">شعارات</span>
             <span class="work-open" aria-hidden="true">↗</span>
           </span>
           <span class="work-body">
-            <h3>مشروع «Logo»</h3>
-            <p>مشروع شعارات منشور على بيهانس — تصميمات لوجو بهويات مختلفة.</p>
-            <span class="work-meta"><span>افتح المشروع ↗</span></span>
+            <h3 data-i18n="w18t">مشروع «Logo»</h3>
+            <p data-i18n="w18d">مشروع شعارات منشور على بيهانس — تصميمات لوجو بهويات مختلفة.</p>
+            <span class="work-meta"><span data-i18n="openProject">افتح المشروع ↗</span></span>
           </span>
         </a>
 
         <a class="work rv" data-cat="print" href="https://www.behance.net/gallery/183855191/Artwork-for-Palestine" target="_blank" rel="noopener">
           <span class="work-media">
-            <img src="assets/work-19.jpg" alt="غلاف مشروع عمل فني «Artwork for Palestine» على بيهانس" loading="lazy" />
-            <span class="work-cat">مطبوعات</span>
+            <img src="assets/work-19.jpg" alt="غلاف مشروع عمل فني «Artwork for Palestine» على بيهانس" data-i18n-alt="w19a" loading="lazy" />
+            <span class="work-cat" data-i18n="catPrint">مطبوعات</span>
             <span class="work-open" aria-hidden="true">↗</span>
           </span>
           <span class="work-body">
-            <h3>عمل فني «Artwork for Palestine»</h3>
-            <p>عمل فني تضامني عن فلسطين — بوستر فني منشور على بيهانس.</p>
-            <span class="work-meta"><span>افتح المشروع ↗</span></span>
+            <h3 data-i18n="w19t">عمل فني «Artwork for Palestine»</h3>
+            <p data-i18n="w19d">عمل فني تضامني عن فلسطين — بوستر فني منشور على بيهانس.</p>
+            <span class="work-meta"><span data-i18n="openProject">افتح المشروع ↗</span></span>
           </span>
         </a>
 
         <a class="work rv" data-cat="print" href="https://www.behance.net/gallery/181434001/separation-for-silk-screen-11-color" target="_blank" rel="noopener">
           <span class="work-media">
-            <img src="assets/work-20.jpg" alt="غلاف مشروع فصل ألوان سيلك سكرين — 11 لون على بيهانس" loading="lazy" />
-            <span class="work-cat">مطبوعات</span>
+            <img src="assets/work-20.jpg" alt="غلاف مشروع فصل ألوان سيلك سكرين — 11 لون على بيهانس" data-i18n-alt="w20a" loading="lazy" />
+            <span class="work-cat" data-i18n="catPrint">مطبوعات</span>
             <span class="work-open" aria-hidden="true">↗</span>
           </span>
           <span class="work-body">
-            <h3>فصل ألوان سيلك سكرين — 11 لون</h3>
-            <p>فصل ألوان احترافي للطباعة الحريرية (سيلك سكرين) بـ11 لون — تجهيز فني دقيق قبل الطباعة.</p>
-            <span class="work-meta"><span>افتح المشروع ↗</span></span>
+            <h3 data-i18n="w20t">فصل ألوان سيلك سكرين — 11 لون</h3>
+            <p data-i18n="w20d">فصل ألوان احترافي للطباعة الحريرية (سيلك سكرين) بـ11 لون — تجهيز فني دقيق قبل الطباعة.</p>
+            <span class="work-meta"><span data-i18n="openProject">افتح المشروع ↗</span></span>
           </span>
         </a>
 
         <a class="work rv" data-cat="branding" href="https://www.behance.net/gallery/176923447/_" target="_blank" rel="noopener">
           <span class="work-media">
-            <img src="assets/work-21.jpg" alt="غلاف مشروع هوية «أركان العمارة» على بيهانس" loading="lazy" />
-            <span class="work-cat">هوية بصرية</span>
+            <img src="assets/work-21.jpg" alt="غلاف مشروع هوية «أركان العمارة» على بيهانس" data-i18n-alt="w21a" loading="lazy" />
+            <span class="work-cat" data-i18n="catBranding">هوية بصرية</span>
             <span class="work-open" aria-hidden="true">↗</span>
           </span>
           <span class="work-body">
-            <h3>هوية «أركان العمارة»</h3>
-            <p>هوية بصرية لشركة أركان العمارة — شعار وتطبيقات براند لقطاع البناء والتشييد.</p>
-            <span class="work-meta"><span>افتح المشروع ↗</span></span>
+            <h3 data-i18n="w21t">هوية «أركان العمارة»</h3>
+            <p data-i18n="w21d">هوية بصرية لشركة أركان العمارة — شعار وتطبيقات براند لقطاع البناء والتشييد.</p>
+            <span class="work-meta"><span data-i18n="openProject">افتح المشروع ↗</span></span>
           </span>
         </a>
 
         <a class="work rv" data-cat="print" href="https://www.behance.net/gallery/171714923/_" target="_blank" rel="noopener">
           <span class="work-media">
-            <img src="assets/work-22.png" alt="غلاف مشروع بطاقات مباريات على بيهانس" loading="lazy" />
-            <span class="work-cat">مطبوعات</span>
+            <img src="assets/work-22.png" alt="غلاف مشروع بطاقات مباريات على بيهانس" data-i18n-alt="w22a" loading="lazy" />
+            <span class="work-cat" data-i18n="catPrint">مطبوعات</span>
             <span class="work-open" aria-hidden="true">↗</span>
           </span>
           <span class="work-body">
-            <h3>بطاقات مباريات</h3>
-            <p>تصميم بطاقات مباريات رياضية — كروت جاهزة للطباعة والنشر.</p>
-            <span class="work-meta"><span>افتح المشروع ↗</span></span>
+            <h3 data-i18n="w22t">بطاقات مباريات</h3>
+            <p data-i18n="w22d">تصميم بطاقات مباريات رياضية — كروت جاهزة للطباعة والنشر.</p>
+            <span class="work-meta"><span data-i18n="openProject">افتح المشروع ↗</span></span>
           </span>
         </a>
 
         <a class="work rv" data-cat="branding" href="https://www.behance.net/gallery/162277289/ID-of-the-Student-Union-of-the-FSE-KFS-University" target="_blank" rel="noopener">
           <span class="work-media">
-            <img src="assets/work-23.jpg" alt="غلاف مشروع هوية اتحاد طلاب FSE — جامعة كفر الشيخ على بيهانس" loading="lazy" />
-            <span class="work-cat">هوية بصرية</span>
+            <img src="assets/work-23.jpg" alt="غلاف مشروع هوية اتحاد طلاب FSE — جامعة كفر الشيخ على بيهانس" data-i18n-alt="w23a" loading="lazy" />
+            <span class="work-cat" data-i18n="catBranding">هوية بصرية</span>
             <span class="work-open" aria-hidden="true">↗</span>
           </span>
           <span class="work-body">
-            <h3>هوية اتحاد طلاب FSE — جامعة كفر الشيخ</h3>
-            <p>هوية اتحاد طلاب كلية التربية الرياضية بجامعة كفر الشيخ — شعار وبطاقات ومواد الاتحاد.</p>
-            <span class="work-meta"><span>افتح المشروع ↗</span></span>
+            <h3 data-i18n="w23t">هوية اتحاد طلاب FSE — جامعة كفر الشيخ</h3>
+            <p data-i18n="w23d">هوية اتحاد طلاب كلية التربية الرياضية بجامعة كفر الشيخ — شعار وبطاقات ومواد الاتحاد.</p>
+            <span class="work-meta"><span data-i18n="openProject">افتح المشروع ↗</span></span>
           </span>
         </a>
 
         <a class="work rv" data-cat="branding" href="https://www.behance.net/gallery/162276595/ID-of-the-FSE-Mansoura-University" target="_blank" rel="noopener">
           <span class="work-media">
-            <img src="assets/work-24.jpg" alt="غلاف مشروع هوية FSE — جامعة المنصورة على بيهانس" loading="lazy" />
-            <span class="work-cat">هوية بصرية</span>
+            <img src="assets/work-24.jpg" alt="غلاف مشروع هوية FSE — جامعة المنصورة على بيهانس" data-i18n-alt="w24a" loading="lazy" />
+            <span class="work-cat" data-i18n="catBranding">هوية بصرية</span>
             <span class="work-open" aria-hidden="true">↗</span>
           </span>
           <span class="work-body">
-            <h3>هوية FSE — جامعة المنصورة</h3>
-            <p>هوية كلية التربية الرياضية بجامعة المنصورة — تصميمات هوية وبطاقات تعريفية.</p>
-            <span class="work-meta"><span>افتح المشروع ↗</span></span>
+            <h3 data-i18n="w24t">هوية FSE — جامعة المنصورة</h3>
+            <p data-i18n="w24d">هوية كلية التربية الرياضية بجامعة المنصورة — تصميمات هوية وبطاقات تعريفية.</p>
+            <span class="work-meta"><span data-i18n="openProject">افتح المشروع ↗</span></span>
           </span>
         </a>
 
         <a class="work rv" data-cat="packaging" href="https://www.behance.net/gallery/153246495/_" target="_blank" rel="noopener">
           <span class="work-media">
-            <img src="assets/work-25.jpg" alt="غلاف مشروع هوية منتج «عسل الكنز» على بيهانس" loading="lazy" />
-            <span class="work-cat">تغليف</span>
+            <img src="assets/work-25.jpg" alt="غلاف مشروع هوية منتج «عسل الكنز» على بيهانس" data-i18n-alt="w25a" loading="lazy" />
+            <span class="work-cat" data-i18n="catPackaging">تغليف</span>
             <span class="work-open" aria-hidden="true">↗</span>
           </span>
           <span class="work-body">
-            <h3>هوية منتج «عسل الكنز»</h3>
-            <p>هوية منتج عسل الكنز — شعار وتصميم عبوة عسل طبيعي يبرز على الرف.</p>
-            <span class="work-meta"><span>افتح المشروع ↗</span></span>
+            <h3 data-i18n="w25t">هوية منتج «عسل الكنز»</h3>
+            <p data-i18n="w25d">هوية منتج عسل الكنز — شعار وتصميم عبوة عسل طبيعي يبرز على الرف.</p>
+            <span class="work-meta"><span data-i18n="openProject">افتح المشروع ↗</span></span>
           </span>
         </a>
 
         <a class="work rv" data-cat="print" href="https://www.behance.net/gallery/153075513/_" target="_blank" rel="noopener">
           <span class="work-media">
-            <img src="assets/work-26.jpg" alt="غلاف مشروع روشتة دكتور سعيد البحيرى على بيهانس" loading="lazy" />
-            <span class="work-cat">مطبوعات</span>
+            <img src="assets/work-26.jpg" alt="غلاف مشروع روشتة دكتور سعيد البحيرى على بيهانس" data-i18n-alt="w26a" loading="lazy" />
+            <span class="work-cat" data-i18n="catPrint">مطبوعات</span>
             <span class="work-open" aria-hidden="true">↗</span>
           </span>
           <span class="work-body">
-            <h3>روشتة دكتور سعيد البحيرى</h3>
-            <p>تصميم روشتة طبية — مطبوعة نظيفة وواضحة بهوية العيادة جاهزة للطباعة.</p>
-            <span class="work-meta"><span>افتح المشروع ↗</span></span>
+            <h3 data-i18n="w26t">روشتة دكتور سعيد البحيرى</h3>
+            <p data-i18n="w26d">تصميم روشتة طبية — مطبوعة نظيفة وواضحة بهوية العيادة جاهزة للطباعة.</p>
+            <span class="work-meta"><span data-i18n="openProject">افتح المشروع ↗</span></span>
           </span>
         </a>
 
         <a class="work rv" data-cat="print" href="https://www.behance.net/gallery/152142219/Roll-Up-Al-Salama-Hospital-Clinic" target="_blank" rel="noopener">
           <span class="work-media">
-            <img src="assets/work-27.jpg" alt="غلاف مشروع رول أب مستشفى السلامة على بيهانس" loading="lazy" />
-            <span class="work-cat">مطبوعات</span>
+            <img src="assets/work-27.jpg" alt="غلاف مشروع رول أب مستشفى السلامة على بيهانس" data-i18n-alt="w27a" loading="lazy" />
+            <span class="work-cat" data-i18n="catPrint">مطبوعات</span>
             <span class="work-open" aria-hidden="true">↗</span>
           </span>
           <span class="work-body">
-            <h3>رول أب مستشفى السلامة</h3>
-            <p>رول أب لمستشفى وعيادات السلامة — تصميم طبي واضح بمقاس قياسي جاهز للطباعة.</p>
-            <span class="work-meta"><span>افتح المشروع ↗</span></span>
+            <h3 data-i18n="w27t">رول أب مستشفى السلامة</h3>
+            <p data-i18n="w27d">رول أب لمستشفى وعيادات السلامة — تصميم طبي واضح بمقاس قياسي جاهز للطباعة.</p>
+            <span class="work-meta"><span data-i18n="openProject">افتح المشروع ↗</span></span>
           </span>
         </a>
 
         <a class="work rv" data-cat="branding" href="https://www.behance.net/gallery/151844539/_" target="_blank" rel="noopener">
           <span class="work-media">
-            <img src="assets/work-28.jpg" alt="غلاف مشروع أكاديمية «ايجى فرست فيوتشر» على بيهانس" loading="lazy" />
-            <span class="work-cat">هوية بصرية</span>
+            <img src="assets/work-28.jpg" alt="غلاف مشروع أكاديمية «ايجى فرست فيوتشر» على بيهانس" data-i18n-alt="w28a" loading="lazy" />
+            <span class="work-cat" data-i18n="catBranding">هوية بصرية</span>
             <span class="work-open" aria-hidden="true">↗</span>
           </span>
           <span class="work-body">
-            <h3>أكاديمية «ايجى فرست فيوتشر»</h3>
-            <p>تصميمات سوشيال ميديا لأكاديمية ايجى فرست فيوتشر — بوستات تسويقية بهوية موحدة.</p>
-            <span class="work-meta"><span>افتح المشروع ↗</span></span>
+            <h3 data-i18n="w28t">أكاديمية «ايجى فرست فيوتشر»</h3>
+            <p data-i18n="w28d">تصميمات سوشيال ميديا لأكاديمية ايجى فرست فيوتشر — بوستات تسويقية بهوية موحدة.</p>
+            <span class="work-meta"><span data-i18n="openProject">افتح المشروع ↗</span></span>
           </span>
         </a>
 
         <a class="work rv" data-cat="branding" href="https://www.behance.net/gallery/151801053/_" target="_blank" rel="noopener">
           <span class="work-media">
-            <img src="assets/work-29.jpg" alt="غلاف مشروع هوية «محمود عبدالمنعم عياد» على بيهانس" loading="lazy" />
-            <span class="work-cat">هوية بصرية</span>
+            <img src="assets/work-29.jpg" alt="غلاف مشروع هوية «محمود عبدالمنعم عياد» على بيهانس" data-i18n-alt="w29a" loading="lazy" />
+            <span class="work-cat" data-i18n="catBranding">هوية بصرية</span>
             <span class="work-open" aria-hidden="true">↗</span>
           </span>
           <span class="work-body">
-            <h3>هوية «محمود عبدالمنعم عياد»</h3>
-            <p>هوية متكاملة — شعار وكارت أعمال وبانر بهوية واحدة متناسقة.</p>
-            <span class="work-meta"><span>افتح المشروع ↗</span></span>
+            <h3 data-i18n="w29t">هوية «محمود عبدالمنعم عياد»</h3>
+            <p data-i18n="w29d">هوية متكاملة — شعار وكارت أعمال وبانر بهوية واحدة متناسقة.</p>
+            <span class="work-meta"><span data-i18n="openProject">افتح المشروع ↗</span></span>
           </span>
         </a>
 
         <a class="work rv" data-cat="branding" href="https://www.behance.net/gallery/151800687/_" target="_blank" rel="noopener">
           <span class="work-media">
-            <img src="assets/work-30.jpg" alt="غلاف مشروع هوية «فريق النجوم» على بيهانس" loading="lazy" />
-            <span class="work-cat">هوية بصرية</span>
+            <img src="assets/work-30.jpg" alt="غلاف مشروع هوية «فريق النجوم» على بيهانس" data-i18n-alt="w30a" loading="lazy" />
+            <span class="work-cat" data-i18n="catBranding">هوية بصرية</span>
             <span class="work-open" aria-hidden="true">↗</span>
           </span>
           <span class="work-body">
-            <h3>هوية «فريق النجوم»</h3>
-            <p>هوية فريق النجوم — شعار وتصميم تيشيرت رياضي بروح حماسية.</p>
-            <span class="work-meta"><span>افتح المشروع ↗</span></span>
+            <h3 data-i18n="w30t">هوية «فريق النجوم»</h3>
+            <p data-i18n="w30d">هوية فريق النجوم — شعار وتصميم تيشيرت رياضي بروح حماسية.</p>
+            <span class="work-meta"><span data-i18n="openProject">افتح المشروع ↗</span></span>
           </span>
         </a>
 
         <a class="work rv" data-cat="print" href="https://www.behance.net/gallery/151800381/_" target="_blank" rel="noopener">
           <span class="work-media">
-            <img src="assets/work-31.jpg" alt="غلاف مشروع كارت شركة «ابورحيم» على بيهانس" loading="lazy" />
-            <span class="work-cat">مطبوعات</span>
+            <img src="assets/work-31.jpg" alt="غلاف مشروع كارت شركة «ابورحيم» على بيهانس" data-i18n-alt="w31a" loading="lazy" />
+            <span class="work-cat" data-i18n="catPrint">مطبوعات</span>
             <span class="work-open" aria-hidden="true">↗</span>
           </span>
           <span class="work-body">
-            <h3>كارت شركة «ابورحيم»</h3>
-            <p>كارت أعمال لشركة ابورحيم — تصميم وجهين جاهز للطباعة.</p>
-            <span class="work-meta"><span>افتح المشروع ↗</span></span>
+            <h3 data-i18n="w31t">كارت شركة «ابورحيم»</h3>
+            <p data-i18n="w31d">كارت أعمال لشركة ابورحيم — تصميم وجهين جاهز للطباعة.</p>
+            <span class="work-meta"><span data-i18n="openProject">افتح المشروع ↗</span></span>
           </span>
         </a>
 
         <a class="work rv" data-cat="branding" href="https://www.behance.net/gallery/151799847/_" target="_blank" rel="noopener">
           <span class="work-media">
-            <img src="assets/work-32.jpg" alt="غلاف مشروع هوية «خالصة ستور» على بيهانس" loading="lazy" />
-            <span class="work-cat">هوية بصرية</span>
+            <img src="assets/work-32.jpg" alt="غلاف مشروع هوية «خالصة ستور» على بيهانس" data-i18n-alt="w32a" loading="lazy" />
+            <span class="work-cat" data-i18n="catBranding">هوية بصرية</span>
             <span class="work-open" aria-hidden="true">↗</span>
           </span>
           <span class="work-body">
-            <h3>هوية «خالصة ستور»</h3>
-            <p>هوية متجر خالصة ستور — شعار وتصميمات سوشيال ميديا بهوية موحدة.</p>
-            <span class="work-meta"><span>افتح المشروع ↗</span></span>
+            <h3 data-i18n="w32t">هوية «خالصة ستور»</h3>
+            <p data-i18n="w32d">هوية متجر خالصة ستور — شعار وتصميمات سوشيال ميديا بهوية موحدة.</p>
+            <span class="work-meta"><span data-i18n="openProject">افتح المشروع ↗</span></span>
           </span>
         </a>
 
         <a class="work rv" data-cat="branding" href="https://www.behance.net/gallery/151799657/Top-medical" target="_blank" rel="noopener">
           <span class="work-media">
-            <img src="assets/work-33.jpg" alt="غلاف مشروع هوية «Top Medical» على بيهانس" loading="lazy" />
-            <span class="work-cat">هوية بصرية</span>
+            <img src="assets/work-33.jpg" alt="غلاف مشروع هوية «Top Medical» على بيهانس" data-i18n-alt="w33a" loading="lazy" />
+            <span class="work-cat" data-i18n="catBranding">هوية بصرية</span>
             <span class="work-open" aria-hidden="true">↗</span>
           </span>
           <span class="work-body">
-            <h3>هوية «Top Medical»</h3>
-            <p>هوية Top Medical الطبية — شعار وتصميمات سوشيال ميديا بروح احترافية.</p>
-            <span class="work-meta"><span>افتح المشروع ↗</span></span>
+            <h3 data-i18n="w33t">هوية «Top Medical»</h3>
+            <p data-i18n="w33d">هوية Top Medical الطبية — شعار وتصميمات سوشيال ميديا بروح احترافية.</p>
+            <span class="work-meta"><span data-i18n="openProject">افتح المشروع ↗</span></span>
           </span>
         </a>
 
         <a class="work rv" data-cat="logo" href="https://www.behance.net/gallery/151799121/Fit-O-Z" target="_blank" rel="noopener">
           <span class="work-media">
-            <img src="assets/work-34.jpg" alt="غلاف مشروع شعار «Fit O&Z» على بيهانس" loading="lazy" />
-            <span class="work-cat">شعارات</span>
+            <img src="assets/work-34.jpg" alt="غلاف مشروع شعار «Fit O&Z» على بيهانس" data-i18n-alt="w34a" loading="lazy" />
+            <span class="work-cat" data-i18n="catLogo">شعارات</span>
             <span class="work-open" aria-hidden="true">↗</span>
           </span>
           <span class="work-body">
-            <h3>شعار «Fit O&Z»</h3>
-            <p>شعار براند Fit O&Z الرياضي — لوجو قوي بروح رياضية واضحة.</p>
-            <span class="work-meta"><span>افتح المشروع ↗</span></span>
+            <h3 data-i18n="w34t">شعار «Fit O&Z»</h3>
+            <p data-i18n="w34d">شعار براند Fit O&Z الرياضي — لوجو قوي بروح رياضية واضحة.</p>
+            <span class="work-meta"><span data-i18n="openProject">افتح المشروع ↗</span></span>
           </span>
         </a>
 
         <a class="work rv" data-cat="print" href="https://www.behance.net/gallery/151798951/Business-card-Abdo-Abo-Basha" target="_blank" rel="noopener">
           <span class="work-media">
-            <img src="assets/work-35.jpg" alt="غلاف مشروع كارت أعمال «Abdo Abo-Basha» على بيهانس" loading="lazy" />
-            <span class="work-cat">مطبوعات</span>
+            <img src="assets/work-35.jpg" alt="غلاف مشروع كارت أعمال «Abdo Abo-Basha» على بيهانس" data-i18n-alt="w35a" loading="lazy" />
+            <span class="work-cat" data-i18n="catPrint">مطبوعات</span>
             <span class="work-open" aria-hidden="true">↗</span>
           </span>
           <span class="work-body">
-            <h3>كارت أعمال «Abdo Abo-Basha»</h3>
-            <p>كارت أعمال شخصي — تصميم وجهين جاهز للطباعة بجودة عالية.</p>
-            <span class="work-meta"><span>افتح المشروع ↗</span></span>
+            <h3 data-i18n="w35t">كارت أعمال «Abdo Abo-Basha»</h3>
+            <p data-i18n="w35d">كارت أعمال شخصي — تصميم وجهين جاهز للطباعة بجودة عالية.</p>
+            <span class="work-meta"><span data-i18n="openProject">افتح المشروع ↗</span></span>
           </span>
         </a>
 
         <a class="work rv" data-cat="branding" href="https://www.behance.net/gallery/151795863/Sport-Store" target="_blank" rel="noopener">
           <span class="work-media">
-            <img src="assets/work-36.jpg" alt="غلاف مشروع هوية «Sport Store» على بيهانس" loading="lazy" />
-            <span class="work-cat">هوية بصرية</span>
+            <img src="assets/work-36.jpg" alt="غلاف مشروع هوية «Sport Store» على بيهانس" data-i18n-alt="w36a" loading="lazy" />
+            <span class="work-cat" data-i18n="catBranding">هوية بصرية</span>
             <span class="work-open" aria-hidden="true">↗</span>
           </span>
           <span class="work-body">
-            <h3>هوية «Sport Store»</h3>
-            <p>هوية متجر رياضي — تصميمات شعار وهوية بروح رياضية نشيطة.</p>
-            <span class="work-meta"><span>افتح المشروع ↗</span></span>
+            <h3 data-i18n="w36t">هوية «Sport Store»</h3>
+            <p data-i18n="w36d">هوية متجر رياضي — تصميمات شعار وهوية بروح رياضية نشيطة.</p>
+            <span class="work-meta"><span data-i18n="openProject">افتح المشروع ↗</span></span>
           </span>
         </a>
 
         <a class="work rv" data-cat="print" href="https://www.behance.net/gallery/151451127/_" target="_blank" rel="noopener">
           <span class="work-media">
-            <img src="assets/work-37.jpg" alt="غلاف مشروع بطاقات حضانة «نور الإيمان» على بيهانس" loading="lazy" />
-            <span class="work-cat">مطبوعات</span>
+            <img src="assets/work-37.jpg" alt="غلاف مشروع بطاقات حضانة «نور الإيمان» على بيهانس" data-i18n-alt="w37a" loading="lazy" />
+            <span class="work-cat" data-i18n="catPrint">مطبوعات</span>
             <span class="work-open" aria-hidden="true">↗</span>
           </span>
           <span class="work-body">
-            <h3>بطاقات حضانة «نور الإيمان»</h3>
-            <p>بطاقات تعريفية لطلاب حضانة نور الإيمان — تصميم مرح ومناسب للأطفال جاهز للطباعة.</p>
-            <span class="work-meta"><span>افتح المشروع ↗</span></span>
+            <h3 data-i18n="w37t">بطاقات حضانة «نور الإيمان»</h3>
+            <p data-i18n="w37d">بطاقات تعريفية لطلاب حضانة نور الإيمان — تصميم مرح ومناسب للأطفال جاهز للطباعة.</p>
+            <span class="work-meta"><span data-i18n="openProject">افتح المشروع ↗</span></span>
           </span>
         </a>
 
         <a class="work rv" data-cat="branding" href="https://www.behance.net/gallery/142828887/Quick-Move" target="_blank" rel="noopener">
           <span class="work-media">
-            <img src="assets/work-38.jpg" alt="غلاف مشروع هوية «Quick Move» على بيهانس" loading="lazy" />
-            <span class="work-cat">هوية بصرية</span>
+            <img src="assets/work-38.jpg" alt="غلاف مشروع هوية «Quick Move» على بيهانس" data-i18n-alt="w38a" loading="lazy" />
+            <span class="work-cat" data-i18n="catBranding">هوية بصرية</span>
             <span class="work-open" aria-hidden="true">↗</span>
           </span>
           <span class="work-body">
-            <h3>هوية «Quick Move»</h3>
-            <p>هوية شركة Quick Move — شعار وتطبيقات براند واضحة وسريعة القراءة.</p>
-            <span class="work-meta"><span>افتح المشروع ↗</span></span>
+            <h3 data-i18n="w38t">هوية «Quick Move»</h3>
+            <p data-i18n="w38d">هوية شركة Quick Move — شعار وتطبيقات براند واضحة وسريعة القراءة.</p>
+            <span class="work-meta"><span data-i18n="openProject">افتح المشروع ↗</span></span>
           </span>
         </a>
 
         <a class="work rv" data-cat="print" href="https://www.behance.net/gallery/136342839/_" target="_blank" rel="noopener">
           <span class="work-media">
-            <img src="assets/work-39.jpg" alt="غلاف مشروع نموذج «فاتورة مشتريات» على بيهانس" loading="lazy" />
-            <span class="work-cat">مطبوعات</span>
+            <img src="assets/work-39.jpg" alt="غلاف مشروع نموذج «فاتورة مشتريات» على بيهانس" data-i18n-alt="w39a" loading="lazy" />
+            <span class="work-cat" data-i18n="catPrint">مطبوعات</span>
             <span class="work-open" aria-hidden="true">↗</span>
           </span>
           <span class="work-body">
-            <h3>نموذج «فاتورة مشتريات»</h3>
-            <p>تصميم نموذج فاتورة مشتريات — قالب منظم وواضح جاهز للطباعة والاستخدام اليومي.</p>
-            <span class="work-meta"><span>افتح المشروع ↗</span></span>
+            <h3 data-i18n="w39t">نموذج «فاتورة مشتريات»</h3>
+            <p data-i18n="w39d">تصميم نموذج فاتورة مشتريات — قالب منظم وواضح جاهز للطباعة والاستخدام اليومي.</p>
+            <span class="work-meta"><span data-i18n="openProject">افتح المشروع ↗</span></span>
           </span>
         </a>
 
         <a class="work rv" data-cat="branding" href="https://www.behance.net/gallery/195328505/Interactive-Ramadan-2024" target="_blank" rel="noopener">
           <span class="work-media">
-            <img src="assets/work-40.jpg" alt="غلاف مشروع تصميمات «Interactive Ramadan 2024» على بيهانس" loading="lazy" />
-            <span class="work-cat">هوية بصرية</span>
+            <img src="assets/work-40.jpg" alt="غلاف مشروع تصميمات «Interactive Ramadan 2024» على بيهانس" data-i18n-alt="w40a" loading="lazy" />
+            <span class="work-cat" data-i18n="catBranding">هوية بصرية</span>
             <span class="work-open" aria-hidden="true">↗</span>
           </span>
           <span class="work-body">
-            <h3>تصميمات «Interactive Ramadan 2024»</h3>
-            <p>تصميمات تفاعلية لموسم رمضان 2024 — محتوى موسمي بروح رمضانية.</p>
-            <span class="work-meta"><span>افتح المشروع ↗</span></span>
+            <h3 data-i18n="w40t">تصميمات «Interactive Ramadan 2024»</h3>
+            <p data-i18n="w40d">تصميمات تفاعلية لموسم رمضان 2024 — محتوى موسمي بروح رمضانية.</p>
+            <span class="work-meta"><span data-i18n="openProject">افتح المشروع ↗</span></span>
           </span>
         </a>
 
         <a class="work rv" data-cat="logo" href="https://www.behance.net/gallery/151798425/logo-Card-About-You" target="_blank" rel="noopener">
           <span class="work-media">
-            <img src="assets/work-41.jpg" alt="غلاف مشروع شعار وكارت «About You» على بيهانس" loading="lazy" />
-            <span class="work-cat">شعارات</span>
+            <img src="assets/work-41.jpg" alt="غلاف مشروع شعار وكارت «About You» على بيهانس" data-i18n-alt="w41a" loading="lazy" />
+            <span class="work-cat" data-i18n="catLogo">شعارات</span>
             <span class="work-open" aria-hidden="true">↗</span>
           </span>
           <span class="work-body">
-            <h3>شعار وكارت «About You»</h3>
-            <p>شعار وكارت شخصي About You — هوية مصغرة متكاملة من اللوجو للكارت.</p>
-            <span class="work-meta"><span>افتح المشروع ↗</span></span>
+            <h3 data-i18n="w41t">شعار وكارت «About You»</h3>
+            <p data-i18n="w41d">شعار وكارت شخصي About You — هوية مصغرة متكاملة من اللوجو للكارت.</p>
+            <span class="work-meta"><span data-i18n="openProject">افتح المشروع ↗</span></span>
           </span>
         </a>
 
         <a class="work rv" data-cat="logo" href="https://www.behance.net/codenn" target="_blank" rel="noopener">
           <span class="work-media logo-media">
-            <svg data-logo viewBox="0 0 254.9 309.15" role="img" aria-label="شعار BLACK EAGLE — نسر أسود داخل درع"><use href="#be-logo"></use></svg>
-            <span class="work-cat">شعارات</span>
+            <svg data-logo viewBox="0 0 254.9 309.15" role="img" aria-label="شعار BLACK EAGLE — نسر أسود داخل درع" data-i18n-aria="logoCardAria"><use href="#be-logo"></use></svg>
+            <span class="work-cat" data-i18n="catLogo">شعارات</span>
             <span class="work-open" aria-hidden="true">↗</span>
           </span>
           <span class="work-body">
-            <h3>هوية «BLACK EAGLE» — هويتي الشخصية</h3>
-            <p>نسر أسود بجناحين فضيين ومنقار ومخالب ذهبية وعين حمرا داخل درع — هوية المصمم نفسه، وروح كل شغل بيطلع من تحت إيده.</p>
-            <span class="work-meta"><span>شعار ماسكوت</span><span>هوية شخصية</span></span>
+            <h3 data-i18n="w42t">هوية «BLACK EAGLE» — هويتي الشخصية</h3>
+            <p data-i18n="w42d">نسر أسود بجناحين فضيين ومنقار ومخالب ذهبية وعين حمرا داخل درع — هوية المصمم نفسه، وروح كل شغل بيطلع من تحت إيده.</p>
+            <span class="work-meta"><span data-i18n="mascotLogo">شعار ماسكوت</span><span data-i18n="personalIdentity">هوية شخصية</span></span>
           </span>
         </a>
 
@@ -1256,8 +1279,8 @@
       <div class="works-more">
         <p class="works-count" id="worksCount" role="status"></p>
         <div class="works-more-btns">
-          <button class="btn btn-accent" id="showMoreBtn" type="button">عرض المزيد ↓</button>
-          <button class="btn btn-ghost" id="showLessBtn" type="button" hidden>عرض أقل ↑</button>
+          <button class="btn btn-accent" id="showMoreBtn" type="button" data-i18n="showMore">عرض المزيد ↓</button>
+          <button class="btn btn-ghost" id="showLessBtn" type="button" hidden data-i18n="showLess">عرض أقل ↑</button>
         </div>
       </div>
     </div>
@@ -1268,8 +1291,8 @@
     <div class="wrap">
       <div class="sec-head rv">
         <div>
-          <h2 class="sec-title">خدماتي<span class="dot">.</span></h2>
-          <p class="sec-sub">أربع تخصصات بيغطوا رحلة البراند من أول شعار لحد ما يوصل إيد العميل مطبوع.</p>
+          <h2 class="sec-title" data-i18n="svcTitle">خدماتي<span class="dot">.</span></h2>
+          <p class="sec-sub" data-i18n="svcSub">أربع تخصصات بيغطوا رحلة البراند من أول شعار لحد ما يوصل إيد العميل مطبوع.</p>
         </div>
         <span class="sec-index">02 / SERVICES</span>
       </div>
@@ -1277,34 +1300,34 @@
         <article class="svc rv">
           <span class="svc-num">01</span>
           <div>
-            <h3>الهوية البصرية <i>Branding</i></h3>
-            <p>هوية كاملة مش مجرد لوجو: نظام ألوان وخطوط وتطبيقات يخلي البراند شكله واحد في كل حتة.</p>
+            <h3 data-i18n="svc1Title">الهوية البصرية <i>Branding</i></h3>
+            <p data-i18n="svc1Desc">هوية كاملة مش مجرد لوجو: نظام ألوان وخطوط وتطبيقات يخلي البراند شكله واحد في كل حتة.</p>
           </div>
-          <div class="svc-tags"><span>شعار ودليل هوية</span><span>بطاقات وأوراق رسمية</span><span>قوالب جاهزة</span></div>
+          <div class="svc-tags"><span data-i18n="svc1Tag1">شعار ودليل هوية</span><span data-i18n="svc1Tag2">بطاقات وأوراق رسمية</span><span data-i18n="svc1Tag3">قوالب جاهزة</span></div>
         </article>
         <article class="svc rv">
           <span class="svc-num">02</span>
           <div>
-            <h3>سوشيال ميديا <i>Social Media</i></h3>
-            <p>بوستات وحملات إنستجرام وفيسبوك بهوية ثابتة — تصميمات شهرية أو حملات إطلاق منتجات.</p>
+            <h3 data-i18n="svc2Title">سوشيال ميديا <i>Social Media</i></h3>
+            <p data-i18n="svc2Desc">بوستات وحملات إنستجرام وفيسبوك بهوية ثابتة — تصميمات شهرية أو حملات إطلاق منتجات.</p>
           </div>
-          <div class="svc-tags"><span>بوستات وستوريز</span><span>حملات إطلاق</span><span>قوالب قابلة للتعديل</span></div>
+          <div class="svc-tags"><span data-i18n="svc2Tag1">بوستات وستوريز</span><span data-i18n="svc2Tag2">حملات إطلاق</span><span data-i18n="svc2Tag3">قوالب قابلة للتعديل</span></div>
         </article>
         <article class="svc rv">
           <span class="svc-num">03</span>
           <div>
-            <h3>مطبوعات <i>Print</i></h3>
-            <p>من قلب المطبعة: ملفات مظبوطة فنيًا من أول مرة — مقاسات، بليد، وألوان CMYK من غير مفاجآت.</p>
+            <h3 data-i18n="svc3Title">مطبوعات <i>Print</i></h3>
+            <p data-i18n="svc3Desc">من قلب المطبعة: ملفات مظبوطة فنيًا من أول مرة — مقاسات، بليد، وألوان CMYK من غير مفاجآت.</p>
           </div>
-          <div class="svc-tags"><span>كتالوجات وبروشورات</span><span>بوسترات وبانرات</span><span>منيوهات وفلايرز</span></div>
+          <div class="svc-tags"><span data-i18n="svc3Tag1">كتالوجات وبروشورات</span><span data-i18n="svc3Tag2">بوسترات وبانرات</span><span data-i18n="svc3Tag3">منيوهات وفلايرز</span></div>
         </article>
         <article class="svc rv">
           <span class="svc-num">04</span>
           <div>
-            <h3>تغليف <i>Packaging</i></h3>
-            <p>علب وملصقات بتتباع على الرف قبل ما العميل يقرأ كلمة — مع دايلاين جاهز للقص والتنفيذ.</p>
+            <h3 data-i18n="svc4Title">تغليف <i>Packaging</i></h3>
+            <p data-i18n="svc4Desc">علب وملصقات بتتباع على الرف قبل ما العميل يقرأ كلمة — مع دايلاين جاهز للقص والتنفيذ.</p>
           </div>
-          <div class="svc-tags"><span>علب منتجات</span><span>ملصقات وستيكرات</span><span>أكياس وحقائب</span></div>
+          <div class="svc-tags"><span data-i18n="svc4Tag1">علب منتجات</span><span data-i18n="svc4Tag2">ملصقات وستيكرات</span><span data-i18n="svc4Tag3">أكياس وحقائب</span></div>
         </article>
       </div>
     </div>
@@ -1315,16 +1338,16 @@
     <div class="wrap">
       <div class="sec-head rv">
         <div>
-          <h2 class="sec-title">بنشتغل إزاي<span class="dot">؟</span></h2>
-          <p class="sec-sub">أربع خطوات واضحة — تعرف في أي مرحلة إحنا ومتي تستلم، من غير لف ودوران.</p>
+          <h2 class="sec-title" data-i18n="procTitle">بنشتغل إزاي<span class="dot">؟</span></h2>
+          <p class="sec-sub" data-i18n="procSub">أربع خطوات واضحة — تعرف في أي مرحلة إحنا ومتي تستلم، من غير لف ودوران.</p>
         </div>
         <span class="sec-index">03 / PROCESS</span>
       </div>
       <div class="steps">
-        <article class="step rv"><span class="n">01</span><h3>نفهم</h3><p>مكالمة أو رسائل نفهم فيها نشاطك وجمهورك وهدف التصميم بالظبط.</p></article>
-        <article class="step rv"><span class="n">02</span><h3>نصمّم</h3><p>اتجاهات أولية تختار منها، وبعدين تطوير الاتجاه المختار بالتفاصيل.</p></article>
-        <article class="step rv"><span class="n">03</span><h3>نراجع</h3><p>جولات تعديل على الألوان والخطوط والمحتوى لحد ما نوصل للنسخة النهائية.</p></article>
-        <article class="step rv"><span class="n">04</span><h3>نسلّم</h3><p>كل الملفات منظمة: مصادر قابلة للتعديل + نسخ جاهزة للنشر أو الطباعة.</p></article>
+        <article class="step rv"><span class="n">01</span><h3 data-i18n="step1Title">نفهم</h3><p data-i18n="step1Desc">مكالمة أو رسائل نفهم فيها نشاطك وجمهورك وهدف التصميم بالظبط.</p></article>
+        <article class="step rv"><span class="n">02</span><h3 data-i18n="step2Title">نصمّم</h3><p data-i18n="step2Desc">اتجاهات أولية تختار منها، وبعدين تطوير الاتجاه المختار بالتفاصيل.</p></article>
+        <article class="step rv"><span class="n">03</span><h3 data-i18n="step3Title">نراجع</h3><p data-i18n="step3Desc">جولات تعديل على الألوان والخطوط والمحتوى لحد ما نوصل للنسخة النهائية.</p></article>
+        <article class="step rv"><span class="n">04</span><h3 data-i18n="step4Title">نسلّم</h3><p data-i18n="step4Desc">كل الملفات منظمة: مصادر قابلة للتعديل + نسخ جاهزة للنشر أو الطباعة.</p></article>
       </div>
     </div>
   </section>
@@ -1334,15 +1357,15 @@
     <div class="wrap">
       <div class="sec-head rv">
         <div>
-          <h2 class="sec-title">عني<span class="dot">.</span></h2>
+          <h2 class="sec-title" data-i18n="aboutTitle">عني<span class="dot">.</span></h2>
         </div>
         <span class="sec-index">04 / ABOUT</span>
       </div>
       <div class="about-grid">
         <div class="rv">
-          <p>أنا <strong>أحمد</strong> <span dir="ltr" style="font-family:var(--font-latin);font-weight:600">(Ahmed Abdalkhalk)</span>، مصمم جرافيك خبرتي اتبنت في مكانين بيكمّلوا بعض: <strong>وكالات الدعاية</strong> اللي علمتني أفكر في الرسالة والجمهور، و<strong>المطابع</strong> اللي علمتني إن التصميم الحقيقي بيبان لما يتنفّذ — لون يطلع زي ما شفته، وقص ييجي في مكانه، وورق يليق بالفكرة.</p>
-          <p>عشان كده شغلي مش «صورة حلوة» وخلاص: كل مشروع بيطلع بنظام واضح وملفات سليمة فنيًا، سواء كان هيتنشر على إنستجرام أو هيتطبع بعشرات الآلاف من النسخ.</p>
-          <div class="skills" id="skillsGrid" aria-label="برامجي ونسبة إتقاني لها">
+          <p data-i18n="aboutP1">أنا <strong>أحمد</strong> <span dir="ltr" style="font-family:var(--font-latin);font-weight:600">(Ahmed Abdalkhalk)</span>، مصمم جرافيك خبرتي اتبنت في مكانين بيكمّلوا بعض: <strong>وكالات الدعاية</strong> اللي علمتني أفكر في الرسالة والجمهور، و<strong>المطابع</strong> اللي علمتني إن التصميم الحقيقي بيبان لما يتنفّذ — لون يطلع زي ما شفته، وقص ييجي في مكانه، وورق يليق بالفكرة.</p>
+          <p data-i18n="aboutP2">عشان كده شغلي مش «صورة حلوة» وخلاص: كل مشروع بيطلع بنظام واضح وملفات سليمة فنيًا، سواء كان هيتنشر على إنستجرام أو هيتطبع بعشرات الآلاف من النسخ.</p>
+          <div class="skills" id="skillsGrid" aria-label="برامجي ونسبة إتقاني لها" data-i18n-aria="skillsAria">
             <div class="skill">
               <div class="skill-top">
                 <span class="skill-ic" style="background:#001E36;color:#31A8FF">Ps</span>
@@ -1398,7 +1421,7 @@
                 <span class="skill-ic" style="background:linear-gradient(135deg,#31435c,#182635);color:#FFD23E">
                   <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9V3h12v6"/><path d="M4 18H3a1 1 0 0 1-1-1v-6a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v6a1 1 0 0 1-1 1h-1"/><rect x="6" y="14" width="12" height="7" rx="1"/><path d="M9 17.2h6"/></svg>
                 </span>
-                <span class="skill-name">إخراج ملفات طباعة</span>
+                <span class="skill-name" data-i18n="skillPrint">إخراج ملفات طباعة</span>
               </div>
               <div class="skill-bar"><span class="skill-fill" style="--p:100%;background:linear-gradient(90deg,#FFD23E,#f2b705)"></span></div>
             </div>
@@ -1407,7 +1430,7 @@
                 <span class="skill-ic" style="background:#17181d">
                   <svg width="30" height="30" viewBox="0 0 24 24" aria-hidden="true"><circle cx="15" cy="15" r="5.4" fill="#26262b" stroke="#9a9ea8" stroke-width=".9"/><circle cx="9" cy="15" r="5.4" fill="#FFD200" fill-opacity=".88"/><circle cx="15" cy="9" r="5.4" fill="#EC008C" fill-opacity=".88"/><circle cx="9" cy="9" r="5.4" fill="#00AEEF" fill-opacity=".88"/></svg>
                 </span>
-                <span class="skill-name">إدارة ألوان CMYK</span>
+                <span class="skill-name" data-i18n="skillCmyk">إدارة ألوان CMYK</span>
               </div>
               <div class="skill-bar"><span class="skill-fill" style="--p:100%;background:linear-gradient(90deg,#00AEEF,#EC008C,#FFD200)"></span></div>
             </div>
@@ -1416,15 +1439,15 @@
         <div class="why rv">
           <div class="why-item">
             <span class="tick">✓</span>
-            <div><h3>بيطبع صح من أول مرة</h3><p>خبرة المطبعة معناها ملفات سليمة: لا ألوان بتتغير ولا مقاسات بتتفاجئ بيها.</p></div>
+            <div><h3 data-i18n="why1Title">بيطبع صح من أول مرة</h3><p data-i18n="why1Desc">خبرة المطبعة معناها ملفات سليمة: لا ألوان بتتغير ولا مقاسات بتتفاجئ بيها.</p></div>
           </div>
           <div class="why-item">
             <span class="tick">✓</span>
-            <div><h3>هوية واحدة في كل مكان</h3><p>نفس الروح على السوشيال والمطبوعات والتغليف — البراند بيتبني بالتراكم.</p></div>
+            <div><h3 data-i18n="why2Title">هوية واحدة في كل مكان</h3><p data-i18n="why2Desc">نفس الروح على السوشيال والمطبوعات والتغليف — البراند بيتبني بالتراكم.</p></div>
           </div>
           <div class="why-item">
             <span class="tick">✓</span>
-            <div><h3>تواصل مباشر وسريع</h3><p>بتتعامل معايا أنا شخصيًا من أول رسالة لحد التسليم — من غير وسطاء ولا ضياع تفاصيل.</p></div>
+            <div><h3 data-i18n="why3Title">تواصل مباشر وسريع</h3><p data-i18n="why3Desc">بتتعامل معايا أنا شخصيًا من أول رسالة لحد التسليم — من غير وسطاء ولا ضياع تفاصيل.</p></div>
           </div>
         </div>
       </div>
@@ -1435,24 +1458,24 @@
   <section id="contact">
     <div class="wrap contact-grid">
       <div class="contact-side rv">
-        <h2 class="contact-big">عندك مشروع؟<br />خلينا <span class="hl">نبدأ.</span></h2>
-        <p>اكتب اسمك وإيميلك وتفاصيل مشروعك في النموذج واضغط «ابعت الرسالة» — هتوصلني مباشرة على إيميلي من هنا على طول. أو كلمني من أزرار الواتساب وبيهانس.</p>
-        <p style="margin-top:14px"><a class="btn btn-accent" href="logo-brief.html" target="_blank" rel="noopener">اطلب تصميم لوجو 🦅</a></p>
+        <h2 class="contact-big" data-i18n="contactTitle">عندك مشروع؟<br />خلينا <span class="hl">نبدأ.</span></h2>
+        <p data-i18n="contactText">اكتب اسمك وإيميلك وتفاصيل مشروعك في النموذج واضغط «ابعت الرسالة» — هتوصلني مباشرة على إيميلي من هنا على طول. أو كلمني من أزرار الواتساب وبيهانس.</p>
+        <p style="margin-top:14px"><a class="btn btn-accent" href="logo-brief.html" target="_blank" rel="noopener" data-i18n="orderLogo">اطلب تصميم لوجو 🦅</a></p>
         <div class="contact-points">
           <div class="contact-socials">
-            <a class="btn btn-wa btn-ic soc" href="https://wa.me/message/3UHBFRQGJ25XJ1?src=qr" target="_blank" rel="noopener" aria-label="واتساب">
+            <a class="btn btn-wa btn-ic soc" href="https://wa.me/message/3UHBFRQGJ25XJ1?src=qr" target="_blank" rel="noopener" aria-label="واتساب" data-i18n-aria="waAria">
               <svg width="21" height="21" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22c5.46 0 9.9-4.45 9.9-9.91C21.94 6.45 17.5 2 12.04 2zm0 18.13a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.24-8.24 4.54 0 8.24 3.7 8.24 8.24 0 4.54-3.7 8.23-8.24 8.23zm4.52-6.16c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.13-.16.24-.64.8-.78.97-.14.16-.29.18-.54.06-.25-.13-1.05-.38-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.01-.38.11-.51.11-.11.25-.29.37-.43.12-.15.16-.25.25-.41.08-.17.04-.31-.02-.43-.06-.13-.56-1.35-.77-1.84-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.22.25-.86.85-.86 2.07 0 1.22.89 2.4 1.01 2.56.12.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.6.19 1.13.16 1.56.1.48-.07 1.47-.6 1.81-1.19.35-.58.35-1.07.25-1.19-.1-.1-.23-.16-.48-.28z"/></svg>
             </a>
-            <a class="btn btn-be btn-ic soc" href="https://www.behance.net/codenn" target="_blank" rel="noopener" aria-label="بيهانس">
+            <a class="btn btn-be btn-ic soc" href="https://www.behance.net/codenn" target="_blank" rel="noopener" aria-label="بيهانس" data-i18n-aria="beAria">
               <span class="be-ic">Bē</span>
             </a>
-            <a class="btn btn-accent btn-ic soc" href="mailto:ahmedabdelkhalk33@gmail.com" aria-label="إيميل">
+            <a class="btn btn-accent btn-ic soc" href="mailto:ahmedabdelkhalk33@gmail.com" aria-label="إيميل" data-i18n-aria="mailAria">
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg>
             </a>
           </div>
-          <div><span class="ic">◷</span> الرد عادة خلال نفس اليوم</div>
-          <div><span class="ic">✎</span> أول اتجاه تصميمي قبل ما نبدأ رسميًا</div>
-          <div><span class="ic">▣</span> التسليم: ملفات مصدر + نسخ جاهزة للنشر والطباعة</div>
+          <div><span class="ic">◷</span> <span data-i18n="contactPoint1">الرد عادة خلال نفس اليوم</span></div>
+          <div><span class="ic">✎</span> <span data-i18n="contactPoint2">أول اتجاه تصميمي قبل ما نبدأ رسميًا</span></div>
+          <div><span class="ic">▣</span> <span data-i18n="contactPoint3">التسليم: ملفات مصدر + نسخ جاهزة للنشر والطباعة</span></div>
         </div>
       </div>
       <form id="briefForm" class="rv" novalidate action="https://formsubmit.co/ahmedabdelkhalk33@gmail.com" method="POST">
@@ -1462,32 +1485,32 @@
         <input type="hidden" name="_template" value="table" />
         <input type="hidden" name="_captcha" value="false" />
         <div class="field">
-          <label for="fName">اسمك</label>
-          <input type="text" id="fName" name="name" placeholder="مثال: محمد سامي" autocomplete="name" />
+          <label for="fName" data-i18n="formNameLabel">اسمك</label>
+          <input type="text" id="fName" name="name" placeholder="مثال: محمد سامي" data-i18n-ph="formNamePh" autocomplete="name" />
         </div>
         <div class="field">
-          <label for="fEmail">إيميلك</label>
+          <label for="fEmail" data-i18n="formEmailLabel">إيميلك</label>
           <input type="email" id="fEmail" name="email" placeholder="name@example.com" autocomplete="email" dir="ltr" style="text-align:right" />
         </div>
         <div class="field">
-          <label for="fType">نوع المشروع</label>
+          <label for="fType" data-i18n="formTypeLabel">نوع المشروع</label>
           <select id="fType" name="نوع المشروع">
-            <option>هوية بصرية كاملة</option>
-            <option>شعار فقط</option>
-            <option>تصميمات سوشيال ميديا</option>
-            <option>مطبوعات (كتالوج / بوستر / منيو…)</option>
-            <option>تغليف منتج</option>
-            <option>حاجة تانية</option>
+            <option value="هوية بصرية كاملة" data-i18n="opt1">هوية بصرية كاملة</option>
+            <option value="شعار فقط" data-i18n="opt2">شعار فقط</option>
+            <option value="تصميمات سوشيال ميديا" data-i18n="opt3">تصميمات سوشيال ميديا</option>
+            <option value="مطبوعات (كتالوج / بوستر / منيو…)" data-i18n="opt4">مطبوعات (كتالوج / بوستر / منيو…)</option>
+            <option value="تغليف منتج" data-i18n="opt5">تغليف منتج</option>
+            <option value="حاجة تانية" data-i18n="opt6">حاجة تانية</option>
           </select>
         </div>
         <div class="field">
-          <label for="fDetails">تفاصيل المشروع</label>
-          <textarea id="fDetails" name="تفاصيل المشروع" placeholder="كلمني عن نشاطك، وإيه اللي محتاجه، وامتى محتاجه…"></textarea>
+          <label for="fDetails" data-i18n="formDetailsLabel">تفاصيل المشروع</label>
+          <textarea id="fDetails" name="تفاصيل المشروع" placeholder="كلمني عن نشاطك، وإيه اللي محتاجه، وامتى محتاجه…" data-i18n-ph="formDetailsPh"></textarea>
         </div>
         <div class="form-actions">
           <button type="submit" class="btn btn-accent" id="sendBtn">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg>
-            <span id="sendBtnText">ابعت الرسالة</span>
+            <span id="sendBtnText" data-i18n="sendBtn">ابعت الرسالة</span>
           </button>
         </div>
         <div class="msg-out" id="msgOut" role="status" aria-live="polite"></div>
@@ -1499,35 +1522,1080 @@
 
 <footer>
   <div class="wrap foot">
-    <span style="display:inline-flex;align-items:center;gap:10px"><svg data-logo viewBox="0 0 254.9 309.15" aria-hidden="true" style="height:34px;width:28px"><use href="#be-logo"></use></svg> © 2026 أحمد — BLACK EAGLE</span>
+    <span style="display:inline-flex;align-items:center;gap:10px"><svg data-logo viewBox="0 0 254.9 309.15" aria-hidden="true" style="height:34px;width:28px"><use href="#be-logo"></use></svg> <span data-i18n="footerCopy">© 2026 أحمد — BLACK EAGLE</span></span>
     <div class="foot-socials">
-    <a class="btn btn-wa btn-sm btn-ic soc" href="https://wa.me/message/3UHBFRQGJ25XJ1?src=qr" target="_blank" rel="noopener" aria-label="واتساب">
+    <a class="btn btn-wa btn-sm btn-ic soc" href="https://wa.me/message/3UHBFRQGJ25XJ1?src=qr" target="_blank" rel="noopener" aria-label="واتساب" data-i18n-aria="waAria">
       <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22c5.46 0 9.9-4.45 9.9-9.91C21.94 6.45 17.5 2 12.04 2zm0 18.13a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.24-8.24 4.54 0 8.24 3.7 8.24 8.24 0 4.54-3.7 8.23-8.24 8.23zm4.52-6.16c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.13-.16.24-.64.8-.78.97-.14.16-.29.18-.54.06-.25-.13-1.05-.38-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.01-.38.11-.51.11-.11.25-.29.37-.43.12-.15.16-.25.25-.41.08-.17.04-.31-.02-.43-.06-.13-.56-1.35-.77-1.84-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.22.25-.86.85-.86 2.07 0 1.22.89 2.4 1.01 2.56.12.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.6.19 1.13.16 1.56.1.48-.07 1.47-.6 1.81-1.19.35-.58.35-1.07.25-1.19-.1-.1-.23-.16-.48-.28z"/></svg>
     </a>
-    <a class="btn btn-be btn-sm btn-ic soc" href="https://www.behance.net/codenn" target="_blank" rel="noopener" aria-label="بيهانس"><span class="be-ic">Bē</span></a>
-    <a class="btn btn-ghost btn-sm btn-ic soc" href="mailto:ahmedabdelkhalk33@gmail.com" aria-label="إيميل">
+    <a class="btn btn-be btn-sm btn-ic soc" href="https://www.behance.net/codenn" target="_blank" rel="noopener" aria-label="بيهانس" data-i18n-aria="beAria"><span class="be-ic">Bē</span></a>
+    <a class="btn btn-ghost btn-sm btn-ic soc" href="mailto:ahmedabdelkhalk33@gmail.com" aria-label="إيميل" data-i18n-aria="mailAria">
       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg>
     </a>
     </div>
-    <span>هوية بصرية · سوشيال ميديا · مطبوعات · تغليف</span>
-    <a href="#top">ارجع لفوق ↑</a>
+    <span data-i18n="footerCats">هوية بصرية · سوشيال ميديا · مطبوعات · تغليف</span>
+    <a href="#top" data-i18n="backTop">ارجع لفوق ↑</a>
   </div>
 </footer>
 
 
 <!-- ===== QUICK CONTACT BAR (mobile) ===== -->
-<div class="quickbar" aria-label="تواصل سريع">
-  <a class="qb qb-wa" href="https://wa.me/message/3UHBFRQGJ25XJ1?src=qr" target="_blank" rel="noopener" aria-label="واتساب">
+<div class="quickbar" aria-label="تواصل سريع" data-i18n-aria="quickbarAria">
+  <a class="qb qb-wa" href="https://wa.me/message/3UHBFRQGJ25XJ1?src=qr" target="_blank" rel="noopener" aria-label="واتساب" data-i18n-aria="waAria">
     <svg width="21" height="21" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22c5.46 0 9.9-4.45 9.9-9.91C21.94 6.45 17.5 2 12.04 2zm0 18.13a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.24-8.24 4.54 0 8.24 3.7 8.24 8.24 0 4.54-3.7 8.23-8.24 8.23zm4.52-6.16c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.13-.16.24-.64.8-.78.97-.14.16-.29.18-.54.06-.25-.13-1.05-.38-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.01-.38.11-.51.11-.11.25-.29.37-.43.12-.15.16-.25.25-.41.08-.17.04-.31-.02-.43-.06-.13-.56-1.35-.77-1.84-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.22.25-.86.85-.86 2.07 0 1.22.89 2.4 1.01 2.56.12.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.6.19 1.13.16 1.56.1.48-.07 1.47-.6 1.81-1.19.35-.58.35-1.07.25-1.19-.1-.1-.23-.16-.48-.28z"/></svg>
   </a>
-  <a class="qb qb-be" href="https://www.behance.net/codenn" target="_blank" rel="noopener" aria-label="بيهانس"><span class="be-ic">Bē</span></a>
-  <a class="qb qb-mail" href="mailto:ahmedabdelkhalk33@gmail.com" aria-label="إيميل">
+  <a class="qb qb-be" href="https://www.behance.net/codenn" target="_blank" rel="noopener" aria-label="بيهانس" data-i18n-aria="beAria"><span class="be-ic">Bē</span></a>
+  <a class="qb qb-mail" href="mailto:ahmedabdelkhalk33@gmail.com" aria-label="إيميل" data-i18n-aria="mailAria">
     <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg>
   </a>
 </div>
 
 <div class="toast" id="toast" role="status"></div>
 
+<script>
+/* ===== Arabic/English language toggle (BLACK EAGLE) =====
+   Default Arabic RTL exactly as authored; English flips lang/dir and swaps
+   every [data-i18n] text, [data-i18n-ph] placeholder, [data-i18n-aria]
+   aria-label and [data-i18n-alt] alt from the dictionary below.
+   Choice persists in localStorage "be-lang" (applied pre-paint in <head>). */
+(function(){
+  "use strict";
+  var DICT = {
+ "pageTitle": {
+  "ar": "أحمد — BLACK EAGLE | مصمم جرافيك",
+  "en": "Ahmed — BLACK EAGLE | Graphic Designer"
+ },
+ "metaDesc": {
+  "ar": "بورتفوليو أحمد «BLACK EAGLE — النسر الأسود»، مصمم جرافيك متخصص في الهوية البصرية وتصميمات السوشيال ميديا والمطبوعات والتغليف.",
+  "en": "Portfolio of Ahmed, “BLACK EAGLE”, a graphic designer specialising in brand identity, social media design, print and packaging."
+ },
+ "ogImageAlt": {
+  "ar": "BLACK EAGLE — أحمد، مصمم جرافيك",
+  "en": "BLACK EAGLE — Ahmed, Graphic Designer"
+ },
+ "brandSmall": {
+  "ar": "أحمد · مصمم جرافيك",
+  "en": "Ahmed · Graphic Designer"
+ },
+ "logoAria": {
+  "ar": "شعار BLACK EAGLE — النسر الأسود",
+  "en": "BLACK EAGLE logo — the black eagle"
+ },
+ "navWorks": {
+  "ar": "أعمالي",
+  "en": "My Work"
+ },
+ "navServices": {
+  "ar": "خدماتي",
+  "en": "Services"
+ },
+ "navProcess": {
+  "ar": "طريقة الشغل",
+  "en": "How I Work"
+ },
+ "navAbout": {
+  "ar": "عني",
+  "en": "About"
+ },
+ "navContact": {
+  "ar": "تواصل",
+  "en": "Contact"
+ },
+ "startProject": {
+  "ar": "ابدأ مشروعك",
+  "en": "Start Your Project"
+ },
+ "burgerAria": {
+  "ar": "فتح القائمة",
+  "en": "Open menu"
+ },
+ "burgerCloseAria": {
+  "ar": "إغلاق القائمة",
+  "en": "Close menu"
+ },
+ "langToEn": {
+  "ar": "التبديل إلى الإنجليزية",
+  "en": "Switch to English"
+ },
+ "langToAr": {
+  "ar": "التبديل إلى العربية",
+  "en": "Switch to Arabic"
+ },
+ "avail": {
+  "ar": "متاح للعمل الحر والدوام الكامل",
+  "en": "Available for freelance and full-time work"
+ },
+ "heroTitle": {
+  "ar": "أصمّم هويات <span class=\"hl\">تتلاحظ</span><br />وشغل <span>بيتبع</span> لحد الطباعة",
+  "en": "I design identities <span class=\"hl\">that get noticed</span><br />and work followed through <span>right up to print</span>"
+ },
+ "heroLead": {
+  "ar": "أنا <strong>أحمد</strong>، مصمم جرافيك — صاحب هوية <strong>BLACK EAGLE «النسر الأسود»</strong> — بشتغل بين عالمين: <strong>وكالة الدعاية</strong> و<strong>المطبعة</strong>. يعني التصميم اللي يوصلك مش بس شكله حلو على الشاشة — ده جاهز يتنفّذ ويتطبع صح من أول مرة: هوية بصرية، سوشيال ميديا، مطبوعات وتغليف.",
+  "en": "I'm <strong>Ahmed</strong>, a graphic designer — the designer behind <strong>BLACK EAGLE</strong> — working between two worlds: the <strong>advertising agency</strong> and the <strong>print shop</strong>. So the design you receive doesn't just look good on screen — it's ready to be produced and printed right the first time: brand identity, social media, print and packaging."
+ },
+ "heroWorksBtn": {
+  "ar": "شوف أعمالي ↓",
+  "en": "See My Work ↓"
+ },
+ "orderLogo": {
+  "ar": "اطلب تصميم لوجو 🦅",
+  "en": "Order a Logo Design 🦅"
+ },
+ "waAria": {
+  "ar": "واتساب",
+  "en": "WhatsApp"
+ },
+ "beAria": {
+  "ar": "بيهانس",
+  "en": "Behance"
+ },
+ "mailAria": {
+  "ar": "إيميل",
+  "en": "Email"
+ },
+ "statProjects": {
+  "ar": "مشروع منجز",
+  "en": "Projects completed"
+ },
+ "statPrograms": {
+  "ar": "برامج تصميم ومونتاج أتقنها",
+  "en": "Design & editing tools mastered"
+ },
+ "statSpecs": {
+  "ar": "تخصصات أساسية",
+  "en": "Core specialities"
+ },
+ "statPrint": {
+  "ar": "ملفات جاهزة للطباعة",
+  "en": "Print-ready files"
+ },
+ "heroTag": {
+  "ar": "هويتي · BLACK EAGLE ✦",
+  "en": "My identity · BLACK EAGLE ✦"
+ },
+ "stageAria": {
+  "ar": "شعار BLACK EAGLE ثلاثي الأبعاد — اسحبه لتدويره",
+  "en": "BLACK EAGLE logo in 3D — drag to rotate it"
+ },
+ "stageLogoAria": {
+  "ar": "شعار BLACK EAGLE — نسر أسود بجناحين فضيين ومنقار ذهبي داخل درع",
+  "en": "BLACK EAGLE logo — a black eagle with silver wings and a golden beak inside a shield"
+ },
+ "worksTitle": {
+  "ar": "أعمال مختارة<span class=\"dot\">.</span>",
+  "en": "Selected Work<span class=\"dot\">.</span>"
+ },
+ "worksSub": {
+  "ar": "أعمالي المنشورة على بيهانس بأغلفتها الأصلية — اضغط على أي مشروع وهيفتح صفحته مباشرة على بيهانس.",
+  "en": "My published Behance work with its original covers — click any project to open its page directly on Behance."
+ },
+ "countPill": {
+  "ar": "عدد المشاريع: <b>+1000</b> مشروع منجز",
+  "en": "Projects: <b>+1000</b> completed"
+ },
+ "allWorks": {
+  "ar": "كل أعمالي ↗",
+  "en": "All My Work ↗"
+ },
+ "filtersAria": {
+  "ar": "فلترة الأعمال",
+  "en": "Filter work"
+ },
+ "filterAll": {
+  "ar": "الكل",
+  "en": "All"
+ },
+ "catBranding": {
+  "ar": "هوية بصرية",
+  "en": "Brand Identity"
+ },
+ "catPrint": {
+  "ar": "مطبوعات",
+  "en": "Print"
+ },
+ "catPackaging": {
+  "ar": "تغليف",
+  "en": "Packaging"
+ },
+ "catLogo": {
+  "ar": "شعارات",
+  "en": "Logos"
+ },
+ "openProject": {
+  "ar": "افتح المشروع ↗",
+  "en": "Open Project ↗"
+ },
+ "mascotLogo": {
+  "ar": "شعار ماسكوت",
+  "en": "Mascot Logo"
+ },
+ "personalIdentity": {
+  "ar": "هوية شخصية",
+  "en": "Personal Identity"
+ },
+ "logoCardAria": {
+  "ar": "شعار BLACK EAGLE — نسر أسود داخل درع",
+  "en": "BLACK EAGLE logo — a black eagle inside a shield"
+ },
+ "showMore": {
+  "ar": "عرض المزيد ↓",
+  "en": "Show More ↓"
+ },
+ "showLess": {
+  "ar": "عرض أقل ↑",
+  "en": "Show Less ↑"
+ },
+ "worksCount": {
+  "ar": "معروض <b>{shown}</b> من <b>{total}</b> عمل",
+  "en": "Showing <b>{shown}</b> of <b>{total}</b> works"
+ },
+ "svcTitle": {
+  "ar": "خدماتي<span class=\"dot\">.</span>",
+  "en": "My Services<span class=\"dot\">.</span>"
+ },
+ "svcSub": {
+  "ar": "أربع تخصصات بيغطوا رحلة البراند من أول شعار لحد ما يوصل إيد العميل مطبوع.",
+  "en": "Four specialities covering the brand's whole journey — from the first logo to the printed piece in the client's hand."
+ },
+ "svc1Title": {
+  "ar": "الهوية البصرية <i>Branding</i>",
+  "en": "Brand Identity <i>Branding</i>"
+ },
+ "svc1Desc": {
+  "ar": "هوية كاملة مش مجرد لوجو: نظام ألوان وخطوط وتطبيقات يخلي البراند شكله واحد في كل حتة.",
+  "en": "A complete identity, not just a logo: a system of colours, type and applications that keeps the brand looking like itself everywhere."
+ },
+ "svc1Tag1": {
+  "ar": "شعار ودليل هوية",
+  "en": "Logo & brand guide"
+ },
+ "svc1Tag2": {
+  "ar": "بطاقات وأوراق رسمية",
+  "en": "Cards & stationery"
+ },
+ "svc1Tag3": {
+  "ar": "قوالب جاهزة",
+  "en": "Ready-made templates"
+ },
+ "svc2Title": {
+  "ar": "سوشيال ميديا <i>Social Media</i>",
+  "en": "Social Media <i>Design</i>"
+ },
+ "svc2Desc": {
+  "ar": "بوستات وحملات إنستجرام وفيسبوك بهوية ثابتة — تصميمات شهرية أو حملات إطلاق منتجات.",
+  "en": "Instagram and Facebook posts and campaigns with a consistent identity — monthly design packs or product-launch campaigns."
+ },
+ "svc2Tag1": {
+  "ar": "بوستات وستوريز",
+  "en": "Posts & stories"
+ },
+ "svc2Tag2": {
+  "ar": "حملات إطلاق",
+  "en": "Launch campaigns"
+ },
+ "svc2Tag3": {
+  "ar": "قوالب قابلة للتعديل",
+  "en": "Editable templates"
+ },
+ "svc3Title": {
+  "ar": "مطبوعات <i>Print</i>",
+  "en": "Print <i>Design</i>"
+ },
+ "svc3Desc": {
+  "ar": "من قلب المطبعة: ملفات مظبوطة فنيًا من أول مرة — مقاسات، بليد، وألوان CMYK من غير مفاجآت.",
+  "en": "Straight from the print shop: technically correct files first time — sizes, bleed and CMYK colour, with no surprises."
+ },
+ "svc3Tag1": {
+  "ar": "كتالوجات وبروشورات",
+  "en": "Catalogues & brochures"
+ },
+ "svc3Tag2": {
+  "ar": "بوسترات وبانرات",
+  "en": "Posters & banners"
+ },
+ "svc3Tag3": {
+  "ar": "منيوهات وفلايرز",
+  "en": "Menus & flyers"
+ },
+ "svc4Title": {
+  "ar": "تغليف <i>Packaging</i>",
+  "en": "Packaging <i>Design</i>"
+ },
+ "svc4Desc": {
+  "ar": "علب وملصقات بتتباع على الرف قبل ما العميل يقرأ كلمة — مع دايلاين جاهز للقص والتنفيذ.",
+  "en": "Boxes and labels that sell on the shelf before the customer reads a word — with a dieline ready for cutting and production."
+ },
+ "svc4Tag1": {
+  "ar": "علب منتجات",
+  "en": "Product boxes"
+ },
+ "svc4Tag2": {
+  "ar": "ملصقات وستيكرات",
+  "en": "Labels & stickers"
+ },
+ "svc4Tag3": {
+  "ar": "أكياس وحقائب",
+  "en": "Bags & carriers"
+ },
+ "procTitle": {
+  "ar": "بنشتغل إزاي<span class=\"dot\">؟</span>",
+  "en": "How We Work<span class=\"dot\">?</span>"
+ },
+ "procSub": {
+  "ar": "أربع خطوات واضحة — تعرف في أي مرحلة إحنا ومتي تستلم، من غير لف ودوران.",
+  "en": "Four clear steps — you'll always know which stage we're at and when you'll receive your files. No runaround."
+ },
+ "step1Title": {
+  "ar": "نفهم",
+  "en": "Understand"
+ },
+ "step1Desc": {
+  "ar": "مكالمة أو رسائل نفهم فيها نشاطك وجمهورك وهدف التصميم بالظبط.",
+  "en": "A call or a few messages to understand your business, your audience and exactly what the design needs to achieve."
+ },
+ "step2Title": {
+  "ar": "نصمّم",
+  "en": "Design"
+ },
+ "step2Desc": {
+  "ar": "اتجاهات أولية تختار منها، وبعدين تطوير الاتجاه المختار بالتفاصيل.",
+  "en": "Initial directions for you to choose from, then the chosen direction is developed in detail."
+ },
+ "step3Title": {
+  "ar": "نراجع",
+  "en": "Refine"
+ },
+ "step3Desc": {
+  "ar": "جولات تعديل على الألوان والخطوط والمحتوى لحد ما نوصل للنسخة النهائية.",
+  "en": "Rounds of revisions on colour, type and content until we reach the final version."
+ },
+ "step4Title": {
+  "ar": "نسلّم",
+  "en": "Deliver"
+ },
+ "step4Desc": {
+  "ar": "كل الملفات منظمة: مصادر قابلة للتعديل + نسخ جاهزة للنشر أو الطباعة.",
+  "en": "All files organised: editable source files plus versions ready to publish or print."
+ },
+ "aboutTitle": {
+  "ar": "عني<span class=\"dot\">.</span>",
+  "en": "About Me<span class=\"dot\">.</span>"
+ },
+ "aboutP1": {
+  "ar": "أنا <strong>أحمد</strong> <span dir=\"ltr\" style=\"font-family:var(--font-latin);font-weight:600\">(Ahmed Abdalkhalk)</span>، مصمم جرافيك خبرتي اتبنت في مكانين بيكمّلوا بعض: <strong>وكالات الدعاية</strong> اللي علمتني أفكر في الرسالة والجمهور، و<strong>المطابع</strong> اللي علمتني إن التصميم الحقيقي بيبان لما يتنفّذ — لون يطلع زي ما شفته، وقص ييجي في مكانه، وورق يليق بالفكرة.",
+  "en": "I'm <strong>Ahmed</strong> <span dir=\"ltr\" style=\"font-family:var(--font-latin);font-weight:600\">(Ahmed Abdalkhalk)</span>, a graphic designer whose experience was built in two places that complete each other: <strong>advertising agencies</strong>, which taught me to think about the message and the audience, and <strong>print shops</strong>, which taught me that real design shows when it's produced — colour that comes out exactly as you saw it, cuts that land where they should, and paper worthy of the idea."
+ },
+ "aboutP2": {
+  "ar": "عشان كده شغلي مش «صورة حلوة» وخلاص: كل مشروع بيطلع بنظام واضح وملفات سليمة فنيًا، سواء كان هيتنشر على إنستجرام أو هيتطبع بعشرات الآلاف من النسخ.",
+  "en": "That's why my work isn't just a “nice picture”: every project ships with a clear system and technically sound files, whether it's going on Instagram or being printed in tens of thousands of copies."
+ },
+ "skillsAria": {
+  "ar": "برامجي ونسبة إتقاني لها",
+  "en": "My tools and proficiency levels"
+ },
+ "skillPrint": {
+  "ar": "إخراج ملفات طباعة",
+  "en": "Print File Production"
+ },
+ "skillCmyk": {
+  "ar": "إدارة ألوان CMYK",
+  "en": "CMYK Colour Management"
+ },
+ "why1Title": {
+  "ar": "بيطبع صح من أول مرة",
+  "en": "Prints right the first time"
+ },
+ "why1Desc": {
+  "ar": "خبرة المطبعة معناها ملفات سليمة: لا ألوان بتتغير ولا مقاسات بتتفاجئ بيها.",
+  "en": "Print-shop experience means sound files: no shifting colours and no size surprises."
+ },
+ "why2Title": {
+  "ar": "هوية واحدة في كل مكان",
+  "en": "One identity, everywhere"
+ },
+ "why2Desc": {
+  "ar": "نفس الروح على السوشيال والمطبوعات والتغليف — البراند بيتبني بالتراكم.",
+  "en": "The same spirit across social media, print and packaging — a brand is built by consistency."
+ },
+ "why3Title": {
+  "ar": "تواصل مباشر وسريع",
+  "en": "Direct, fast communication"
+ },
+ "why3Desc": {
+  "ar": "بتتعامل معايا أنا شخصيًا من أول رسالة لحد التسليم — من غير وسطاء ولا ضياع تفاصيل.",
+  "en": "You deal with me personally from the first message to delivery — no middlemen, no lost details."
+ },
+ "contactTitle": {
+  "ar": "عندك مشروع؟<br />خلينا <span class=\"hl\">نبدأ.</span>",
+  "en": "Have a project?<br />Let's <span class=\"hl\">start.</span>"
+ },
+ "contactText": {
+  "ar": "اكتب اسمك وإيميلك وتفاصيل مشروعك في النموذج واضغط «ابعت الرسالة» — هتوصلني مباشرة على إيميلي من هنا على طول. أو كلمني من أزرار الواتساب وبيهانس.",
+  "en": "Write your name, email and project details in the form and press “Send Message” — it reaches my inbox directly from here. Or reach me through the WhatsApp and Behance buttons."
+ },
+ "contactPoint1": {
+  "ar": "الرد عادة خلال نفس اليوم",
+  "en": "Replies usually within the same day"
+ },
+ "contactPoint2": {
+  "ar": "أول اتجاه تصميمي قبل ما نبدأ رسميًا",
+  "en": "A first design direction before we officially start"
+ },
+ "contactPoint3": {
+  "ar": "التسليم: ملفات مصدر + نسخ جاهزة للنشر والطباعة",
+  "en": "Delivery: source files + versions ready to publish and print"
+ },
+ "formNameLabel": {
+  "ar": "اسمك",
+  "en": "Your name"
+ },
+ "formNamePh": {
+  "ar": "مثال: محمد سامي",
+  "en": "e.g. Mohamed Samy"
+ },
+ "formEmailLabel": {
+  "ar": "إيميلك",
+  "en": "Your email"
+ },
+ "formTypeLabel": {
+  "ar": "نوع المشروع",
+  "en": "Project type"
+ },
+ "opt1": {
+  "ar": "هوية بصرية كاملة",
+  "en": "Complete brand identity"
+ },
+ "opt2": {
+  "ar": "شعار فقط",
+  "en": "Logo only"
+ },
+ "opt3": {
+  "ar": "تصميمات سوشيال ميديا",
+  "en": "Social media designs"
+ },
+ "opt4": {
+  "ar": "مطبوعات (كتالوج / بوستر / منيو…)",
+  "en": "Print (catalogue / poster / menu…)"
+ },
+ "opt5": {
+  "ar": "تغليف منتج",
+  "en": "Product packaging"
+ },
+ "opt6": {
+  "ar": "حاجة تانية",
+  "en": "Something else"
+ },
+ "formDetailsLabel": {
+  "ar": "تفاصيل المشروع",
+  "en": "Project details"
+ },
+ "formDetailsPh": {
+  "ar": "كلمني عن نشاطك، وإيه اللي محتاجه، وامتى محتاجه…",
+  "en": "Tell me about your business, what you need, and when you need it…"
+ },
+ "sendBtn": {
+  "ar": "ابعت الرسالة",
+  "en": "Send Message"
+ },
+ "msgSentOk": {
+  "ar": "وصلتني رسالتك ✓ شكرًا ليك — هرد عليك على إيميلك في أقرب وقت.",
+  "en": "Your message reached me ✓ Thank you — I'll reply to your email as soon as possible."
+ },
+ "toastSent": {
+  "ar": "اتبعتت رسالتك بنجاح ✓",
+  "en": "Your message was sent successfully ✓"
+ },
+ "errName": {
+  "ar": "اكتب اسمك الأول عشان أعرف أنا بكلم مين.",
+  "en": "Please write your name first, so I know who I'm talking to."
+ },
+ "errEmail": {
+  "ar": "اكتب إيميل صحيح عشان أقدر أرد عليك.",
+  "en": "Please enter a valid email so I can reply to you."
+ },
+ "errDetails": {
+  "ar": "اكتب سطرين عن مشروعك عشان أجهزلك رد مفيد.",
+  "en": "Write a couple of lines about your project so I can prepare a useful reply."
+ },
+ "sending": {
+  "ar": "بيتبعت…",
+  "en": "Sending…"
+ },
+ "footerCopy": {
+  "ar": "© 2026 أحمد — BLACK EAGLE",
+  "en": "© 2026 Ahmed — BLACK EAGLE"
+ },
+ "footerCats": {
+  "ar": "هوية بصرية · سوشيال ميديا · مطبوعات · تغليف",
+  "en": "Brand Identity · Social Media · Print · Packaging"
+ },
+ "backTop": {
+  "ar": "ارجع لفوق ↑",
+  "en": "Back to top ↑"
+ },
+ "quickbarAria": {
+  "ar": "تواصل سريع",
+  "en": "Quick contact"
+ },
+ "w01t": {
+  "ar": "منيو مطعم «ALLO PIZZA»",
+  "en": "“ALLO PIZZA” Restaurant Menu"
+ },
+ "w01d": {
+  "ar": "تصميم منيو مطعم بيتزا كامل جاهز للطباعة — أكتر مشروع حقق تفاعل على بيهانس: 52 إعجاب و405 مشاهدة.",
+  "en": "A complete, print-ready pizza restaurant menu — my most-engaged Behance project: 52 likes and 405 views."
+ },
+ "w01a": {
+  "ar": "غلاف مشروع منيو مطعم «ALLO PIZZA» على بيهانس",
+  "en": "Behance cover — “ALLO PIZZA” Restaurant Menu"
+ },
+ "w02t": {
+  "ar": "هوية «TaxiF» لخدمة تاكسي",
+  "en": "“TaxiF” Taxi Service Identity"
+ },
+ "w02d": {
+  "ar": "هوية بصرية لخدمة تاكسي بروح الأصفر والأسود المعروفة: واضحة، سريعة، وتتلاحظ من بعيد.",
+  "en": "Brand identity for a taxi service in the familiar yellow-and-black spirit: clear, fast, and noticeable from far away."
+ },
+ "w02a": {
+  "ar": "غلاف مشروع هوية «TaxiF» لخدمة تاكسي على بيهانس",
+  "en": "Behance cover — “TaxiF” Taxi Service Identity"
+ },
+ "w03t": {
+  "ar": "تغليف «BUNBITE» — علبة Box",
+  "en": "“BUNBITE” Packaging — Box"
+ },
+ "w03d": {
+  "ar": "تصميم علبة تغليف لبراند BUNBITE — شكل يبرز على الرف ودايلاين مظبوط للطباعة والقص والطي.",
+  "en": "Packaging box design for the BUNBITE brand — a look that stands out on the shelf, with a dieline set up for printing, cutting and folding."
+ },
+ "w03a": {
+  "ar": "غلاف مشروع تغليف «BUNBITE» — علبة Box على بيهانس",
+  "en": "Behance cover — “BUNBITE” Packaging — Box"
+ },
+ "w04t": {
+  "ar": "مهرجان «Fruit Festival»",
+  "en": "“Fruit Festival”"
+ },
+ "w04d": {
+  "ar": "هوية وتصميمات مهرجان فواكه — ألوان حية وروح احتفالية تناسب فعالية جماهيرية.",
+  "en": "Identity and designs for a fruit festival — vivid colours and a festive spirit that suits a public event."
+ },
+ "w04a": {
+  "ar": "غلاف مشروع مهرجان «Fruit Festival» على بيهانس",
+  "en": "Behance cover — “Fruit Festival”"
+ },
+ "w05t": {
+  "ar": "بروفايل وفلاير شركة «JAMA»",
+  "en": "“JAMA” Company Profile & Flyer"
+ },
+ "w05d": {
+  "ar": "بروفايل شركة وفلاير تعريفي — إخراج كامل بصفحات منظمة وملفات جاهزة للطباعة.",
+  "en": "Company profile and introductory flyer — full layout with organised pages and print-ready files."
+ },
+ "w05a": {
+  "ar": "غلاف مشروع بروفايل وفلاير شركة «JAMA» على بيهانس",
+  "en": "Behance cover — “JAMA” Company Profile & Flyer"
+ },
+ "w06t": {
+  "ar": "غرفة التجارة — مواد مؤسسية",
+  "en": "Chamber of Commerce — Corporate Materials"
+ },
+ "w06d": {
+  "ar": "مواد وبروفايلات مؤسسية لغرفة التجارة — تصميم رسمي رصين بهوية مؤسسية ثابتة وملفات جاهزة للطباعة.",
+  "en": "Corporate materials and profiles for the Chamber of Commerce — a formal, composed design with a consistent corporate identity and print-ready files."
+ },
+ "w06a": {
+  "ar": "غلاف مشروع غرفة التجارة — مواد مؤسسية على بيهانس",
+  "en": "Behance cover — Chamber of Commerce — Corporate Materials"
+ },
+ "w07t": {
+  "ar": "فعالية «EJAAD 2024»",
+  "en": "“EJAAD 2024” Event"
+ },
+ "w07d": {
+  "ar": "هوية ومواد فعالية EJAAD 2024 — تصميمات حدث سنوي بروح عصرية وشبكة بصرية موحدة لكل المواد.",
+  "en": "Identity and materials for the EJAAD 2024 event — annual-event designs with a modern spirit and a unified visual grid across all materials."
+ },
+ "w07a": {
+  "ar": "غلاف مشروع فعالية «EJAAD 2024» على بيهانس",
+  "en": "Behance cover — “EJAAD 2024” Event"
+ },
+ "w08t": {
+  "ar": "بطولة «SOCCA World Cup 2024»",
+  "en": "“SOCCA World Cup 2024” Championship"
+ },
+ "w08d": {
+  "ar": "تصميمات وهوية بطولة كأس العالم للسوكا 2024 — مواد فعالية رياضية عالمية بروح حماسية.",
+  "en": "Designs and identity for the SOCCA World Cup 2024 — global sporting-event materials with an energetic spirit."
+ },
+ "w08a": {
+  "ar": "غلاف مشروع بطولة «SOCCA World Cup 2024» على بيهانس",
+  "en": "Behance cover — “SOCCA World Cup 2024” Championship"
+ },
+ "w09t": {
+  "ar": "منتدى الاستثمار الدولي",
+  "en": "International Investment Forum"
+ },
+ "w09d": {
+  "ar": "هوية ومواد منتدى استثمار دولي — تصميمات مؤتمرات بروح رسمية واقتصادية وملفات جاهزة للتنفيذ.",
+  "en": "Identity and materials for an international investment forum — conference designs with a formal, businesslike spirit and production-ready files."
+ },
+ "w09a": {
+  "ar": "غلاف مشروع منتدى الاستثمار الدولي على بيهانس",
+  "en": "Behance cover — International Investment Forum"
+ },
+ "w10t": {
+  "ar": "مطبوعات «Paper A4»",
+  "en": "“Paper A4” Print Work"
+ },
+ "w10d": {
+  "ar": "تصميمات مطبوعة على ورق A4 — أوراق ومطبوعات يومية بهوية متناسقة وملفات جاهزة للمطبعة.",
+  "en": "Designs printed on A4 paper — everyday sheets and print work with a consistent identity and press-ready files."
+ },
+ "w10a": {
+  "ar": "غلاف مشروع مطبوعات «Paper A4» على بيهانس",
+  "en": "Behance cover — “Paper A4” Print Work"
+ },
+ "w11t": {
+  "ar": "بطاقات أعمال «Business Cards»",
+  "en": "“Business Cards”"
+ },
+ "w11d": {
+  "ar": "تصميم بطاقات أعمال بوجهين — مقاسات قياسية وملفات جاهزة للطباعة بجودة عالية.",
+  "en": "Double-sided business card designs — standard sizes and high-quality, print-ready files."
+ },
+ "w11a": {
+  "ar": "غلاف مشروع بطاقات أعمال «Business Cards» على بيهانس",
+  "en": "Behance cover — “Business Cards”"
+ },
+ "w12t": {
+  "ar": "رول أب و X-Banner",
+  "en": "Roll-Up & X-Banner"
+ },
+ "w12d": {
+  "ar": "تصميمات رول أب وإكس بانر للمعارض والفعاليات — مقاسات قياسية وملفات طباعة كبيرة مظبوطة بالمليمتر.",
+  "en": "Roll-up and X-banner designs for exhibitions and events — standard sizes and large-format print files set to the millimetre."
+ },
+ "w12a": {
+  "ar": "غلاف مشروع رول أب و X-Banner على بيهانس",
+  "en": "Behance cover — Roll-Up & X-Banner"
+ },
+ "w13t": {
+  "ar": "ليتر هيد وكارت «Amal Sky»",
+  "en": "“Amal Sky” Letterhead & Card"
+ },
+ "w13d": {
+  "ar": "ليتر هيد وكارت شخصي لشركة Amal Sky — مطبوعات مؤسسية بهوية موحدة جاهزة للطباعة.",
+  "en": "Letterhead and personal card for Amal Sky — corporate print work with a unified, print-ready identity."
+ },
+ "w13a": {
+  "ar": "غلاف مشروع ليتر هيد وكارت «Amal Sky» على بيهانس",
+  "en": "Behance cover — “Amal Sky” Letterhead & Card"
+ },
+ "w14t": {
+  "ar": "هوية «ATLS» للخدمات اللوجستية",
+  "en": "“ATLS” Logistics Identity"
+ },
+ "w14d": {
+  "ar": "هوية بصرية وشعار لشركة ATLS للخدمات اللوجستية — براند واضح وسريع القراءة يناسب قطاع النقل والشحن.",
+  "en": "Brand identity and logo for ATLS logistics services — a clear, quick-to-read brand suited to transport and shipping."
+ },
+ "w14a": {
+  "ar": "غلاف مشروع هوية «ATLS» للخدمات اللوجستية على بيهانس",
+  "en": "Behance cover — “ATLS” Logistics Identity"
+ },
+ "w15t": {
+  "ar": "نوت بوك «MLSA - KFS»",
+  "en": "“MLSA - KFS” Notebook"
+ },
+ "w15d": {
+  "ar": "تصميم نوت بوك (دفتر ملاحظات) — غلاف وصفحات داخلية جاهزة للطباعة.",
+  "en": "Notebook design — a cover and inner pages, ready to print."
+ },
+ "w15a": {
+  "ar": "غلاف مشروع نوت بوك «MLSA - KFS» على بيهانس",
+  "en": "Behance cover — “MLSA - KFS” Notebook"
+ },
+ "w16t": {
+  "ar": "هوية «Kayan - ERK»",
+  "en": "“Kayan - ERK” Identity"
+ },
+ "w16d": {
+  "ar": "هوية بصرية لبراند Kayan — شعار وتطبيقات هوية متكاملة.",
+  "en": "Brand identity for Kayan — a logo and complete identity applications."
+ },
+ "w16a": {
+  "ar": "غلاف مشروع هوية «Kayan - ERK» على بيهانس",
+  "en": "Behance cover — “Kayan - ERK” Identity"
+ },
+ "w17t": {
+  "ar": "هوية «Dr.Geomatics»",
+  "en": "“Dr.Geomatics” Identity"
+ },
+ "w17d": {
+  "ar": "هوية بصرية لـ Dr.Geomatics — شعار وتطبيقات براند احترافية.",
+  "en": "Brand identity for Dr.Geomatics — a logo and professional brand applications."
+ },
+ "w17a": {
+  "ar": "غلاف مشروع هوية «Dr.Geomatics» على بيهانس",
+  "en": "Behance cover — “Dr.Geomatics” Identity"
+ },
+ "w18t": {
+  "ar": "مشروع «Logo»",
+  "en": "“Logo” Project"
+ },
+ "w18d": {
+  "ar": "مشروع شعارات منشور على بيهانس — تصميمات لوجو بهويات مختلفة.",
+  "en": "A logo project published on Behance — logo designs across different identities."
+ },
+ "w18a": {
+  "ar": "غلاف مشروع مشروع «Logo» على بيهانس",
+  "en": "Behance cover — “Logo” Project"
+ },
+ "w19t": {
+  "ar": "عمل فني «Artwork for Palestine»",
+  "en": "“Artwork for Palestine”"
+ },
+ "w19d": {
+  "ar": "عمل فني تضامني عن فلسطين — بوستر فني منشور على بيهانس.",
+  "en": "A solidarity artwork for Palestine — an art poster published on Behance."
+ },
+ "w19a": {
+  "ar": "غلاف مشروع عمل فني «Artwork for Palestine» على بيهانس",
+  "en": "Behance cover — “Artwork for Palestine”"
+ },
+ "w20t": {
+  "ar": "فصل ألوان سيلك سكرين — 11 لون",
+  "en": "Silk-Screen Colour Separation — 11 Colours"
+ },
+ "w20d": {
+  "ar": "فصل ألوان احترافي للطباعة الحريرية (سيلك سكرين) بـ11 لون — تجهيز فني دقيق قبل الطباعة.",
+  "en": "Professional colour separation for silk-screen printing in 11 colours — precise technical preparation before printing."
+ },
+ "w20a": {
+  "ar": "غلاف مشروع فصل ألوان سيلك سكرين — 11 لون على بيهانس",
+  "en": "Behance cover — Silk-Screen Colour Separation — 11 Colours"
+ },
+ "w21t": {
+  "ar": "هوية «أركان العمارة»",
+  "en": "“Arkan Al-Emara” Identity"
+ },
+ "w21d": {
+  "ar": "هوية بصرية لشركة أركان العمارة — شعار وتطبيقات براند لقطاع البناء والتشييد.",
+  "en": "Brand identity for Arkan Al-Emara — a logo and brand applications for the building and construction sector."
+ },
+ "w21a": {
+  "ar": "غلاف مشروع هوية «أركان العمارة» على بيهانس",
+  "en": "Behance cover — “Arkan Al-Emara” Identity"
+ },
+ "w22t": {
+  "ar": "بطاقات مباريات",
+  "en": "Match Cards"
+ },
+ "w22d": {
+  "ar": "تصميم بطاقات مباريات رياضية — كروت جاهزة للطباعة والنشر.",
+  "en": "Sports match card designs — cards ready for print and publishing."
+ },
+ "w22a": {
+  "ar": "غلاف مشروع بطاقات مباريات على بيهانس",
+  "en": "Behance cover — Match Cards"
+ },
+ "w23t": {
+  "ar": "هوية اتحاد طلاب FSE — جامعة كفر الشيخ",
+  "en": "FSE Student Union Identity — Kafr El-Sheikh University"
+ },
+ "w23d": {
+  "ar": "هوية اتحاد طلاب كلية التربية الرياضية بجامعة كفر الشيخ — شعار وبطاقات ومواد الاتحاد.",
+  "en": "Identity for the Faculty of Physical Education student union at Kafr El-Sheikh University — logo, cards and union materials."
+ },
+ "w23a": {
+  "ar": "غلاف مشروع هوية اتحاد طلاب FSE — جامعة كفر الشيخ على بيهانس",
+  "en": "Behance cover — FSE Student Union Identity — Kafr El-Sheikh University"
+ },
+ "w24t": {
+  "ar": "هوية FSE — جامعة المنصورة",
+  "en": "FSE Identity — Mansoura University"
+ },
+ "w24d": {
+  "ar": "هوية كلية التربية الرياضية بجامعة المنصورة — تصميمات هوية وبطاقات تعريفية.",
+  "en": "Identity for the Faculty of Physical Education at Mansoura University — identity designs and ID cards."
+ },
+ "w24a": {
+  "ar": "غلاف مشروع هوية FSE — جامعة المنصورة على بيهانس",
+  "en": "Behance cover — FSE Identity — Mansoura University"
+ },
+ "w25t": {
+  "ar": "هوية منتج «عسل الكنز»",
+  "en": "“Al-Kanz Honey” Product Identity"
+ },
+ "w25d": {
+  "ar": "هوية منتج عسل الكنز — شعار وتصميم عبوة عسل طبيعي يبرز على الرف.",
+  "en": "Product identity for Al-Kanz Honey — a logo and natural-honey jar design that stands out on the shelf."
+ },
+ "w25a": {
+  "ar": "غلاف مشروع هوية منتج «عسل الكنز» على بيهانس",
+  "en": "Behance cover — “Al-Kanz Honey” Product Identity"
+ },
+ "w26t": {
+  "ar": "روشتة دكتور سعيد البحيرى",
+  "en": "Dr. Said El-Behairy Prescription Pad"
+ },
+ "w26d": {
+  "ar": "تصميم روشتة طبية — مطبوعة نظيفة وواضحة بهوية العيادة جاهزة للطباعة.",
+  "en": "Medical prescription pad design — a clean, clear print piece with the clinic's identity, ready to print."
+ },
+ "w26a": {
+  "ar": "غلاف مشروع روشتة دكتور سعيد البحيرى على بيهانس",
+  "en": "Behance cover — Dr. Said El-Behairy Prescription Pad"
+ },
+ "w27t": {
+  "ar": "رول أب مستشفى السلامة",
+  "en": "Al-Salama Hospital Roll-Up"
+ },
+ "w27d": {
+  "ar": "رول أب لمستشفى وعيادات السلامة — تصميم طبي واضح بمقاس قياسي جاهز للطباعة.",
+  "en": "Roll-up for Al-Salama Hospital and Clinics — a clear medical design in a standard, print-ready size."
+ },
+ "w27a": {
+  "ar": "غلاف مشروع رول أب مستشفى السلامة على بيهانس",
+  "en": "Behance cover — Al-Salama Hospital Roll-Up"
+ },
+ "w28t": {
+  "ar": "أكاديمية «ايجى فرست فيوتشر»",
+  "en": "“Egy First Future” Academy"
+ },
+ "w28d": {
+  "ar": "تصميمات سوشيال ميديا لأكاديمية ايجى فرست فيوتشر — بوستات تسويقية بهوية موحدة.",
+  "en": "Social media designs for the Egy First Future Academy — marketing posts with a unified identity."
+ },
+ "w28a": {
+  "ar": "غلاف مشروع أكاديمية «ايجى فرست فيوتشر» على بيهانس",
+  "en": "Behance cover — “Egy First Future” Academy"
+ },
+ "w29t": {
+  "ar": "هوية «محمود عبدالمنعم عياد»",
+  "en": "“Mahmoud Abdel-Moneim Ayyad” Identity"
+ },
+ "w29d": {
+  "ar": "هوية متكاملة — شعار وكارت أعمال وبانر بهوية واحدة متناسقة.",
+  "en": "A complete identity — logo, business card and banner in one consistent identity."
+ },
+ "w29a": {
+  "ar": "غلاف مشروع هوية «محمود عبدالمنعم عياد» على بيهانس",
+  "en": "Behance cover — “Mahmoud Abdel-Moneim Ayyad” Identity"
+ },
+ "w30t": {
+  "ar": "هوية «فريق النجوم»",
+  "en": "“Team of Stars” Identity"
+ },
+ "w30d": {
+  "ar": "هوية فريق النجوم — شعار وتصميم تيشيرت رياضي بروح حماسية.",
+  "en": "Identity for the Team of Stars — a logo and a sports t-shirt design with an energetic spirit."
+ },
+ "w30a": {
+  "ar": "غلاف مشروع هوية «فريق النجوم» على بيهانس",
+  "en": "Behance cover — “Team of Stars” Identity"
+ },
+ "w31t": {
+  "ar": "كارت شركة «ابورحيم»",
+  "en": "“Abu Rahim” Company Card"
+ },
+ "w31d": {
+  "ar": "كارت أعمال لشركة ابورحيم — تصميم وجهين جاهز للطباعة.",
+  "en": "Business card for the Abu Rahim company — a double-sided, print-ready design."
+ },
+ "w31a": {
+  "ar": "غلاف مشروع كارت شركة «ابورحيم» على بيهانس",
+  "en": "Behance cover — “Abu Rahim” Company Card"
+ },
+ "w32t": {
+  "ar": "هوية «خالصة ستور»",
+  "en": "“Khalsa Store” Identity"
+ },
+ "w32d": {
+  "ar": "هوية متجر خالصة ستور — شعار وتصميمات سوشيال ميديا بهوية موحدة.",
+  "en": "Identity for Khalsa Store — a logo and social media designs with a unified identity."
+ },
+ "w32a": {
+  "ar": "غلاف مشروع هوية «خالصة ستور» على بيهانس",
+  "en": "Behance cover — “Khalsa Store” Identity"
+ },
+ "w33t": {
+  "ar": "هوية «Top Medical»",
+  "en": "“Top Medical” Identity"
+ },
+ "w33d": {
+  "ar": "هوية Top Medical الطبية — شعار وتصميمات سوشيال ميديا بروح احترافية.",
+  "en": "Top Medical identity — a logo and social media designs with a professional spirit."
+ },
+ "w33a": {
+  "ar": "غلاف مشروع هوية «Top Medical» على بيهانس",
+  "en": "Behance cover — “Top Medical” Identity"
+ },
+ "w34t": {
+  "ar": "شعار «Fit O&Z»",
+  "en": "“Fit O&Z” Logo"
+ },
+ "w34d": {
+  "ar": "شعار براند Fit O&Z الرياضي — لوجو قوي بروح رياضية واضحة.",
+  "en": "Logo for the Fit O&Z sports brand — a strong logo with a clear athletic spirit."
+ },
+ "w34a": {
+  "ar": "غلاف مشروع شعار «Fit O&Z» على بيهانس",
+  "en": "Behance cover — “Fit O&Z” Logo"
+ },
+ "w35t": {
+  "ar": "كارت أعمال «Abdo Abo-Basha»",
+  "en": "“Abdo Abo-Basha” Business Card"
+ },
+ "w35d": {
+  "ar": "كارت أعمال شخصي — تصميم وجهين جاهز للطباعة بجودة عالية.",
+  "en": "Personal business card — a double-sided, high-quality, print-ready design."
+ },
+ "w35a": {
+  "ar": "غلاف مشروع كارت أعمال «Abdo Abo-Basha» على بيهانس",
+  "en": "Behance cover — “Abdo Abo-Basha” Business Card"
+ },
+ "w36t": {
+  "ar": "هوية «Sport Store»",
+  "en": "“Sport Store” Identity"
+ },
+ "w36d": {
+  "ar": "هوية متجر رياضي — تصميمات شعار وهوية بروح رياضية نشيطة.",
+  "en": "Identity for a sports store — logo and identity designs with an active, athletic spirit."
+ },
+ "w36a": {
+  "ar": "غلاف مشروع هوية «Sport Store» على بيهانس",
+  "en": "Behance cover — “Sport Store” Identity"
+ },
+ "w37t": {
+  "ar": "بطاقات حضانة «نور الإيمان»",
+  "en": "“Nour Al-Iman” Nursery Cards"
+ },
+ "w37d": {
+  "ar": "بطاقات تعريفية لطلاب حضانة نور الإيمان — تصميم مرح ومناسب للأطفال جاهز للطباعة.",
+  "en": "ID cards for Nour Al-Iman nursery pupils — a playful, child-friendly design, ready to print."
+ },
+ "w37a": {
+  "ar": "غلاف مشروع بطاقات حضانة «نور الإيمان» على بيهانس",
+  "en": "Behance cover — “Nour Al-Iman” Nursery Cards"
+ },
+ "w38t": {
+  "ar": "هوية «Quick Move»",
+  "en": "“Quick Move” Identity"
+ },
+ "w38d": {
+  "ar": "هوية شركة Quick Move — شعار وتطبيقات براند واضحة وسريعة القراءة.",
+  "en": "Identity for Quick Move — a logo and brand applications that are clear and quick to read."
+ },
+ "w38a": {
+  "ar": "غلاف مشروع هوية «Quick Move» على بيهانس",
+  "en": "Behance cover — “Quick Move” Identity"
+ },
+ "w39t": {
+  "ar": "نموذج «فاتورة مشتريات»",
+  "en": "“Purchase Invoice” Form"
+ },
+ "w39d": {
+  "ar": "تصميم نموذج فاتورة مشتريات — قالب منظم وواضح جاهز للطباعة والاستخدام اليومي.",
+  "en": "Purchase invoice form design — an organised, clear template ready for printing and daily use."
+ },
+ "w39a": {
+  "ar": "غلاف مشروع نموذج «فاتورة مشتريات» على بيهانس",
+  "en": "Behance cover — “Purchase Invoice” Form"
+ },
+ "w40t": {
+  "ar": "تصميمات «Interactive Ramadan 2024»",
+  "en": "“Interactive Ramadan 2024” Designs"
+ },
+ "w40d": {
+  "ar": "تصميمات تفاعلية لموسم رمضان 2024 — محتوى موسمي بروح رمضانية.",
+  "en": "Interactive designs for the Ramadan 2024 season — seasonal content with a Ramadan spirit."
+ },
+ "w40a": {
+  "ar": "غلاف مشروع تصميمات «Interactive Ramadan 2024» على بيهانس",
+  "en": "Behance cover — “Interactive Ramadan 2024” Designs"
+ },
+ "w41t": {
+  "ar": "شعار وكارت «About You»",
+  "en": "“About You” Logo & Card"
+ },
+ "w41d": {
+  "ar": "شعار وكارت شخصي About You — هوية مصغرة متكاملة من اللوجو للكارت.",
+  "en": "About You logo and personal card — a complete mini identity, from logo to card."
+ },
+ "w41a": {
+  "ar": "غلاف مشروع شعار وكارت «About You» على بيهانس",
+  "en": "Behance cover — “About You” Logo & Card"
+ },
+ "w42t": {
+  "ar": "هوية «BLACK EAGLE» — هويتي الشخصية",
+  "en": "“BLACK EAGLE” Identity — My Personal Brand"
+ },
+ "w42d": {
+  "ar": "نسر أسود بجناحين فضيين ومنقار ومخالب ذهبية وعين حمرا داخل درع — هوية المصمم نفسه، وروح كل شغل بيطلع من تحت إيده.",
+  "en": "A black eagle with silver wings, a golden beak and talons and a red eye inside a shield — the designer's own identity, and the spirit behind every piece of work he produces."
+ }
+};
+  var lang = document.documentElement.lang === "en" ? "en" : "ar";
+  var listeners = [];
+  function t(key, vars){
+    var e = DICT[key];
+    var str = e ? (e[lang] || e.ar) : key;
+    if(vars) for(var k in vars) str = str.split("{" + k + "}").join(vars[k]);
+    return str;
+  }
+  function setMeta(sel, val){
+    var m = document.querySelector(sel);
+    if(m) m.setAttribute("content", val);
+  }
+  function apply(next, save){
+    lang = next === "en" ? "en" : "ar";
+    var d = document.documentElement;
+    d.lang = lang;
+    d.dir = lang === "en" ? "ltr" : "rtl";
+    document.querySelectorAll("[data-i18n]").forEach(function(el){
+      el.innerHTML = t(el.getAttribute("data-i18n"));
+    });
+    document.querySelectorAll("[data-i18n-ph]").forEach(function(el){
+      el.setAttribute("placeholder", t(el.getAttribute("data-i18n-ph")));
+    });
+    document.querySelectorAll("[data-i18n-aria]").forEach(function(el){
+      el.setAttribute("aria-label", t(el.getAttribute("data-i18n-aria")));
+    });
+    document.querySelectorAll("[data-i18n-alt]").forEach(function(el){
+      el.setAttribute("alt", t(el.getAttribute("data-i18n-alt")));
+    });
+    document.title = t("pageTitle");
+    setMeta('meta[name="description"]', t("metaDesc"));
+    setMeta('meta[property="og:title"]', t("pageTitle"));
+    setMeta('meta[property="og:description"]', t("metaDesc"));
+    setMeta('meta[property="og:image:alt"]', t("ogImageAlt"));
+    setMeta('meta[name="twitter:title"]', t("pageTitle"));
+    setMeta('meta[name="twitter:description"]', t("metaDesc"));
+    setMeta('meta[property="og:locale"]', lang === "en" ? "en_US" : "ar_EG");
+    var btn = document.getElementById("langToggle");
+    if(btn){
+      btn.textContent = lang === "en" ? "عربي" : "EN";
+      btn.setAttribute("aria-label", t(lang === "en" ? "langToAr" : "langToEn"));
+    }
+    if(save){ try{ localStorage.setItem("be-lang", lang); }catch(e){} }
+    listeners.forEach(function(fn){ try{ fn(lang); }catch(e){} });
+    d.classList.remove("be-pending");
+  }
+  window.BE_I18N = {
+    t: t,
+    apply: apply,
+    onChange: function(fn){ listeners.push(fn); },
+    get lang(){ return lang; }
+  };
+  var toggle = document.getElementById("langToggle");
+  if(toggle) toggle.addEventListener("click", function(){
+    apply(lang === "en" ? "ar" : "en", true);
+  });
+  apply(lang, false);
+})();
+</script>
 <script>
 (function(){
   "use strict";
@@ -1544,9 +2612,11 @@
     var open = navLinks.classList.toggle("open");
     burger.setAttribute("aria-expanded", open ? "true" : "false");
     burger.textContent = open ? "✕" : "☰";
+    if(window.BE_I18N) burger.setAttribute("aria-label", BE_I18N.t(open ? "burgerCloseAria" : "burgerAria"));
   });
   navLinks.addEventListener("click", function(e){
-    if(e.target.tagName === "A"){ navLinks.classList.remove("open"); burger.textContent = "☰"; burger.setAttribute("aria-expanded","false"); }
+    if(e.target.tagName === "A"){ navLinks.classList.remove("open"); burger.textContent = "☰"; burger.setAttribute("aria-expanded","false");
+      if(window.BE_I18N) burger.setAttribute("aria-label", BE_I18N.t("burgerAria")); }
   });
 
   /* reveal on scroll */
@@ -1606,7 +2676,8 @@
     });
     var shownNow = Math.min(shownLimit, match.length);
     if(worksCount){
-      worksCount.innerHTML = "معروض <b>" + shownNow + "</b> من <b>" + match.length + "</b> عمل";
+      worksCount.innerHTML = window.BE_I18N ? BE_I18N.t("worksCount", {shown: shownNow, total: match.length})
+      : "معروض <b>" + shownNow + "</b> من <b>" + match.length + "</b> عمل";
     }
     if(moreBtn) moreBtn.hidden = shownNow >= match.length;
     if(lessBtn) lessBtn.hidden = shownLimit <= PAGE;
@@ -1631,10 +2702,12 @@
     if(sec) sec.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "start" });
   });
   applyWorks();
+  if(window.BE_I18N) BE_I18N.onChange(applyWorks);
 
   /* toast */
-  var toast = document.getElementById("toast"), toastTimer = null;
-  function showToast(msg){
+  var toast = document.getElementById("toast"), toastTimer = null, toastKey = null;
+  function showToast(msg, key){
+    toastKey = key || null;
     toast.textContent = msg;
     toast.classList.add("show");
     clearTimeout(toastTimer);
@@ -1648,15 +2721,17 @@
   var msgOut = document.getElementById("msgOut");
   var sendBtn = document.getElementById("sendBtn");
   var sendBtnText = document.getElementById("sendBtnText");
-  function setStatus(kind, text){
+  var statusKey = null;
+  function setStatus(kind, text, key){
+    statusKey = key || null;
     msgOut.className = "msg-out show " + kind;
     msgOut.textContent = text;
   }
   /* landed back from FormSubmit after a successful send */
   try{
     if(new URLSearchParams(window.location.search).get("sent") === "1"){
-      setStatus("ok", "وصلتني رسالتك ✓ شكرًا ليك — هرد عليك على إيميلك في أقرب وقت.");
-      showToast("اتبعتت رسالتك بنجاح ✓");
+      setStatus("ok", window.BE_I18N ? BE_I18N.t("msgSentOk") : "وصلتني رسالتك ✓ شكرًا ليك — هرد عليك على إيميلك في أقرب وقت.", "msgSentOk");
+      showToast(window.BE_I18N ? BE_I18N.t("toastSent") : "اتبعتت رسالتك بنجاح ✓", "toastSent");
       if(window.history && window.history.replaceState){
         window.history.replaceState(null, "", window.location.pathname + window.location.hash);
       }
@@ -1667,15 +2742,23 @@
     var email = document.getElementById("fEmail").value.trim();
     var type = document.getElementById("fType").value;
     var details = document.getElementById("fDetails").value.trim();
-    if(!name){ e.preventDefault(); setStatus("err", "اكتب اسمك الأول عشان أعرف أنا بكلم مين."); document.getElementById("fName").focus(); return; }
-    if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){ e.preventDefault(); setStatus("err", "اكتب إيميل صحيح عشان أقدر أرد عليك."); document.getElementById("fEmail").focus(); return; }
-    if(!details){ e.preventDefault(); setStatus("err", "اكتب سطرين عن مشروعك عشان أجهزلك رد مفيد."); document.getElementById("fDetails").focus(); return; }
+    if(!name){ e.preventDefault(); setStatus("err", window.BE_I18N ? BE_I18N.t("errName") : "اكتب اسمك الأول عشان أعرف أنا بكلم مين.", "errName"); document.getElementById("fName").focus(); return; }
+    if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){ e.preventDefault(); setStatus("err", window.BE_I18N ? BE_I18N.t("errEmail") : "اكتب إيميل صحيح عشان أقدر أرد عليك.", "errEmail"); document.getElementById("fEmail").focus(); return; }
+    if(!details){ e.preventDefault(); setStatus("err", window.BE_I18N ? BE_I18N.t("errDetails") : "اكتب سطرين عن مشروعك عشان أجهزلك رد مفيد.", "errDetails"); document.getElementById("fDetails").focus(); return; }
     document.getElementById("fsReplyto").value = email;
     document.getElementById("fsSubject").value = "طلب مشروع جديد: " + type + " — من " + name;
     document.getElementById("fsNext").value = window.location.href.split("#")[0].split("?")[0] + "?sent=1#contact";
     sendBtn.disabled = true;
-    sendBtnText.textContent = "بيتبعت…";
+    sendBtnText.textContent = window.BE_I18N ? BE_I18N.t("sending") : "بيتبعت…";
     /* no preventDefault here: the browser posts the form natively to FormSubmit */
+  });
+
+  /* keep live messages in the current language when toggled mid-page */
+  if(window.BE_I18N) BE_I18N.onChange(function(){
+    if(statusKey && msgOut.classList.contains("show")) msgOut.textContent = BE_I18N.t(statusKey);
+    if(toastKey && toast.classList.contains("show")) toast.textContent = BE_I18N.t(toastKey);
+    if(sendBtn.disabled) sendBtnText.textContent = BE_I18N.t("sending");
+    burger.setAttribute("aria-label", BE_I18N.t(navLinks.classList.contains("open") ? "burgerCloseAria" : "burgerAria"));
   });
 
   /* skills proficiency: animate bars + counters when scrolled into view */
